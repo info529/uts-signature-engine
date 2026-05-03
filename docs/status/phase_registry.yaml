@@ -1,0 +1,137 @@
+phases:
+  phase_00_repo_operating_system:
+    status: active
+    objective: Establish Codex-native project operating system, safety boundaries, public-repo hygiene, hooks, skills, docs, placeholder code, and tests.
+    entry_criteria:
+      - Empty or initial repository available.
+    exit_criteria:
+      - Repository structure exists.
+      - Placeholder code and tests pass.
+      - Safety and public-repo policies are documented.
+      - CODEX.md contains initial entry.
+    key_outputs:
+      - Codex instructions
+      - Governance docs
+      - Hook stubs
+      - Repo skills
+      - Placeholder Python package
+      - Test suite
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: orchestrator
+    dependencies: []
+    public_repo_review_required: true
+  phase_01_city_baseline_signature:
+    status: pending
+    objective: Implement transparent weighted city baseline signatures from synthetic and approved public city-profile inputs.
+    entry_criteria:
+      - Phase 00 complete.
+      - Public-safe city-profile schema approved.
+    exit_criteria:
+      - City baseline scoring implemented.
+      - Data provenance and confidence handling documented.
+      - Tests cover vector-factor scoring.
+    key_outputs:
+      - City baseline scorer
+      - Synthetic city fixtures
+      - Baseline report output
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: model_engineer
+    dependencies:
+      - phase_00_repo_operating_system
+    public_repo_review_required: true
+  phase_02_point_radius_signature:
+    status: pending
+    objective: Add point-radius input handling and exposure scoring for local analysis areas.
+    entry_criteria:
+      - Phase 01 complete.
+    exit_criteria:
+      - Point-radius scoring implemented with synthetic fixtures.
+      - No live geocoding or protected scraping required.
+    key_outputs:
+      - Point-radius scorer
+      - Analysis area schema
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_01_city_baseline_signature
+    public_repo_review_required: true
+  phase_03_h3_map_layer:
+    status: pending
+    objective: Add H3-ready spatial aggregation layer for public-safe map outputs.
+    entry_criteria:
+      - Phase 02 complete.
+    exit_criteria:
+      - H3 grid aggregation tested with synthetic data.
+      - Map artifacts avoid sensitive examples.
+    key_outputs:
+      - H3 grid module
+      - Map layer artifacts
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_02_point_radius_signature
+    public_repo_review_required: true
+  phase_04_knowledge_graph_explanations:
+    status: pending
+    objective: Add graph-backed explanation structures for vector and factor drivers.
+    entry_criteria:
+      - Phase 03 complete.
+    exit_criteria:
+      - Graph explanations use public-safe synthetic or approved data.
+      - Driver provenance is documented.
+    key_outputs:
+      - Graph schema
+      - Explanation queries
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: graph_engineer
+    dependencies:
+      - phase_03_h3_map_layer
+    public_repo_review_required: true
+  phase_05_probabilistic_modeling:
+    status: pending
+    objective: Add Bayesian or factor graph uncertainty modeling after transparent weighted scoring is validated.
+    entry_criteria:
+      - Phase 04 complete.
+      - Uncertainty assumptions documented.
+    exit_criteria:
+      - Probabilistic outputs are explainable and tested.
+      - Confidence limitations are documented.
+    key_outputs:
+      - Probabilistic model components
+      - Uncertainty reports
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: model_engineer
+    dependencies:
+      - phase_04_knowledge_graph_explanations
+    public_repo_review_required: true
+  phase_06_ui_dashboard:
+    status: pending
+    objective: Build a dashboard for signatures, vector-factor matrices, drivers, confidence, and data gaps.
+    entry_criteria:
+      - Phase 05 complete or dashboard scope explicitly narrowed.
+    exit_criteria:
+      - UI communicates limitations and avoids misuse guidance.
+      - UI tests or screenshots are documented.
+    key_outputs:
+      - Dashboard
+      - Signature reporting views
+    tests_required:
+      - pytest
+      - UI checks when UI framework is introduced
+    owner_agent: ui_engineer
+    dependencies:
+      - phase_05_probabilistic_modeling
+    public_repo_review_required: true

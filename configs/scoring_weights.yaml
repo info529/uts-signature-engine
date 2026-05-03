@@ -1,0 +1,5 @@
+version: 0.1.0
+status: placeholder
+description: Placeholder equal weights for phase 00 tests and examples.
+vector_weight: 1.0
+factor_weight: 1.0

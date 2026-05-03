@@ -1,0 +1,18 @@
+{
+  "source": "synthetic",
+  "city": "Synthetic Metro",
+  "features": [
+    {
+      "name": "public_transit_density_indicator",
+      "vector": "travel",
+      "factor": "geospatial_context",
+      "value": 0.62
+    },
+    {
+      "name": "open_data_maturity_indicator",
+      "vector": "radr_fusion",
+      "factor": "architecture_fusion_maturity",
+      "value": 0.48
+    }
+  ]
+}
