@@ -1,3 +1,8 @@
+---
+name: ui-signature-reporting
+description: Use for UTS reporting UI concepts, dashboard components, charts, and visual explanations.
+---
+
 name: ui-signature-reporting
 description: Design future UTS signature reporting UI and dashboard behavior.
 when to use: Use for UI concepts, reports, dashboard components, charts, and visual explanation surfaces.

@@ -1,3 +1,8 @@
+---
+name: safety-and-scope-review
+description: Use when reviewing changes for defensive analytic scope, safety policy, and misuse risk.
+---
+
 name: safety-and-scope-review
 description: Review project changes for defensive analytic scope and misuse risk.
 when to use: Use for safety-sensitive docs, scanners, model outputs, examples, and source onboarding.

@@ -1,3 +1,8 @@
+---
+name: geospatial-feature-engineering
+description: Use for public-safe geospatial schemas, transforms, fixtures, and spatial feature work.
+---
+
 name: geospatial-feature-engineering
 description: Build public-safe geospatial feature schemas and transforms.
 when to use: Use for city, point-radius, OSM, Overture, H3, or spatial feature work.

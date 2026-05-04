@@ -1,3 +1,8 @@
+---
+name: codex-ledger-discipline
+description: Use for maintaining append-only Codex project memory and phase status updates.
+---
+
 name: codex-ledger-discipline
 description: Maintain append-only Codex project memory.
 when to use: Use for every meaningful task and every phase change.

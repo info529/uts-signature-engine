@@ -1,35 +1,59 @@
 {
-  "version": 1,
-  "hooks": [
-    {
-      "name": "pre_tool_use_policy",
-      "event": "pre_tool_use",
-      "command": "python .codex/hooks/pre_tool_use_policy.py"
-    },
-    {
-      "name": "secret_scan",
-      "event": "pre_tool_use",
-      "command": "python .codex/hooks/secret_scan.py"
-    },
-    {
-      "name": "safety_scope_scan",
-      "event": "pre_tool_use",
-      "command": "python .codex/hooks/safety_scope_scan.py"
-    },
-    {
-      "name": "public_repo_hygiene_scan",
-      "event": "pre_tool_use",
-      "command": "python .codex/hooks/public_repo_hygiene_scan.py"
-    },
-    {
-      "name": "stop_requires_codex_update",
-      "event": "stop",
-      "command": "python .codex/hooks/stop_requires_codex_update.py"
-    },
-    {
-      "name": "phase_scope_guard",
-      "event": "stop",
-      "command": "python .codex/hooks/phase_scope_guard.py"
-    }
-  ]
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/pre_tool_use_policy.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking Bash command policy"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/secret_scan.py\"",
+            "timeout": 30,
+            "statusMessage": "Scanning prompt for secrets"
+          },
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/safety_scope_scan.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking safety scope"
+          },
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/public_repo_hygiene_scan.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking public repo hygiene"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/stop_requires_codex_update.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking CODEX.md update"
+          },
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/phase_scope_guard.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking phase scope"
+          }
+        ]
+      }
+    ]
+  }
 }

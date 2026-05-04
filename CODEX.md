@@ -36,3 +36,14 @@ Tests run: Not rerun for this ledger-only update. Prior phase 00 verification pa
 Decisions made: The requested repository name without trailing dash could not be created because GitHub returned `Resource not accessible by integration` for repository creation. The committed branch was pushed to the existing public remote `https://github.com/info529/uts-signature-engine-`.
 Risks / gaps: The public GitHub repository currently available from this environment has a trailing dash in its name. Creating or renaming to `uts-signature-engine` requires GitHub permissions not available to the current token.
 Next step: Create or rename the GitHub repository to `info529/uts-signature-engine`, then push `phase/00-repo-operating-system` there.
+
+## 2026-05-04
+
+Date: 2026-05-04
+Agent / subagent: Codex
+Task: Repaired Codex runtime loading issues for repo-specific skills and hooks without implementing Phase 01 model features.
+Files changed: `.agents/skills/*/SKILL.md`, `.codex/hooks.json`, `tests/test_repo_contract.py`, `docs/status/current_context.md`, `CODEX.md`
+Tests run: `python -m pytest tests/test_repo_contract.py` passed; `python -m ruff check .` passed; `python -m pytest` passed with 13 tests.
+Decisions made: Preserved existing skill bodies and added Codex YAML frontmatter using folder names as skill names; rewrote hooks to the top-level `hooks` event mapping with git-root-resolved script paths; added repository contract tests for skill frontmatter and hook JSON shape.
+Risks / gaps: Codex runtime loading should be rechecked by restarting Codex after the commit; hooks still require the Codex hooks feature/trust configuration in the local runtime.
+Next step: Restart Codex so repo skills and hooks are reloaded from the repaired configuration.

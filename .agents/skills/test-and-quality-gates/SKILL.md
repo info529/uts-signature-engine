@@ -1,3 +1,8 @@
+---
+name: test-and-quality-gates
+description: Use before completing code, documentation, workflow, or repository contract changes.
+---
+
 name: test-and-quality-gates
 description: Run and maintain lint, tests, and repository contract checks.
 when to use: Use before completing any code or workflow change.

@@ -1,3 +1,8 @@
+---
+name: public-repo-hygiene
+description: Use when checking repository content, examples, fixtures, docs, and data for public safety.
+---
+
 name: public-repo-hygiene
 description: Keep all repository content safe for public release.
 when to use: Use when adding examples, fixtures, docs, hooks, outputs, or data source references.

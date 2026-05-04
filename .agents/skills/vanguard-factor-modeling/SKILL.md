@@ -1,3 +1,8 @@
+---
+name: vanguard-factor-modeling
+description: Use when changing VANGUARD factor definitions, factor scoring, or explanations.
+---
+
 name: vanguard-factor-modeling
 description: Apply VANGUARD as the factor schema across UTS vectors.
 when to use: Use when changing factor definitions, factor scoring, or explanations.

@@ -1,3 +1,8 @@
+---
+name: uts-modeling
+description: Use when adding or reviewing UTS exposure vector scoring, schemas, or outputs.
+---
+
 name: uts-modeling
 description: Model UTS exposure vectors and vector-level outputs.
 when to use: Use when adding or reviewing UTS vector scoring, schemas, or outputs.
