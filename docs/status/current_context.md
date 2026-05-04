@@ -1,10 +1,12 @@
 # Current Context
 
-Active phase: `phase_00_repo_operating_system`
+Active phase: `phase_01_city_baseline_signature`
 
-The repository is being established as a public, Codex-only project for defensive analytic UTS exposure signature modeling. Phase 00 is limited to scaffolding, governance, public-repo hygiene, Codex workflow files, placeholder code, synthetic fixtures, and tests.
+Current branch: `phase/01-city-baseline-signature`
 
-Do not build the full model yet. Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, factor graph modeling, personal data ingestion, or sensitive operational examples.
+The repository is implementing the Phase 01 city baseline UTS signature MVP for defensive analytic exposure modeling. Phase 01 is limited to a transparent weighted city-level baseline using synthetic/public-safe city profiles, explicit scoring weights, vector-by-factor outputs, confidence labels, explanation drivers, and data gaps.
+
+Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples.
 
 ## 2026-05-04 Codex Runtime Loading Repair
 
@@ -32,4 +34,15 @@ Branch and remote status: current branch is `phase/00-repo-operating-system`; th
 
 Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 13 tests.
 
-Phase 01 has not been implemented. No live data fetching, secrets, Claude-specific files, or Claude-specific references were added.
+At that verification point, Phase 01 had not yet been implemented. No live data fetching,
+secrets, Claude-specific files, or Claude-specific references were added.
+
+## 2026-05-04 Phase 01 City Baseline Start
+
+Phase status update: `phase_00_repo_operating_system` is complete and `phase_01_city_baseline_signature` is active.
+
+Objective: implement a transparent weighted city baseline signature using synthetic/public-safe feature profiles only. Outputs must include all six UTS vectors, all eight VANGUARD factor scores per vector, RADR/fusion computed from a documented cross-vector overlap rule, confidence, drivers, data gaps, and model run metadata.
+
+Current branch: `phase/01-city-baseline-signature`.
+
+Public-safety constraints: fixtures are synthetic and do not represent real surveillance coverage; no live data fetching, no personal data, no external API calls, no map UI, and no probabilistic, factor graph, or knowledge graph logic are in scope for Phase 01.

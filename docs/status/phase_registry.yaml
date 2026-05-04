@@ -1,6 +1,6 @@
 phases:
   phase_00_repo_operating_system:
-    status: active
+    status: complete
     objective: Establish Codex-native project operating system, safety boundaries, public-repo hygiene, hooks, skills, docs, placeholder code, and tests.
     entry_criteria:
       - Empty or initial repository available.
@@ -23,7 +23,7 @@ phases:
     dependencies: []
     public_repo_review_required: true
   phase_01_city_baseline_signature:
-    status: pending
+    status: active
     objective: Implement transparent weighted city baseline signatures from synthetic and approved public city-profile inputs.
     entry_criteria:
       - Phase 00 complete.

@@ -1,5 +1,63 @@
-version: 0.1.0
-status: placeholder
-description: Placeholder equal weights for phase 00 tests and examples.
-vector_weight: 1.0
-factor_weight: 1.0
+version: 0.2.0
+model_version: phase-01-city-baseline-v0.2.0
+status: phase_01_city_baseline
+description: Transparent auditable weights for synthetic city baseline scoring.
+scoring_method: weighted vector-factor scoring with transparent RADR cross-vector overlap
+radr_fusion_rule:
+  overlap_component_weight: 0.65
+  explicit_indicator_weight: 0.35
+factor_weights_by_vector:
+  visual_physical:
+    visibility: 1.30
+    activity_pattern: 0.90
+    networks_infrastructure: 1.00
+    geospatial_context: 1.15
+    user_identity_data: 0.90
+    architecture_fusion_maturity: 0.75
+    retention_resolution: 0.85
+    devices_artifacts: 1.10
+  electronic_signals:
+    visibility: 1.00
+    activity_pattern: 1.00
+    networks_infrastructure: 1.30
+    geospatial_context: 0.95
+    user_identity_data: 1.05
+    architecture_fusion_maturity: 1.10
+    retention_resolution: 0.95
+    devices_artifacts: 1.20
+  cyber_financial:
+    visibility: 0.75
+    activity_pattern: 1.10
+    networks_infrastructure: 1.15
+    geospatial_context: 0.70
+    user_identity_data: 1.30
+    architecture_fusion_maturity: 1.10
+    retention_resolution: 1.20
+    devices_artifacts: 0.90
+  travel:
+    visibility: 1.00
+    activity_pattern: 1.20
+    networks_infrastructure: 1.10
+    geospatial_context: 1.30
+    user_identity_data: 1.00
+    architecture_fusion_maturity: 0.85
+    retention_resolution: 0.95
+    devices_artifacts: 1.05
+  online_activity_services:
+    visibility: 0.80
+    activity_pattern: 1.10
+    networks_infrastructure: 1.05
+    geospatial_context: 0.75
+    user_identity_data: 1.25
+    architecture_fusion_maturity: 1.20
+    retention_resolution: 1.10
+    devices_artifacts: 0.95
+  radr_fusion:
+    visibility: 0.90
+    activity_pattern: 1.05
+    networks_infrastructure: 1.10
+    geospatial_context: 1.00
+    user_identity_data: 1.20
+    architecture_fusion_maturity: 1.30
+    retention_resolution: 1.15
+    devices_artifacts: 0.95

@@ -58,3 +58,14 @@ Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 13 te
 Decisions made: Confirmed all repo skills have valid YAML frontmatter; confirmed `.codex/hooks.json` parses and uses valid list-valued hook events; confirmed branch `phase/00-repo-operating-system`; confirmed `origin` points to public repo `https://github.com/info529/uts-signature-engine.git`.
 Risks / gaps: Branch was already ahead of `origin/phase/00-repo-operating-system` by one commit before this verification; local runtime should still be restarted by users who need startup-time skill and hook reload confirmation.
 Next step: Begin Phase 01 only after this verification commit is accepted.
+
+## 2026-05-04 Phase 01 City Baseline
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated model_engineer, qa_reviewer, safety_reviewer, and docs_ledger roles
+Task: Started Phase 01 and implemented the synthetic/public-safe city baseline UTS signature MVP.
+Files changed: `src/uts_signature/schemas.py`, `src/uts_signature/scoring.py`, `src/uts_signature/confidence.py`, `src/uts_signature/explanations.py`, `src/uts_signature/cli.py`, `configs/scoring_weights.yaml`, `data/samples/synthetic_city_features.json`, tests, concept docs, status docs, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 21 tests; `python -m uts_signature.cli city-score --city-profile baseline_metro --pretty` returned JSON.
+Decisions made: Marked Phase 00 complete and Phase 01 active; kept scoring deterministic and weighted; computed RADR/fusion through a transparent cross-vector overlap rule; used synthetic fixtures only; kept live data lookup, map UI, probabilistic modeling, factor graphs, and knowledge graph logic out of scope.
+Risks / gaps: Synthetic city profiles are useful for model validation but do not represent real surveillance coverage; Phase 02 still needs point-radius schema and synthetic fixtures.
+Next step: Commit Phase 01 changes and prepare Phase 02 point-radius planning.

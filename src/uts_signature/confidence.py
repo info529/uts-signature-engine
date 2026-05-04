@@ -1,4 +1,8 @@
-"""Confidence labels for placeholder scoring."""
+"""Confidence labels for transparent public-safe scoring."""
+
+from __future__ import annotations
+
+from uts_signature.schemas import CityFeatureSet, DataGap
 
 CONFIDENCE_LABELS: tuple[str, ...] = (
     "low",
@@ -20,3 +24,41 @@ def confidence_from_feature_count(feature_count: int) -> str:
     if feature_count <= 5:
         return "medium-high"
     return "high"
+
+
+def confidence_for_city_baseline(
+    feature_set: CityFeatureSet,
+    expected_feature_slots: int,
+    data_gaps: list[DataGap],
+) -> str:
+    """Assess confidence from completeness, source status, coverage, and transparency.
+
+    Phase 01 fixtures are synthetic/public-safe baselines. They are useful for deterministic
+    model validation, but they should not be treated as high-confidence real-world estimates.
+    """
+    if expected_feature_slots <= 0:
+        return "low"
+
+    completeness = len(feature_set.features) / expected_feature_slots
+    gap_penalty = min(0.35, len(data_gaps) * 0.015)
+    synthetic_penalty = 0.2 if feature_set.source_type == "synthetic" else 0.0
+    transparency_bonus = 0.1
+    confidence_score = max(
+        0.0,
+        min(1.0, completeness - gap_penalty - synthetic_penalty + transparency_bonus),
+    )
+
+    if confidence_score < 0.25:
+        label = "low"
+    elif confidence_score < 0.45:
+        label = "low-medium"
+    elif confidence_score < 0.68:
+        label = "medium"
+    elif confidence_score < 0.86:
+        label = "medium-high"
+    else:
+        label = "high"
+
+    if feature_set.source_type == "synthetic" and label == "high":
+        return "medium-high"
+    return label

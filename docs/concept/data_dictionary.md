@@ -14,3 +14,10 @@
 - ModelRun: Metadata for a scoring run.
 - ConfidenceRating: Bounded confidence label.
 - ExplanationDriver: Human-readable driver that cites vector and factor context.
+- CitySignatureInput: Named synthetic/public-safe city profile selected for Phase 01 scoring.
+- CityFeatureSet: Collection of synthetic city features, provenance, source status, and profile metadata.
+- VanguardFactorScore: Bounded 0 to 100 score for one VANGUARD factor within a UTS vector, including weight and feature count.
+- VectorSignatureScore: Bounded 0 to 100 UTS vector score with all eight factor scores and vector drivers.
+- CitySignatureResult: Full Phase 01 city baseline output with six vectors, confidence, data gaps, drivers, and model run metadata.
+- DataGap: Missing or limited evidence note that describes uncertainty impact without operational guidance.
+- ModelRunMetadata: Model version, timestamp, input profile, and scoring method for a city baseline run.

@@ -12,10 +12,11 @@ def test_project_memory_files_exist() -> None:
     assert (ROOT / "docs/status/phase_registry.yaml").exists()
 
 
-def test_active_phase_is_phase_00_repo_operating_system() -> None:
+def test_active_phase_is_phase_01_city_baseline_signature() -> None:
     registry = yaml.safe_load((ROOT / "docs/status/phase_registry.yaml").read_text())
 
-    assert registry["phases"]["phase_00_repo_operating_system"]["status"] == "active"
+    assert registry["phases"]["phase_00_repo_operating_system"]["status"] == "complete"
+    assert registry["phases"]["phase_01_city_baseline_signature"]["status"] == "active"
 
 
 def test_repo_skills_have_codex_frontmatter() -> None:

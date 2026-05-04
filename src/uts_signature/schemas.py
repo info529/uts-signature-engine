@@ -1,4 +1,4 @@
-"""Core public-safe schemas for placeholder UTS scoring."""
+"""Core public-safe schemas for UTS city baseline scoring."""
 
 from __future__ import annotations
 
@@ -19,10 +19,69 @@ class VectorFactorScore(BaseModel):
     score: float = Field(ge=0, le=100)
 
 
+class CityFeature(BaseModel):
+    name: str
+    vector: str
+    factor: str
+    value: float = Field(ge=0, le=1)
+    summary: str
+    source: str = "synthetic"
+
+
+class CityFeatureSet(BaseModel):
+    profile_id: str
+    display_name: str
+    source_type: str = "synthetic"
+    provenance: str
+    features: list[CityFeature]
+
+
+class CitySignatureInput(BaseModel):
+    city_profile: str
+    feature_set: CityFeatureSet
+
+
+class VanguardFactorScore(BaseModel):
+    factor: str
+    score: float = Field(ge=0, le=100)
+    weight: float = Field(ge=0)
+    feature_count: int = Field(ge=0)
+    source_status: str = "synthetic"
+
+
 class VectorScore(BaseModel):
     vector: str
     score: float = Field(ge=0, le=100)
     factors: dict[str, float]
+
+
+class ExplanationDriver(BaseModel):
+    vector: str
+    factor: str
+    driver: str
+    score: float = Field(ge=0, le=100)
+    summary: str
+
+
+class DataGap(BaseModel):
+    vector: str
+    factor: str
+    gap: str
+    impact: str
+
+
+class VectorSignatureScore(BaseModel):
+    vector: str
+    score: float = Field(ge=0, le=100)
+    factors: dict[str, VanguardFactorScore]
+    drivers: list[ExplanationDriver] = Field(default_factory=list)
+
+
+class ModelRunMetadata(BaseModel):
+    model_version: str
+    timestamp: str
+    input_profile: str
+    scoring_method: str
 
 
 class SignatureScore(BaseModel):
@@ -30,6 +89,16 @@ class SignatureScore(BaseModel):
     radius_m: int | None = Field(default=None, ge=0)
     vectors: dict[str, VectorScore]
     confidence: str
+
+
+class CitySignatureResult(BaseModel):
+    city_profile: str
+    display_name: str
+    vectors: dict[str, VectorSignatureScore]
+    confidence: str
+    data_gaps: list[DataGap]
+    top_drivers: list[ExplanationDriver]
+    model_run: ModelRunMetadata
 
 
 def validate_vector(vector: str) -> str:

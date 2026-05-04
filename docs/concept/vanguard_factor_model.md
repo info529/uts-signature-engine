@@ -14,3 +14,16 @@ VANGUARD is the factor schema used to score and explain each UTS vector. It is n
 8. Devices / Artifacts: What endpoints, sensors, cards, documents, vehicles, accounts, or digital and physical artifacts generate exposure.
 
 Each factor applies across each UTS vector. For example, `geospatial_context` can influence `visual_physical`, `travel`, and `electronic_signals` in different ways. Factor scores support scoring, confidence, and explanation by separating the exposure domain from the evidence dimension.
+
+## Phase 01 Vector-by-Factor Use
+
+Phase 01 applies all eight VANGUARD factors to every UTS vector. The result is a vector-by-factor matrix:
+
+- rows are UTS vectors
+- columns are VANGUARD factors
+- cells are bounded 0 to 100 factor scores
+- vector totals are weighted averages of the factor cells
+
+This keeps the model distinction explicit: UTS vectors are the output domains, while VANGUARD factors explain why each output domain scores higher or lower. The same factor can carry different weights by vector. For example, `geospatial_context` is weighted more strongly for `travel`, while `user_identity_data` is weighted more strongly for `cyber_financial` and `online_activity_services`.
+
+The `radr_fusion` vector is not a black-box fusion model in Phase 01. It uses a documented overlap rule across the other five vectors and optional synthetic RADR/fusion indicators. Knowledge graph, Bayesian, and factor graph logic remain deferred to later phases.

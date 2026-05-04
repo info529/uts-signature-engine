@@ -1,18 +1,170 @@
 {
-  "source": "synthetic",
-  "city": "Synthetic Metro",
-  "features": [
-    {
-      "name": "public_transit_density_indicator",
-      "vector": "travel",
-      "factor": "geospatial_context",
-      "value": 0.62
+  "version": "0.2.0",
+  "source_type": "synthetic",
+  "description": "Public-safe synthetic city profiles for Phase 01 deterministic scoring. These examples do not represent real surveillance coverage.",
+  "profiles": {
+    "baseline_metro": {
+      "display_name": "Baseline Metro",
+      "source_type": "synthetic",
+      "provenance": "Hand-authored synthetic fixture for public-safe model tests.",
+      "features": [
+        {"name": "synthetic mixed-use venue density", "vector": "visual_physical", "factor": "visibility", "value": 0.56, "summary": "Generic venue density raises visible public-space exposure."},
+        {"name": "synthetic routine commuting rhythm", "vector": "visual_physical", "factor": "activity_pattern", "value": 0.48, "summary": "Regular city movement creates repeatable public patterns."},
+        {"name": "synthetic street network coverage", "vector": "visual_physical", "factor": "networks_infrastructure", "value": 0.52, "summary": "Urban infrastructure increases observable public interactions."},
+        {"name": "synthetic central district density", "vector": "visual_physical", "factor": "geospatial_context", "value": 0.57, "summary": "Dense public areas increase physical exposure opportunities."},
+        {"name": "synthetic civic access identifiers", "vector": "visual_physical", "factor": "user_identity_data", "value": 0.35, "summary": "Generic access interactions may create identity-linked records."},
+        {"name": "synthetic municipal integration maturity", "vector": "visual_physical", "factor": "architecture_fusion_maturity", "value": 0.40, "summary": "Moderate civic systems maturity can correlate public-space records."},
+        {"name": "synthetic short-term record persistence", "vector": "visual_physical", "factor": "retention_resolution", "value": 0.42, "summary": "Some public-space records persist long enough for baseline analysis."},
+        {"name": "synthetic public device artifacts", "vector": "visual_physical", "factor": "devices_artifacts", "value": 0.46, "summary": "Common devices and passes create benign trace artifacts."},
+
+        {"name": "synthetic wireless density", "vector": "electronic_signals", "factor": "visibility", "value": 0.50, "summary": "Generic wireless density affects signal exposure."},
+        {"name": "synthetic commuter signal periodicity", "vector": "electronic_signals", "factor": "activity_pattern", "value": 0.46, "summary": "Commuter movement can create repeated signal patterns."},
+        {"name": "synthetic broadband and mobile coverage", "vector": "electronic_signals", "factor": "networks_infrastructure", "value": 0.62, "summary": "Common network infrastructure supports signal generation."},
+        {"name": "synthetic urban canyon context", "vector": "electronic_signals", "factor": "geospatial_context", "value": 0.44, "summary": "Dense blocks shape generic signal availability."},
+        {"name": "synthetic account-linked connectivity", "vector": "electronic_signals", "factor": "user_identity_data", "value": 0.38, "summary": "Consumer connectivity may be associated with account metadata."},
+        {"name": "synthetic platform maturity", "vector": "electronic_signals", "factor": "architecture_fusion_maturity", "value": 0.47, "summary": "Mature platforms can correlate generic signal records."},
+        {"name": "synthetic signal record persistence", "vector": "electronic_signals", "factor": "retention_resolution", "value": 0.41, "summary": "Some network records may persist in public-safe aggregate assumptions."},
+        {"name": "synthetic mobile device presence", "vector": "electronic_signals", "factor": "devices_artifacts", "value": 0.58, "summary": "Common mobile devices generate routine signal artifacts."},
+
+        {"name": "synthetic payment surface", "vector": "cyber_financial", "factor": "visibility", "value": 0.40, "summary": "Generic digital commerce raises cyber-financial exposure."},
+        {"name": "synthetic transaction regularity", "vector": "cyber_financial", "factor": "activity_pattern", "value": 0.44, "summary": "Routine public commerce creates repeatable record patterns."},
+        {"name": "synthetic commercial platform presence", "vector": "cyber_financial", "factor": "networks_infrastructure", "value": 0.52, "summary": "Common commercial systems support transaction records."},
+        {"name": "synthetic business district context", "vector": "cyber_financial", "factor": "geospatial_context", "value": 0.43, "summary": "Commercial density influences record-generating activity."},
+        {"name": "synthetic account and payment identifiers", "vector": "cyber_financial", "factor": "user_identity_data", "value": 0.54, "summary": "Account-based services can link activity to identity."},
+        {"name": "synthetic financial platform maturity", "vector": "cyber_financial", "factor": "architecture_fusion_maturity", "value": 0.49, "summary": "Mature commerce platforms support record correlation."},
+        {"name": "synthetic transaction retention", "vector": "cyber_financial", "factor": "retention_resolution", "value": 0.55, "summary": "Transaction records often have persistence in generic assumptions."},
+        {"name": "synthetic payment artifacts", "vector": "cyber_financial", "factor": "devices_artifacts", "value": 0.45, "summary": "Cards and devices create routine commerce artifacts."},
+
+        {"name": "synthetic transit visibility", "vector": "travel", "factor": "visibility", "value": 0.47, "summary": "Transit interactions increase public travel exposure."},
+        {"name": "synthetic commute cadence", "vector": "travel", "factor": "activity_pattern", "value": 0.55, "summary": "Regular commuting creates travel patterns."},
+        {"name": "synthetic transit network", "vector": "travel", "factor": "networks_infrastructure", "value": 0.50, "summary": "Transit infrastructure supports baseline travel exposure."},
+        {"name": "synthetic route density", "vector": "travel", "factor": "geospatial_context", "value": 0.53, "summary": "Route density shapes travel exposure."},
+        {"name": "synthetic fare account use", "vector": "travel", "factor": "user_identity_data", "value": 0.42, "summary": "Generic fare accounts may create identity-linked records."},
+        {"name": "synthetic mobility system maturity", "vector": "travel", "factor": "architecture_fusion_maturity", "value": 0.44, "summary": "Mature mobility systems support aggregate correlation."},
+        {"name": "synthetic travel record retention", "vector": "travel", "factor": "retention_resolution", "value": 0.43, "summary": "Some travel records persist under generic assumptions."},
+        {"name": "synthetic travel artifacts", "vector": "travel", "factor": "devices_artifacts", "value": 0.49, "summary": "Tickets, cards, and devices create travel artifacts."},
+
+        {"name": "synthetic service footprint", "vector": "online_activity_services", "factor": "visibility", "value": 0.46, "summary": "Online services create digital exposure."},
+        {"name": "synthetic service usage rhythm", "vector": "online_activity_services", "factor": "activity_pattern", "value": 0.50, "summary": "Repeated service use creates pattern indicators."},
+        {"name": "synthetic service infrastructure", "vector": "online_activity_services", "factor": "networks_infrastructure", "value": 0.55, "summary": "Common platforms support online activity records."},
+        {"name": "synthetic location-linked services", "vector": "online_activity_services", "factor": "geospatial_context", "value": 0.39, "summary": "Some services connect activity to broad location context."},
+        {"name": "synthetic account identifiers", "vector": "online_activity_services", "factor": "user_identity_data", "value": 0.57, "summary": "Accounts and metadata can link activity to identity."},
+        {"name": "synthetic service fusion maturity", "vector": "online_activity_services", "factor": "architecture_fusion_maturity", "value": 0.52, "summary": "Mature service ecosystems support correlation."},
+        {"name": "synthetic online record persistence", "vector": "online_activity_services", "factor": "retention_resolution", "value": 0.54, "summary": "Online activity records often persist in generic assumptions."},
+        {"name": "synthetic account artifacts", "vector": "online_activity_services", "factor": "devices_artifacts", "value": 0.48, "summary": "Accounts and devices create service artifacts."},
+
+        {"name": "synthetic cross-vector correlation maturity", "vector": "radr_fusion", "factor": "architecture_fusion_maturity", "value": 0.45, "summary": "Synthetic fixture marks moderate correlation maturity."},
+        {"name": "synthetic record resolution overlap", "vector": "radr_fusion", "factor": "retention_resolution", "value": 0.43, "summary": "Synthetic fixture marks moderate retention overlap."}
+      ]
     },
-    {
-      "name": "open_data_maturity_indicator",
-      "vector": "radr_fusion",
-      "factor": "architecture_fusion_maturity",
-      "value": 0.48
+    "transit_hub_city": {
+      "display_name": "Transit Hub City",
+      "source_type": "synthetic",
+      "provenance": "Hand-authored synthetic fixture emphasizing public transit and mobility indicators.",
+      "features": [
+        {"name": "synthetic station-area density", "vector": "visual_physical", "factor": "visibility", "value": 0.70, "summary": "Dense station areas increase visible public activity."},
+        {"name": "synthetic passenger flow cadence", "vector": "visual_physical", "factor": "activity_pattern", "value": 0.66, "summary": "Passenger flows create repeated public patterns."},
+        {"name": "synthetic transit facility footprint", "vector": "visual_physical", "factor": "networks_infrastructure", "value": 0.64, "summary": "Transit facilities expand physical exposure surfaces."},
+        {"name": "synthetic hub geography", "vector": "visual_physical", "factor": "geospatial_context", "value": 0.74, "summary": "Hub geography concentrates public movement."},
+        {"name": "synthetic access credential use", "vector": "visual_physical", "factor": "user_identity_data", "value": 0.46, "summary": "Generic access interactions can create identity-linked records."},
+        {"name": "synthetic facility integration", "vector": "visual_physical", "factor": "architecture_fusion_maturity", "value": 0.50, "summary": "Integrated facilities support aggregate record correlation."},
+        {"name": "synthetic facility record persistence", "vector": "visual_physical", "factor": "retention_resolution", "value": 0.48, "summary": "Facility records may persist under generic assumptions."},
+        {"name": "synthetic passenger artifacts", "vector": "visual_physical", "factor": "devices_artifacts", "value": 0.55, "summary": "Tickets, passes, and devices create public artifacts."},
+
+        {"name": "synthetic hub signal density", "vector": "electronic_signals", "factor": "visibility", "value": 0.65, "summary": "Crowded hubs raise generic signal exposure."},
+        {"name": "synthetic departure signal rhythm", "vector": "electronic_signals", "factor": "activity_pattern", "value": 0.62, "summary": "Schedules create repeated signal patterns."},
+        {"name": "synthetic transport connectivity", "vector": "electronic_signals", "factor": "networks_infrastructure", "value": 0.72, "summary": "Transport connectivity increases signal infrastructure."},
+        {"name": "synthetic platform geography", "vector": "electronic_signals", "factor": "geospatial_context", "value": 0.68, "summary": "Concentrated platforms shape signal context."},
+        {"name": "synthetic passenger account links", "vector": "electronic_signals", "factor": "user_identity_data", "value": 0.50, "summary": "Connectivity may be associated with account metadata."},
+        {"name": "synthetic hub platform maturity", "vector": "electronic_signals", "factor": "architecture_fusion_maturity", "value": 0.56, "summary": "Mature transport platforms support correlation."},
+        {"name": "synthetic network record retention", "vector": "electronic_signals", "factor": "retention_resolution", "value": 0.50, "summary": "Some network records persist in generic assumptions."},
+        {"name": "synthetic traveler device density", "vector": "electronic_signals", "factor": "devices_artifacts", "value": 0.70, "summary": "Traveler devices generate common signal artifacts."},
+
+        {"name": "synthetic travel commerce surface", "vector": "cyber_financial", "factor": "visibility", "value": 0.52, "summary": "Travel commerce creates cyber-financial exposure."},
+        {"name": "synthetic ticket purchase rhythm", "vector": "cyber_financial", "factor": "activity_pattern", "value": 0.58, "summary": "Ticketing creates repeatable transaction patterns."},
+        {"name": "synthetic ticketing platform footprint", "vector": "cyber_financial", "factor": "networks_infrastructure", "value": 0.63, "summary": "Ticketing platforms support transaction records."},
+        {"name": "synthetic station commerce context", "vector": "cyber_financial", "factor": "geospatial_context", "value": 0.55, "summary": "Station commerce influences transaction exposure."},
+        {"name": "synthetic fare payment identifiers", "vector": "cyber_financial", "factor": "user_identity_data", "value": 0.61, "summary": "Fare payments may use account identifiers."},
+        {"name": "synthetic fare system maturity", "vector": "cyber_financial", "factor": "architecture_fusion_maturity", "value": 0.57, "summary": "Mature fare systems support correlation."},
+        {"name": "synthetic fare transaction retention", "vector": "cyber_financial", "factor": "retention_resolution", "value": 0.60, "summary": "Fare transactions often persist in generic assumptions."},
+        {"name": "synthetic payment and pass artifacts", "vector": "cyber_financial", "factor": "devices_artifacts", "value": 0.58, "summary": "Passes and payment devices create artifacts."},
+
+        {"name": "synthetic hub travel visibility", "vector": "travel", "factor": "visibility", "value": 0.76, "summary": "Transport hubs increase travel exposure."},
+        {"name": "synthetic scheduled mobility pattern", "vector": "travel", "factor": "activity_pattern", "value": 0.78, "summary": "Scheduled mobility creates repeatable travel patterns."},
+        {"name": "synthetic multimodal network", "vector": "travel", "factor": "networks_infrastructure", "value": 0.82, "summary": "Multimodal networks raise travel exposure."},
+        {"name": "synthetic route convergence", "vector": "travel", "factor": "geospatial_context", "value": 0.84, "summary": "Converging routes concentrate travel activity."},
+        {"name": "synthetic fare account identifiers", "vector": "travel", "factor": "user_identity_data", "value": 0.60, "summary": "Fare accounts can link travel activity to identity."},
+        {"name": "synthetic mobility data maturity", "vector": "travel", "factor": "architecture_fusion_maturity", "value": 0.64, "summary": "Mature mobility systems support aggregate correlation."},
+        {"name": "synthetic trip record persistence", "vector": "travel", "factor": "retention_resolution", "value": 0.58, "summary": "Trip records may persist in generic assumptions."},
+        {"name": "synthetic ticket and device artifacts", "vector": "travel", "factor": "devices_artifacts", "value": 0.70, "summary": "Tickets and devices create travel artifacts."},
+
+        {"name": "synthetic travel app footprint", "vector": "online_activity_services", "factor": "visibility", "value": 0.58, "summary": "Travel apps create online service exposure."},
+        {"name": "synthetic booking usage rhythm", "vector": "online_activity_services", "factor": "activity_pattern", "value": 0.63, "summary": "Bookings create repeatable online patterns."},
+        {"name": "synthetic mobility service platforms", "vector": "online_activity_services", "factor": "networks_infrastructure", "value": 0.66, "summary": "Mobility platforms support online activity records."},
+        {"name": "synthetic location service context", "vector": "online_activity_services", "factor": "geospatial_context", "value": 0.61, "summary": "Location services connect activity to broad place context."},
+        {"name": "synthetic passenger service accounts", "vector": "online_activity_services", "factor": "user_identity_data", "value": 0.68, "summary": "Passenger accounts can link activity to identity."},
+        {"name": "synthetic service integration maturity", "vector": "online_activity_services", "factor": "architecture_fusion_maturity", "value": 0.64, "summary": "Integrated services support correlation."},
+        {"name": "synthetic service record retention", "vector": "online_activity_services", "factor": "retention_resolution", "value": 0.62, "summary": "Service records often persist in generic assumptions."},
+        {"name": "synthetic app and account artifacts", "vector": "online_activity_services", "factor": "devices_artifacts", "value": 0.65, "summary": "Apps and accounts create service artifacts."},
+
+        {"name": "synthetic hub fusion maturity", "vector": "radr_fusion", "factor": "architecture_fusion_maturity", "value": 0.62, "summary": "Synthetic fixture marks stronger cross-vector maturity."},
+        {"name": "synthetic route-account overlap", "vector": "radr_fusion", "factor": "user_identity_data", "value": 0.58, "summary": "Synthetic fixture marks travel and account overlap."}
+      ]
+    },
+    "commercial_border_city": {
+      "display_name": "Commercial Border City",
+      "source_type": "synthetic",
+      "provenance": "Hand-authored synthetic fixture emphasizing commerce, travel gateways, and public services.",
+      "features": [
+        {"name": "synthetic gateway venue visibility", "vector": "visual_physical", "factor": "visibility", "value": 0.62, "summary": "Gateway venues increase visible public activity."},
+        {"name": "synthetic cross-district movement", "vector": "visual_physical", "factor": "activity_pattern", "value": 0.57, "summary": "Cross-district movement creates visible patterns."},
+        {"name": "synthetic logistics facility footprint", "vector": "visual_physical", "factor": "networks_infrastructure", "value": 0.59, "summary": "Logistics facilities broaden public exposure surfaces."},
+        {"name": "synthetic gateway geography", "vector": "visual_physical", "factor": "geospatial_context", "value": 0.69, "summary": "Gateway geography concentrates movement."},
+        {"name": "synthetic civic credential touchpoints", "vector": "visual_physical", "factor": "user_identity_data", "value": 0.50, "summary": "Generic credential touchpoints may create identity-linked records."},
+        {"name": "synthetic gateway system maturity", "vector": "visual_physical", "factor": "architecture_fusion_maturity", "value": 0.54, "summary": "Gateway systems can support aggregate correlation."},
+        {"name": "synthetic gateway record persistence", "vector": "visual_physical", "factor": "retention_resolution", "value": 0.52, "summary": "Gateway records may persist in generic assumptions."},
+        {"name": "synthetic document and pass artifacts", "vector": "visual_physical", "factor": "devices_artifacts", "value": 0.61, "summary": "Documents, passes, and devices create public artifacts."},
+
+        {"name": "synthetic logistics signal surface", "vector": "electronic_signals", "factor": "visibility", "value": 0.57, "summary": "Logistics activity affects generic signal exposure."},
+        {"name": "synthetic commercial signal cadence", "vector": "electronic_signals", "factor": "activity_pattern", "value": 0.54, "summary": "Commercial schedules create repeated signal patterns."},
+        {"name": "synthetic gateway connectivity", "vector": "electronic_signals", "factor": "networks_infrastructure", "value": 0.67, "summary": "Gateway connectivity increases signal infrastructure."},
+        {"name": "synthetic corridor geography", "vector": "electronic_signals", "factor": "geospatial_context", "value": 0.63, "summary": "Corridors shape signal context."},
+        {"name": "synthetic account-linked logistics", "vector": "electronic_signals", "factor": "user_identity_data", "value": 0.48, "summary": "Connectivity may be associated with account metadata."},
+        {"name": "synthetic gateway platform maturity", "vector": "electronic_signals", "factor": "architecture_fusion_maturity", "value": 0.58, "summary": "Mature gateway platforms support correlation."},
+        {"name": "synthetic connectivity retention", "vector": "electronic_signals", "factor": "retention_resolution", "value": 0.49, "summary": "Connectivity records may persist in generic assumptions."},
+        {"name": "synthetic commercial device artifacts", "vector": "electronic_signals", "factor": "devices_artifacts", "value": 0.60, "summary": "Commercial devices create signal artifacts."},
+
+        {"name": "synthetic cross-border commerce surface", "vector": "cyber_financial", "factor": "visibility", "value": 0.68, "summary": "Commercial activity raises cyber-financial exposure."},
+        {"name": "synthetic transaction cycle pattern", "vector": "cyber_financial", "factor": "activity_pattern", "value": 0.66, "summary": "Commerce cycles create repeatable transaction patterns."},
+        {"name": "synthetic merchant platform footprint", "vector": "cyber_financial", "factor": "networks_infrastructure", "value": 0.70, "summary": "Merchant platforms support transaction records."},
+        {"name": "synthetic marketplace geography", "vector": "cyber_financial", "factor": "geospatial_context", "value": 0.64, "summary": "Marketplace geography influences transaction exposure."},
+        {"name": "synthetic payment and account identifiers", "vector": "cyber_financial", "factor": "user_identity_data", "value": 0.72, "summary": "Payment accounts can link activity to identity."},
+        {"name": "synthetic commerce fusion maturity", "vector": "cyber_financial", "factor": "architecture_fusion_maturity", "value": 0.67, "summary": "Mature commerce platforms support correlation."},
+        {"name": "synthetic commerce record retention", "vector": "cyber_financial", "factor": "retention_resolution", "value": 0.70, "summary": "Commerce records often persist in generic assumptions."},
+        {"name": "synthetic payment device artifacts", "vector": "cyber_financial", "factor": "devices_artifacts", "value": 0.63, "summary": "Payment devices create commerce artifacts."},
+
+        {"name": "synthetic gateway travel visibility", "vector": "travel", "factor": "visibility", "value": 0.70, "summary": "Gateway travel raises travel exposure."},
+        {"name": "synthetic crossing cadence", "vector": "travel", "factor": "activity_pattern", "value": 0.68, "summary": "Regular gateway movement creates travel patterns."},
+        {"name": "synthetic gateway route network", "vector": "travel", "factor": "networks_infrastructure", "value": 0.74, "summary": "Gateway routes raise travel exposure."},
+        {"name": "synthetic corridor convergence", "vector": "travel", "factor": "geospatial_context", "value": 0.78, "summary": "Route convergence concentrates travel activity."},
+        {"name": "synthetic travel document touchpoints", "vector": "travel", "factor": "user_identity_data", "value": 0.66, "summary": "Generic document touchpoints can link travel records."},
+        {"name": "synthetic gateway mobility maturity", "vector": "travel", "factor": "architecture_fusion_maturity", "value": 0.62, "summary": "Mature gateway mobility systems support correlation."},
+        {"name": "synthetic trip record retention", "vector": "travel", "factor": "retention_resolution", "value": 0.61, "summary": "Trip records may persist in generic assumptions."},
+        {"name": "synthetic document and vehicle artifacts", "vector": "travel", "factor": "devices_artifacts", "value": 0.72, "summary": "Documents, vehicles, and devices create travel artifacts."},
+
+        {"name": "synthetic commerce service footprint", "vector": "online_activity_services", "factor": "visibility", "value": 0.60, "summary": "Commerce services create online exposure."},
+        {"name": "synthetic service booking rhythm", "vector": "online_activity_services", "factor": "activity_pattern", "value": 0.59, "summary": "Bookings and services create online patterns."},
+        {"name": "synthetic marketplace service platforms", "vector": "online_activity_services", "factor": "networks_infrastructure", "value": 0.65, "summary": "Marketplace platforms support online records."},
+        {"name": "synthetic location-aware commerce", "vector": "online_activity_services", "factor": "geospatial_context", "value": 0.58, "summary": "Location-aware services connect activity to broad context."},
+        {"name": "synthetic merchant account identifiers", "vector": "online_activity_services", "factor": "user_identity_data", "value": 0.70, "summary": "Service accounts can link activity to identity."},
+        {"name": "synthetic service fusion maturity", "vector": "online_activity_services", "factor": "architecture_fusion_maturity", "value": 0.66, "summary": "Integrated commerce services support correlation."},
+        {"name": "synthetic service record retention", "vector": "online_activity_services", "factor": "retention_resolution", "value": 0.64, "summary": "Service records often persist in generic assumptions."},
+        {"name": "synthetic app and document artifacts", "vector": "online_activity_services", "factor": "devices_artifacts", "value": 0.62, "summary": "Apps and documents create service artifacts."},
+
+        {"name": "synthetic commerce-travel fusion maturity", "vector": "radr_fusion", "factor": "architecture_fusion_maturity", "value": 0.65, "summary": "Synthetic fixture marks commerce and travel correlation maturity."},
+        {"name": "synthetic identity overlap", "vector": "radr_fusion", "factor": "user_identity_data", "value": 0.63, "summary": "Synthetic fixture marks generic identity overlap."},
+        {"name": "synthetic record overlap", "vector": "radr_fusion", "factor": "retention_resolution", "value": 0.61, "summary": "Synthetic fixture marks retention overlap."}
+      ]
     }
-  ]
+  }
 }

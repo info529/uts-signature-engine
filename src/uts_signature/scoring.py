@@ -1,17 +1,200 @@
-"""Placeholder bounded scoring for phase 00."""
+"""Transparent weighted scoring for Phase 01 city baseline signatures."""
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable, Mapping
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
 
-from uts_signature.confidence import confidence_from_feature_count
-from uts_signature.schemas import SignatureScore, VectorScore
+import yaml
+
+from uts_signature.confidence import confidence_for_city_baseline, confidence_from_feature_count
+from uts_signature.explanations import data_gaps_for_features, top_factor_drivers, vector_drivers
+from uts_signature.schemas import (
+    CityFeatureSet,
+    CitySignatureInput,
+    CitySignatureResult,
+    ModelRunMetadata,
+    SignatureScore,
+    VanguardFactorScore,
+    VectorScore,
+    VectorSignatureScore,
+)
 from uts_signature.vanguard import VANGUARD_FACTORS
 from uts_signature.vectors import UTS_VECTORS
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_FEATURES_PATH = ROOT / "data/samples/synthetic_city_features.json"
+DEFAULT_WEIGHTS_PATH = ROOT / "configs/scoring_weights.yaml"
+PRIMARY_VECTORS = tuple(vector for vector in UTS_VECTORS if vector != "radr_fusion")
 
 
 def _bounded_score(value: float) -> float:
     return max(0.0, min(100.0, float(value)))
+
+
+def _load_weights(path: Path = DEFAULT_WEIGHTS_PATH) -> dict[str, Any]:
+    return yaml.safe_load(path.read_text()) or {}
+
+
+def load_city_feature_sets(path: Path = DEFAULT_FEATURES_PATH) -> dict[str, CityFeatureSet]:
+    """Load synthetic/public-safe city profiles from the repository sample fixture."""
+    payload = json.loads(path.read_text())
+    profiles = payload.get("profiles", {})
+    return {
+        profile_id: CityFeatureSet(profile_id=profile_id, **profile)
+        for profile_id, profile in profiles.items()
+    }
+
+
+def load_city_signature_input(city_profile: str) -> CitySignatureInput:
+    """Load one named city signature input profile."""
+    profiles = load_city_feature_sets()
+    try:
+        feature_set = profiles[city_profile]
+    except KeyError as exc:
+        available = ", ".join(sorted(profiles))
+        raise ValueError(
+            f"Unknown city profile '{city_profile}'. Available profiles: {available}"
+        ) from exc
+    return CitySignatureInput(city_profile=city_profile, feature_set=feature_set)
+
+
+def _factor_weights(weights: Mapping[str, Any], vector: str) -> dict[str, float]:
+    configured = weights.get("factor_weights_by_vector", {}).get(vector, {})
+    return {factor: float(configured.get(factor, 1.0)) for factor in VANGUARD_FACTORS}
+
+
+def _feature_index(feature_set: CityFeatureSet) -> dict[tuple[str, str], list[float]]:
+    index: dict[tuple[str, str], list[float]] = {}
+    for feature in feature_set.features:
+        index.setdefault((feature.vector, feature.factor), []).append(feature.value)
+    return index
+
+
+def _weighted_average(scores: Mapping[str, VanguardFactorScore]) -> float:
+    weighted_total = sum(score.score * score.weight for score in scores.values())
+    weight_total = sum(score.weight for score in scores.values())
+    if weight_total == 0:
+        return 0.0
+    return _bounded_score(weighted_total / weight_total)
+
+
+def _primary_vector_score(
+    vector: str,
+    feature_set: CityFeatureSet,
+    index: Mapping[tuple[str, str], list[float]],
+    weights: Mapping[str, Any],
+) -> VectorSignatureScore:
+    factors: dict[str, VanguardFactorScore] = {}
+    vector_weights = _factor_weights(weights, vector)
+    for factor in VANGUARD_FACTORS:
+        values = index.get((vector, factor), [])
+        score = _bounded_score((sum(values) / len(values)) * 100) if values else 0.0
+        factors[factor] = VanguardFactorScore(
+            factor=factor,
+            score=score,
+            weight=vector_weights[factor],
+            feature_count=len(values),
+            source_status=feature_set.source_type,
+        )
+    return VectorSignatureScore(
+        vector=vector,
+        score=_weighted_average(factors),
+        factors=factors,
+        drivers=vector_drivers(vector, [feature.model_dump() for feature in feature_set.features]),
+    )
+
+
+def _radr_factor_score(
+    factor: str,
+    index: Mapping[tuple[str, str], list[float]],
+    primary_vectors: Mapping[str, VectorSignatureScore],
+    explicit_weight: float,
+) -> tuple[float, int]:
+    primary_scores = [primary_vectors[vector].factors[factor].score for vector in PRIMARY_VECTORS]
+    overlap_component = sum(primary_scores) / len(primary_scores)
+    explicit_values = index.get(("radr_fusion", factor), [])
+    explicit_component = (
+        _bounded_score((sum(explicit_values) / len(explicit_values)) * 100)
+        if explicit_values
+        else overlap_component
+    )
+    overlap_weight = 1.0 - explicit_weight
+    score = overlap_component * overlap_weight + explicit_component * explicit_weight
+    return _bounded_score(score), len(explicit_values)
+
+
+def _radr_vector_score(
+    feature_set: CityFeatureSet,
+    index: Mapping[tuple[str, str], list[float]],
+    primary_vectors: Mapping[str, VectorSignatureScore],
+    weights: Mapping[str, Any],
+) -> VectorSignatureScore:
+    factors: dict[str, VanguardFactorScore] = {}
+    vector_weights = _factor_weights(weights, "radr_fusion")
+    explicit_weight = float(
+        weights.get("radr_fusion_rule", {}).get("explicit_indicator_weight", 0.35)
+    )
+    for factor in VANGUARD_FACTORS:
+        score, feature_count = _radr_factor_score(factor, index, primary_vectors, explicit_weight)
+        factors[factor] = VanguardFactorScore(
+            factor=factor,
+            score=score,
+            weight=vector_weights[factor],
+            feature_count=feature_count,
+            source_status=feature_set.source_type,
+        )
+    return VectorSignatureScore(
+        vector="radr_fusion",
+        score=_weighted_average(factors),
+        factors=factors,
+        drivers=vector_drivers(
+            "radr_fusion",
+            [feature.model_dump() for feature in feature_set.features],
+        ),
+    )
+
+
+def score_city_signature(city_profile: str) -> CitySignatureResult:
+    """Score a named synthetic city profile with transparent weighted factors."""
+    weights = _load_weights()
+    city_input = load_city_signature_input(city_profile)
+    feature_set = city_input.feature_set
+    index = _feature_index(feature_set)
+    vectors: dict[str, VectorSignatureScore] = {}
+
+    for vector in PRIMARY_VECTORS:
+        vectors[vector] = _primary_vector_score(vector, feature_set, index, weights)
+    vectors["radr_fusion"] = _radr_vector_score(feature_set, index, vectors, weights)
+
+    data_gaps = data_gaps_for_features(feature.model_dump() for feature in feature_set.features)
+    confidence = confidence_for_city_baseline(
+        feature_set=feature_set,
+        expected_feature_slots=len(UTS_VECTORS) * len(VANGUARD_FACTORS),
+        data_gaps=data_gaps,
+    )
+    return CitySignatureResult(
+        city_profile=city_profile,
+        display_name=feature_set.display_name,
+        vectors=vectors,
+        confidence=confidence,
+        data_gaps=data_gaps,
+        top_drivers=top_factor_drivers(vectors),
+        model_run=ModelRunMetadata(
+            model_version=str(weights.get("model_version", "0.1.0")),
+            timestamp=datetime.now(UTC).isoformat(),
+            input_profile=city_profile,
+            scoring_method=str(
+                weights.get(
+                    "scoring_method",
+                    "weighted vector-factor scoring with transparent RADR overlap rule",
+                )
+            ),
+        ),
+    )
 
 
 def score_signature(
