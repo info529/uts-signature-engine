@@ -9,3 +9,5 @@ Confidence ratings must reflect these gaps and avoid implying precision that the
 Synthetic data is test-only. It must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons. Synthetic fixtures are not representative of any real city, real surveillance environment, or public-source evidence base.
 
 Real examples must come from public-source data with documented provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations. Until public-source ingestion is implemented, fixture-mode outputs must remain marked `data_status: test_fixture_only` and `not_for_model_validation: true`.
+
+Phase 03 local public samples prove file-backed ingestion only. A tiny illustrative sample is not representative of a real city and must not be treated as high-confidence evidence. Missing OSM/Overture feature families must be reported as data gaps rather than scored as zero exposure.

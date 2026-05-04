@@ -34,14 +34,15 @@ UTS vectors are exposure domains and final score outputs. VANGUARD factors are s
 
 - Phase 00: repo operating system, safety boundaries, hooks, docs, skills, tests
 - Phase 01: weighted scoring engine and fixture validation
-- Phase 02: public-source city feature ingestion
-- Phase 03: point-radius signature
-- Phase 04: H3 map layer
-- Phase 05: knowledge graph explanations
-- Phase 06: Bayesian / factor graph uncertainty
-- Phase 07: UI dashboard
+- Phase 02: public-source catalog
+- Phase 03: file-backed OSM/Overture public sample adapter
+- Phase 04: point-radius signature
+- Phase 05: H3 map layer
+- Phase 06: knowledge graph explanations
+- Phase 07: Bayesian / factor graph uncertainty
+- Phase 08: UI dashboard
 
-Current status: `phase_01_city_baseline_signature` is complete after quarantining test fixtures. The next recommended phase is `phase_02_public_source_city_ingestion`.
+Current status: `phase_03_file_backed_osm_overture_adapter` is active.
 
 ## Quickstart
 
@@ -52,11 +53,15 @@ python -m pip install -e ".[dev]"
 pytest
 uts-signature score --location "Washington, DC" --radius-m 1000
 uts-signature city-score --fixture-profile test_fixture_baseline --pretty
+uts-signature sources validate-manifest --path data/public_samples/osm_overture_example/source_manifest.yaml
+uts-signature public-sample score --sample-path data/public_samples/osm_overture_example --pretty
 ```
 
 The `city-score --fixture-profile` command is fixture mode only. It must not be used as a real city score, model calibration run, weight-tuning run, evidence claim, screenshot, validation result, or city comparison. Fixture outputs include `data_status: test_fixture_only` and `not_for_model_validation: true`.
 
-Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design. The repository does not perform live geocoding, live map calls, or live data fetching.
+The `public-sample` commands are local file-backed only. They validate a source manifest, load declared local raw files, extract coarse city-level features, and report missing feature families as data gaps. They do not perform live geocoding, live map calls, Overpass calls, OSMnx downloads, Overture downloads, protected scraping, or live data fetching.
+
+Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 03 does not implement point-radius scoring, H3, or dynamic map UI.
 
 ## Codex-Only Workflow
 
@@ -67,3 +72,5 @@ Before meaningful work, Codex should read the project memory and governance file
 ## Limitations
 
 Test fixtures under `data/samples/test_fixtures/` are synthetic, fixture-only, and not representative of any real city or real surveillance environment. Synthetic data must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons. Real examples must come from public-source data with provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations.
+
+The example under `data/public_samples/osm_overture_example/` is a public-sample format fixture. It is hand-curated and illustrative, not a real city extract or model evidence.

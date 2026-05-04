@@ -91,3 +91,14 @@ Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 29 te
 Decisions made: Used the user-provided PPA source-mining focus list and adjacent public-source equivalents because no local PPA checkout was found in `/workspaces`; did not copy PPA mission logic, scenario configs, proprietary labels, or narrative maneuver logic; kept all sources non-mandatory and live fetching disabled; prioritized OSM, Overture, city open data, FCC broadband, GTFS, OpenSky, and public port/trade datasets for review.
 Risks / gaps: Source terms and licenses still require per-source review before ingestion; no adapters or real public data ingestion are implemented.
 Next step: Implement the first offline public-source adapter contract after approval, starting with OSM or Overture local sample handling.
+
+## 2026-05-04 Phase 03 File-Backed OSM/Overture Adapter
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated geo_data_engineer, model_engineer, safety_reviewer, qa_reviewer, and docs_ledger roles
+Task: Started Phase 03 and implemented local file-backed OSM/Overture-style public-sample ingestion with mandatory source-manifest validation.
+Files changed: `src/uts_signature/sources/*`, `src/uts_signature/public_city_signature.py`, `src/uts_signature/feature_engineering.py`, `src/uts_signature/scoring.py`, `src/uts_signature/cli.py`, `data/public_samples/*`, tests, docs, phase status, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 42 tests; `python -m uts_signature.cli sources validate-manifest --path data/public_samples/osm_overture_example/source_manifest.yaml --pretty` returned valid JSON; `python -m uts_signature.cli public-sample score --sample-path data/public_samples/osm_overture_example --pretty` returned file-backed scoring JSON.
+Decisions made: Kept ingestion offline and file-backed only; required manifest validation before loading raw files; rejected unsafe, high personal-data-risk, synthetic-test-fixture, unknown-license, and undeclared-file samples; treated missing feature families as data gaps; preserved provenance and `not_live_fetched` metadata in outputs.
+Risks / gaps: The included OSM/Overture sample is a public-sample format fixture, not real city evidence; live fetching, Parquet loading, point-radius scoring, H3, and city open data adapters remain deferred.
+Next step: Commit Phase 03 and plan either live-disabled OSM/Overpass export workflow documentation or a city open data adapter with manifest validation.

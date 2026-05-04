@@ -1,0 +1,23 @@
+source_id: openstreetmap
+source_name: OpenStreetMap public sample format fixture
+source_family: geospatial_basemap
+public_url: https://www.openstreetmap.org/
+license_or_terms: Open Database License 1.0 attribution required for real OSM extracts
+license_or_terms_status: known
+retrieval_method: Hand-curated local GeoJSON file-format fixture; no live source access.
+retrieval_date: 2026-05-04
+geographic_scope: illustrative_nonrepresentative_sample_area
+source_type: public_sample_format_fixture
+public_repo_safe: "yes"
+personal_data_risk: low
+transformation_notes:
+  - Tiny local GeoJSON fixture with generic OSM-like tags.
+  - Does not represent a real city or real infrastructure coverage.
+  - Used only to test local file-backed ingestion contracts.
+limitations:
+  - Not model evidence.
+  - Not a real public-source extract.
+  - Not representative of any city, region, or surveillance environment.
+raw_files:
+  - raw/sample_osm_pois.geojson
+processed_outputs_allowed: true

@@ -23,3 +23,7 @@
 - ModelRunMetadata: Model version, timestamp, input profile, and scoring method for a city baseline run.
 - data_status: Output marker such as `test_fixture_only` or future `public_source`.
 - not_for_model_validation: Boolean output marker that prevents fixture scoring from being treated as calibration, validation, evidence, or a real city comparison.
+- SourceManifest: Required provenance, license, safety, raw-file, and limitation metadata for a local public sample.
+- PublicSample: Validated local sample directory with manifest and declared raw files.
+- ExtractedFeature: File-backed public-source feature with value, units, provenance, and coverage notes.
+- public_sample_file_backed: Output data status for local public samples loaded from validated files without live fetching.

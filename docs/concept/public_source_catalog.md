@@ -58,11 +58,13 @@ Rejected or deferred sources include prediction markets and analytics platforms 
 - Kalshi
 - Dune
 
-## Phase 02 Recommendation
+## Phase 03 File-Backed Adapter
 
-Phase 02 should start with an offline, non-fetching OpenStreetMap or Overture feature adapter contract. The first adapter should read a small governed public-source extract or manifest-controlled sample from `data/public_samples/`, not call external APIs by default.
+Phase 03 implements an offline, non-fetching OpenStreetMap or Overture-style feature adapter contract. The adapter reads a small manifest-controlled local sample from `data/public_samples/` and does not call external APIs.
 
 The first adapter should produce infrastructure-level features only, such as amenity density, street-network density, public transit stop density, and broad communications-infrastructure tags where available. It must not ingest personal data or infer private systems.
+
+Missing feature families are data gaps, not zero exposure. The sample must include `source_manifest.yaml`, and raw files must be listed in that manifest.
 
 ## Source Governance Notes
 

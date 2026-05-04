@@ -99,10 +99,11 @@ def _primary_vector_score(
     for factor in VANGUARD_FACTORS:
         values = index.get((vector, factor), [])
         score = _bounded_score((sum(values) / len(values)) * 100) if values else 0.0
+        weight = vector_weights[factor] if values else 0.0
         factors[factor] = VanguardFactorScore(
             factor=factor,
             score=score,
-            weight=vector_weights[factor],
+            weight=weight,
             feature_count=len(values),
             source_status=feature_set.source_type,
         )
@@ -119,8 +120,14 @@ def _radr_factor_score(
     index: Mapping[tuple[str, str], list[float]],
     primary_vectors: Mapping[str, VectorSignatureScore],
     explicit_weight: float,
-) -> tuple[float, int]:
-    primary_scores = [primary_vectors[vector].factors[factor].score for vector in PRIMARY_VECTORS]
+) -> tuple[float, int, bool]:
+    primary_scores = [
+        primary_vectors[vector].factors[factor].score
+        for vector in PRIMARY_VECTORS
+        if primary_vectors[vector].factors[factor].feature_count > 0
+    ]
+    if not primary_scores:
+        return 0.0, len(index.get(("radr_fusion", factor), [])), False
     overlap_component = sum(primary_scores) / len(primary_scores)
     explicit_values = index.get(("radr_fusion", factor), [])
     explicit_component = (
@@ -130,7 +137,7 @@ def _radr_factor_score(
     )
     overlap_weight = 1.0 - explicit_weight
     score = overlap_component * overlap_weight + explicit_component * explicit_weight
-    return _bounded_score(score), len(explicit_values)
+    return _bounded_score(score), len(explicit_values), True
 
 
 def _radr_vector_score(
@@ -145,11 +152,16 @@ def _radr_vector_score(
         weights.get("radr_fusion_rule", {}).get("explicit_indicator_weight", 0.35)
     )
     for factor in VANGUARD_FACTORS:
-        score, feature_count = _radr_factor_score(factor, index, primary_vectors, explicit_weight)
+        score, feature_count, has_overlap = _radr_factor_score(
+            factor,
+            index,
+            primary_vectors,
+            explicit_weight,
+        )
         factors[factor] = VanguardFactorScore(
             factor=factor,
             score=score,
-            weight=vector_weights[factor],
+            weight=vector_weights[factor] if has_overlap or feature_count > 0 else 0.0,
             feature_count=feature_count,
             source_status=feature_set.source_type,
         )
@@ -166,10 +178,24 @@ def _radr_vector_score(
 
 def score_city_signature(city_profile: str) -> CitySignatureResult:
     """Score a named test fixture profile with transparent weighted factors."""
-    weights = _load_weights()
     city_input = load_city_signature_input(city_profile)
     city_profile = city_input.city_profile
-    feature_set = city_input.feature_set
+    return score_city_feature_set(
+        feature_set=city_input.feature_set,
+        input_profile=city_profile,
+        data_status="test_fixture_only",
+        not_for_model_validation=city_input.feature_set.fixture_only,
+    )
+
+
+def score_city_feature_set(
+    feature_set: CityFeatureSet,
+    input_profile: str,
+    data_status: str,
+    not_for_model_validation: bool,
+) -> CitySignatureResult:
+    """Score an already-validated city feature set."""
+    weights = _load_weights()
     index = _feature_index(feature_set)
     vectors: dict[str, VectorSignatureScore] = {}
 
@@ -184,10 +210,10 @@ def score_city_signature(city_profile: str) -> CitySignatureResult:
         data_gaps=data_gaps,
     )
     return CitySignatureResult(
-        city_profile=city_profile,
+        city_profile=input_profile,
         display_name=feature_set.display_name,
-        data_status="test_fixture_only" if feature_set.fixture_only else "public_source",
-        not_for_model_validation=feature_set.fixture_only,
+        data_status=data_status,
+        not_for_model_validation=not_for_model_validation,
         vectors=vectors,
         confidence=confidence,
         data_gaps=data_gaps,
@@ -195,7 +221,7 @@ def score_city_signature(city_profile: str) -> CitySignatureResult:
         model_run=ModelRunMetadata(
             model_version=str(weights.get("model_version", "0.1.0")),
             timestamp=datetime.now(UTC).isoformat(),
-            input_profile=city_profile,
+            input_profile=input_profile,
             scoring_method=str(
                 weights.get(
                     "scoring_method",

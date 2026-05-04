@@ -31,4 +31,4 @@ def test_data_gap_generation_is_public_safe() -> None:
     )
 
     assert gaps
-    assert "No explicit synthetic indicator" in gaps[0].gap
+    assert "No explicit indicator" in gaps[0].gap

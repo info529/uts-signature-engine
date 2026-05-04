@@ -2,6 +2,8 @@
 
 This dictionary describes candidate public-source features for future UTS scoring. It is not an ingestion implementation and does not validate any source as evidence.
 
+Phase 03 implements local file-backed extraction for OSM/Overture-style GeoJSON samples. The implementation supports available feature families and reports unavailable feature families as data gaps.
+
 ## Geospatial Basemap Features
 
 - `amenity_density_by_category`: Count or density of public OSM or Overture place categories in an analysis area.
@@ -22,6 +24,11 @@ Likely factors: `visibility`, `networks_infrastructure`, `geospatial_context`, `
 - `transfer_hub_count`: Count of public transit hubs or high-connectivity transfer nodes.
 - `public_air_traffic_density`: Aggregated public aviation activity density, if terms permit.
 - `port_facility_presence`: Public port, ferry, cargo, or terminal presence.
+- `rail_station_proximity`: Presence of public rail station features in a local sample.
+- `airport_proximity`: Presence of public aviation infrastructure features in a local sample.
+- `port_proximity`: Presence of public port or ferry terminal features in a local sample.
+- `hotel_density`: Count or density of public hotel-related POIs.
+- `parking_or_toll_infrastructure_density`: Count or density of public parking or toll features.
 
 Likely vectors: `travel`, `visual_physical`, `electronic_signals`.
 

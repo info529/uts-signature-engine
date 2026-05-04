@@ -88,7 +88,7 @@ def top_factor_drivers(
 
 
 def data_gaps_for_features(features: Iterable[Mapping[str, object]]) -> list[DataGap]:
-    """Identify missing vector-by-factor synthetic indicators."""
+    """Identify missing vector-by-factor indicators."""
     present = {
         (str(feature.get("vector")), str(feature.get("factor")))
         for feature in features
@@ -102,8 +102,11 @@ def data_gaps_for_features(features: Iterable[Mapping[str, object]]) -> list[Dat
                     DataGap(
                         vector=vector,
                         factor=factor,
-                        gap="No explicit synthetic indicator provided for this vector-factor slot.",
-                        impact="The score uses a transparent zero contribution for this slot.",
+                        gap="No explicit indicator provided for this vector-factor slot.",
+                        impact=(
+                            "No feature value is asserted for this slot; the weighted "
+                            "score omits this slot rather than treating it as evidence."
+                        ),
                     )
                 )
     if not gaps:
@@ -112,12 +115,10 @@ def data_gaps_for_features(features: Iterable[Mapping[str, object]]) -> list[Dat
                 vector="all_vectors",
                 factor="all_factors",
                 gap=(
-                    "Synthetic fixture only; no live or independently verified city data "
-                    "is ingested."
+                    "No live or independently verified city data is ingested in this run."
                 ),
                 impact=(
-                    "Confidence is capped because the profile is a public-safe "
-                    "demonstration baseline."
+                    "Confidence is capped by source coverage, provenance, and data gaps."
                 ),
             )
         )

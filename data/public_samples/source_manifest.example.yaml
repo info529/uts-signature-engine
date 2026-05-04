@@ -1,15 +1,19 @@
+source_id: example_public_source
 source_name: Example public source name
-source_url: https://example.invalid/public-dataset
-license: Example license name
+source_family: example_family
+public_url: https://example.invalid/public-dataset
+license_or_terms: Example license name or source terms
+license_or_terms_status: requires_review
 retrieval_method: Manual download or scripted retrieval description
 retrieval_date: YYYY-MM-DD
-retrieved_by: Codex
 source_type: public_source_sample
-contains_personal_data: false
+geographic_scope: Example city or region
+public_repo_safe: requires_review
+personal_data_risk: low
 transformation_notes:
   - Describe filtering, aggregation, normalization, and fields retained.
 limitations:
   - Describe freshness, coverage, missing fields, known uncertainty, and source caveats.
-public_repo_review:
-  status: required_before_commit
-  notes: Confirm source is public-safe and non-sensitive before adding real data.
+raw_files:
+  - raw/example.geojson
+processed_outputs_allowed: false

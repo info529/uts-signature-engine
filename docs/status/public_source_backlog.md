@@ -8,6 +8,13 @@
 - Add feature extraction tests for infrastructure-level city features.
 - Add public-repo safety checks for public sample files.
 
+## Phase 03 File-Backed Adapter
+
+- Add tests for invalid manifests and undeclared raw files.
+- Add local GeoJSON extraction for OSM/Overture-style properties.
+- Add CLI commands for manifest validation, feature extraction, and public-sample scoring.
+- Keep Parquet, live Overpass, OSMnx, and Overture fetching deferred.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.

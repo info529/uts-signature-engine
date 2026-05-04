@@ -15,6 +15,13 @@
 - Add public-source sample handling under `data/public_samples/` after public-repo safety review.
 - Keep personal data, protected sources, live city lookup, live APIs, and dynamic map UI deferred until explicitly approved.
 
+## Phase 03
+
+- Implement local file-backed OSM/Overture GeoJSON ingestion with mandatory manifest validation.
+- Keep missing feature families as data gaps.
+- Keep live fetching and point-radius scoring deferred.
+- Next expansion should be live-disabled OSM/Overpass export workflow documentation or a city open data adapter with manifest validation.
+
 ## Later Phases
 
 - Add point-radius analysis areas after public-source city feature extraction is governed and tested.

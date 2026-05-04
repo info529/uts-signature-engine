@@ -8,9 +8,15 @@ from typing import Annotated
 
 import typer
 
+from uts_signature.public_city_signature import extract_public_sample_features, score_public_sample
 from uts_signature.scoring import DEPRECATED_PROFILE_ALIASES, score_city_signature, score_signature
+from uts_signature.sources.manifest import ManifestValidationError, load_manifest, manifest_metadata
 
 app = typer.Typer(help="UTS Signature Engine CLI.")
+sources_app = typer.Typer(help="Public source manifest tools.")
+public_sample_app = typer.Typer(help="Local public-sample tools.")
+app.add_typer(sources_app, name="sources")
+app.add_typer(public_sample_app, name="public-sample")
 
 
 @app.callback()
@@ -56,6 +62,51 @@ def city_score(
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json_text + "\n")
     typer.echo(json_text)
+
+
+@sources_app.command("validate-manifest")
+def validate_manifest(
+    path: Annotated[Path, typer.Option(help="Path to source_manifest.yaml.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Validate a local public-source manifest without live source access."""
+    try:
+        manifest = load_manifest(path)
+    except ManifestValidationError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    payload = {
+        "valid": True,
+        "path": path.as_posix(),
+        "source_manifest": manifest_metadata(manifest),
+        "not_live_fetched": True,
+    }
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@public_sample_app.command("extract-features")
+def public_sample_extract_features(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Extract features from a local public sample without network access."""
+    try:
+        payload = extract_public_sample_features(sample_path)
+    except (ManifestValidationError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@public_sample_app.command("score")
+def public_sample_score(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Score a local public sample without live fetching."""
+    try:
+        payload = score_public_sample(sample_path)
+    except (ManifestValidationError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
 
 
 if __name__ == "__main__":

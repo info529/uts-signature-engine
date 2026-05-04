@@ -1,12 +1,12 @@
 # Current Context
 
-Active phase: none
+Active phase: `phase_03_file_backed_osm_overture_adapter`
 
-Current branch: `phase/01-city-baseline-signature`
+Current branch: `phase/03-file-backed-osm-overture-adapter`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
-Next recommended phase: `phase_02_public_source_city_ingestion`.
+Next recommended phase after Phase 03: live-disabled OSM/Overpass export workflow documentation or a city open data adapter with manifest validation.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -69,3 +69,11 @@ Catalog outputs:
 - `docs/status/public_source_backlog.md`
 
 This work does not implement live fetching, does not ingest personal data, does not add API keys, and does not treat synthetic data as model evidence. Phase 02 remains pending; the recommended first adapter is an offline OpenStreetMap or Overture public-source feature reader with source-manifest validation.
+
+## 2026-05-04 Phase 03 File-Backed OSM/Overture Adapter
+
+Started Phase 03 to implement local file-backed public-source ingestion. Scope is limited to validating `source_manifest.yaml`, loading declared local OSM/Overture-style GeoJSON files, extracting coarse city-level features, and passing available features into the existing scoring engine.
+
+No live fetching, Overpass calls, OSMnx downloads, Overture downloads, protected scraping, personal data ingestion, point-radius scoring, H3, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic are in scope.
+
+The example sample under `data/public_samples/osm_overture_example/` is a public-sample format fixture only. Missing feature families are data gaps, not zero exposure.

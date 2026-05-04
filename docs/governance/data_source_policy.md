@@ -11,6 +11,8 @@ Synthetic data is allowed only as isolated test fixtures under `data/samples/tes
 
 Future real public samples must include provenance, license, retrieval method, retrieval date, source URL, transformation notes, limitations, and public-repo safety review.
 
+Local public samples must include `source_manifest.yaml`. Validation rejects missing manifests, high personal-data risk, non-public-safe manifests, unknown license status for public-safe data, synthetic test fixture source types, and undeclared raw files.
+
 Disallowed sources:
 
 - protected systems
