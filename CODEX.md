@@ -47,3 +47,14 @@ Tests run: `python -m pytest tests/test_repo_contract.py` passed; `python -m ruf
 Decisions made: Preserved existing skill bodies and added Codex YAML frontmatter using folder names as skill names; rewrote hooks to the top-level `hooks` event mapping with git-root-resolved script paths; added repository contract tests for skill frontmatter and hook JSON shape.
 Risks / gaps: Codex runtime loading should be rechecked by restarting Codex after the commit; hooks still require the Codex hooks feature/trust configuration in the local runtime.
 Next step: Restart Codex so repo skills and hooks are reloaded from the repaired configuration.
+
+## 2026-05-04 Runtime Verification
+
+Date: 2026-05-04
+Agent / subagent: Codex
+Task: Verified repaired Codex runtime setup before Phase 01 without implementing Phase 01 features.
+Files changed: `docs/status/current_context.md`, `CODEX.md`
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 13 tests.
+Decisions made: Confirmed all repo skills have valid YAML frontmatter; confirmed `.codex/hooks.json` parses and uses valid list-valued hook events; confirmed branch `phase/00-repo-operating-system`; confirmed `origin` points to public repo `https://github.com/info529/uts-signature-engine.git`.
+Risks / gaps: Branch was already ahead of `origin/phase/00-repo-operating-system` by one commit before this verification; local runtime should still be restarted by users who need startup-time skill and hook reload confirmation.
+Next step: Begin Phase 01 only after this verification commit is accepted.
