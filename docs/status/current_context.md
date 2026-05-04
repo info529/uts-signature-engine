@@ -1,12 +1,12 @@
 # Current Context
 
-Active phase: `phase_03_file_backed_osm_overture_adapter`
+Active phase: `phase_04_real_public_source_import_workflow`
 
-Current branch: `phase/03-file-backed-osm-overture-adapter`
+Current branch: `phase/04-real-public-source-import-workflow`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
-Next recommended phase after Phase 03: live-disabled OSM/Overpass export workflow documentation or a city open data adapter with manifest validation.
+Next recommended phase after Phase 04: add a real public-source sample through the offline import workflow or implement a city open data adapter with the same manifest, attribution, and checksum controls.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -77,3 +77,9 @@ Started Phase 03 to implement local file-backed public-source ingestion. Scope i
 No live fetching, Overpass calls, OSMnx downloads, Overture downloads, protected scraping, personal data ingestion, point-radius scoring, H3, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic are in scope.
 
 The example sample under `data/public_samples/osm_overture_example/` is a public-sample format fixture only. Missing feature families are data gaps, not zero exposure.
+
+## 2026-05-04 Phase 04 Real Public Source Import Workflow
+
+Started Phase 04 to support real externally downloaded public OSM/Overture-style files without live fetching. Scope is limited to sample-directory initialization, mandatory source-manifest governance fields, attribution and license metadata, raw-file declaration checks, checksum computation and verification, and import reports.
+
+The workflow does not download, scrape, geocode, or fetch live data. It does not add real city data in this phase. The existing OSM/Overture example remains a public-sample format fixture, not model evidence.

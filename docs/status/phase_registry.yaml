@@ -68,8 +68,9 @@ phases:
       - phase_01_city_baseline_signature
     public_repo_review_required: true
   phase_03_file_backed_osm_overture_adapter:
-    status: active
+    status: complete
     objective: Add local file-backed OSM/Overture-style public-sample ingestion with mandatory source-manifest validation.
+    completion_note: Phase 03 is closed as an offline adapter and format-fixture validation phase, not a real city data validation phase.
     entry_criteria:
       - Phase 02 public source catalog complete.
     exit_criteria:
@@ -90,11 +91,37 @@ phases:
     dependencies:
       - phase_02_public_source_city_ingestion
     public_repo_review_required: true
-  phase_04_point_radius_signature:
+  phase_04_real_public_source_import_workflow:
+    status: active
+    objective: Add real public-source import workflow for externally downloaded OSM/Overture-style files with manifest, attribution, license, and checksum controls.
+    entry_criteria:
+      - Phase 03 complete.
+      - Public-source catalog and feature dictionary available.
+    exit_criteria:
+      - Import workflow initializes governed sample directories without fetching data.
+      - Manifests support attribution, source license, source terms, retrieval, redistribution, and checksum fields.
+      - Import reports detect declared, undeclared, missing, and checksum-mismatched raw files.
+      - CLI commands cover init-sample, import-report, and checksum.
+      - Tests cover import governance and existing public-sample scoring.
+    key_outputs:
+      - Import workflow module
+      - Checksum helpers
+      - Provenance helpers
+      - Public geospatial sample template
+      - CLI import-governance commands
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_03_file_backed_osm_overture_adapter
+    public_repo_review_required: true
+  phase_05_point_radius_signature:
     status: pending
     objective: Add point-radius input handling and exposure scoring for local analysis areas after public-source city ingestion is governed.
     entry_criteria:
-      - Phase 03 complete.
+      - Phase 04 complete.
     exit_criteria:
       - Point-radius scoring implemented with governed public-source or test-fixture inputs.
       - No live geocoding or protected scraping required.
@@ -107,13 +134,13 @@ phases:
       - ruff check .
     owner_agent: geo_data_engineer
     dependencies:
-      - phase_03_file_backed_osm_overture_adapter
+      - phase_04_real_public_source_import_workflow
     public_repo_review_required: true
-  phase_05_h3_map_layer:
+  phase_06_h3_map_layer:
     status: pending
     objective: Add H3-ready spatial aggregation layer for public-safe map outputs.
     entry_criteria:
-      - Phase 04 complete.
+      - Phase 05 complete.
     exit_criteria:
       - H3 grid aggregation tested with governed public-source samples or test fixtures.
       - Map artifacts avoid sensitive examples.
@@ -125,13 +152,13 @@ phases:
       - ruff check .
     owner_agent: geo_data_engineer
     dependencies:
-      - phase_04_point_radius_signature
+      - phase_05_point_radius_signature
     public_repo_review_required: true
-  phase_06_knowledge_graph_explanations:
+  phase_07_knowledge_graph_explanations:
     status: pending
     objective: Add graph-backed explanation structures for vector and factor drivers.
     entry_criteria:
-      - Phase 05 complete.
+      - Phase 06 complete.
     exit_criteria:
       - Graph explanations use governed public-source samples or test fixtures.
       - Driver provenance is documented.
@@ -143,13 +170,13 @@ phases:
       - ruff check .
     owner_agent: graph_engineer
     dependencies:
-      - phase_05_h3_map_layer
+      - phase_06_h3_map_layer
     public_repo_review_required: true
-  phase_07_probabilistic_modeling:
+  phase_08_probabilistic_modeling:
     status: pending
     objective: Add Bayesian or factor graph uncertainty modeling after transparent weighted scoring is validated.
     entry_criteria:
-      - Phase 06 complete.
+      - Phase 07 complete.
       - Uncertainty assumptions documented.
     exit_criteria:
       - Probabilistic outputs are explainable and tested.
@@ -162,13 +189,13 @@ phases:
       - ruff check .
     owner_agent: model_engineer
     dependencies:
-      - phase_06_knowledge_graph_explanations
+      - phase_07_knowledge_graph_explanations
     public_repo_review_required: true
-  phase_08_ui_dashboard:
+  phase_09_ui_dashboard:
     status: pending
     objective: Build a dashboard for signatures, vector-factor matrices, drivers, confidence, and data gaps.
     entry_criteria:
-      - Phase 07 complete or dashboard scope explicitly narrowed.
+      - Phase 08 complete or dashboard scope explicitly narrowed.
     exit_criteria:
       - UI communicates limitations and avoids misuse guidance.
       - UI tests or screenshots are documented.
@@ -180,5 +207,5 @@ phases:
       - UI checks when UI framework is introduced
     owner_agent: ui_engineer
     dependencies:
-      - phase_07_probabilistic_modeling
+      - phase_08_probabilistic_modeling
     public_repo_review_required: true

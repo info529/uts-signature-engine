@@ -66,6 +66,14 @@ The first adapter should produce infrastructure-level features only, such as ame
 
 Missing feature families are data gaps, not zero exposure. The sample must include `source_manifest.yaml`, and raw files must be listed in that manifest.
 
+## Phase 04 Import Workflow
+
+Phase 04 adds a governed workflow for real user-provided public OSM/Overture-style exports. Files must be obtained outside the repository and placed in a sample directory with a completed `source_manifest.yaml`.
+
+The manifest records license and terms status, required attribution text, retrieval method, retrieval date, retrieval tool, retrieval query or area, redistribution notes, derived-output license notes, raw-file declarations, and optional SHA-256 checksums. The import workflow rejects unmanifested files, high personal-data risk, non-public-safe manifests, synthetic test fixtures, unknown license status for public repo inclusion, and checksum mismatches.
+
+No live fetching is enabled. Import reports are governance checks, not evidence claims.
+
 ## Source Governance Notes
 
 Sources marked `requires_legal_or_license_review` or `public_repo_safe: requires_review` are not approved for repository data inclusion. They are only candidates for future review.

@@ -10,6 +10,8 @@ import typer
 
 from uts_signature.public_city_signature import extract_public_sample_features, score_public_sample
 from uts_signature.scoring import DEPRECATED_PROFILE_ALIASES, score_city_signature, score_signature
+from uts_signature.sources.checksums import compute_raw_file_checksums
+from uts_signature.sources.import_workflow import build_import_report, prepare_sample_directory
 from uts_signature.sources.manifest import ManifestValidationError, load_manifest, manifest_metadata
 
 app = typer.Typer(help="UTS Signature Engine CLI.")
@@ -78,6 +80,55 @@ def validate_manifest(
         "valid": True,
         "path": path.as_posix(),
         "source_manifest": manifest_metadata(manifest),
+        "not_live_fetched": True,
+    }
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@sources_app.command("init-sample")
+def init_sample(
+    sample_id: Annotated[str, typer.Option(help="New local public sample directory id.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Create a public geospatial sample directory skeleton without fetching data."""
+    try:
+        sample_path = prepare_sample_directory(sample_id)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    payload = {
+        "created_or_ready": True,
+        "sample_path": sample_path.as_posix(),
+        "raw_dir": (sample_path / "raw").as_posix(),
+        "processed_dir": (sample_path / "processed").as_posix(),
+        "manifest_path": (sample_path / "source_manifest.yaml").as_posix(),
+        "not_live_fetched": True,
+    }
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@sources_app.command("import-report")
+def import_report(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Report import readiness, manifest status, raw files, and checksums."""
+    payload = build_import_report(sample_path).as_dict()
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@sources_app.command("checksum")
+def checksum(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Compute checksums for declared raw files without modifying raw data."""
+    report = build_import_report(sample_path)
+    raw_files = [sample_path / raw_file for raw_file in report.present_declared_raw_files]
+    payload = {
+        "sample_path": sample_path.as_posix(),
+        "raw_file_checksums": compute_raw_file_checksums(sample_path, raw_files),
+        "manifest_valid": report.manifest_valid,
+        "manifest_errors": list(report.manifest_errors),
         "not_live_fetched": True,
     }
     typer.echo(json.dumps(payload, indent=2 if pretty else None))

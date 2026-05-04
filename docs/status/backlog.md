@@ -17,14 +17,21 @@
 
 ## Phase 03
 
-- Implement local file-backed OSM/Overture GeoJSON ingestion with mandatory manifest validation.
+- Complete local file-backed OSM/Overture GeoJSON ingestion with mandatory manifest validation.
 - Keep missing feature families as data gaps.
 - Keep live fetching and point-radius scoring deferred.
-- Next expansion should be live-disabled OSM/Overpass export workflow documentation or a city open data adapter with manifest validation.
+
+## Phase 04
+
+- Implement real public-source import workflow for externally downloaded OSM/Overture-style files.
+- Require source manifest fields for attribution, license, retrieval, redistribution, checksums, public-repo safety, and limitations.
+- Keep live fetching disabled.
+- Do not add real city data until provenance and license review are complete.
+- Next expansion should add a first real public sample through this workflow or a city open data adapter using the same governance controls.
 
 ## Later Phases
 
-- Add point-radius analysis areas after public-source city feature extraction is governed and tested.
+- Add point-radius analysis areas after real public-source import governance is tested.
 - Add H3 spatial aggregation.
 - Add knowledge graph explanations.
 - Add Bayesian or factor graph uncertainty after weighted scoring is validated.

@@ -27,3 +27,7 @@
 - PublicSample: Validated local sample directory with manifest and declared raw files.
 - ExtractedFeature: File-backed public-source feature with value, units, provenance, and coverage notes.
 - public_sample_file_backed: Output data status for local public samples loaded from validated files without live fetching.
+- ImportReport: Offline public-sample governance report with manifest validity, declared and undeclared raw files, missing raw files, checksums, source status, and public-repo safety status.
+- raw_file_checksums: Manifest mapping from sample-relative raw file path to SHA-256 checksum.
+- attribution_required: Manifest boolean that requires `attribution_text` when true.
+- include_in_public_repo: Manifest boolean that requires known license or terms status before raw files are public-repo eligible.

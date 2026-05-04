@@ -4,6 +4,8 @@ This dictionary describes candidate public-source features for future UTS scorin
 
 Phase 03 implements local file-backed extraction for OSM/Overture-style GeoJSON samples. The implementation supports available feature families and reports unavailable feature families as data gaps.
 
+Phase 04 does not add new feature families. It adds import governance for real externally downloaded public OSM/Overture-style files: manifests must declare raw files, source provenance, license and attribution details, and checksums before the Phase 03 feature extraction path is used. Missing imported feature families remain data gaps, not zero exposure.
+
 ## Geospatial Basemap Features
 
 - `amenity_density_by_category`: Count or density of public OSM or Overture place categories in an analysis area.

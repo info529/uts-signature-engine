@@ -1,0 +1,30 @@
+source_id: replace_with_public_sample_id
+source_name: Replace with public source name
+source_family: geospatial_basemap
+public_url: https://example.invalid/public-source
+license_or_terms: Replace with license or source terms summary
+license_or_terms_status: requires_review
+source_license_name: Replace with license name
+source_license_url: null
+source_terms_url: null
+attribution_required: true
+attribution_text: Replace with required attribution text before use
+retrieval_method: External manual download outside this repository
+retrieval_date: YYYY-MM-DD
+downloaded_by: Replace with person or team name
+retrieval_tool: Replace with external tool, export UI, or download method
+retrieval_query_or_area: Replace with non-sensitive area or query summary
+geographic_scope: Replace with public non-sensitive scope
+source_type: public_geospatial_export
+public_repo_safe: requires_review
+personal_data_risk: low
+transformation_notes:
+  - Describe filtering, simplification, aggregation, and fields retained.
+limitations:
+  - Describe source freshness, coverage limits, missing fields, and uncertainty.
+raw_files: []
+raw_file_checksums: {}
+processed_outputs_allowed: false
+include_in_public_repo: false
+redistribution_notes: Review source terms before committing raw data.
+derived_outputs_license_notes: Derived outputs may inherit source license and attribution duties.

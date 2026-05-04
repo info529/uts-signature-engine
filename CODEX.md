@@ -102,3 +102,14 @@ Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 42 te
 Decisions made: Kept ingestion offline and file-backed only; required manifest validation before loading raw files; rejected unsafe, high personal-data-risk, synthetic-test-fixture, unknown-license, and undeclared-file samples; treated missing feature families as data gaps; preserved provenance and `not_live_fetched` metadata in outputs.
 Risks / gaps: The included OSM/Overture sample is a public-sample format fixture, not real city evidence; live fetching, Parquet loading, point-radius scoring, H3, and city open data adapters remain deferred.
 Next step: Commit Phase 03 and plan either live-disabled OSM/Overpass export workflow documentation or a city open data adapter with manifest validation.
+
+## 2026-05-04 Phase 04 Real Public Source Import Workflow
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated geo_data_engineer, model_engineer, safety_reviewer, qa_reviewer, and docs_ledger roles
+Task: Started Phase 04 and implemented the offline real public-source OSM/Overture import workflow with manifest, attribution, license, and checksum controls.
+Files changed: `src/uts_signature/sources/import_workflow.py`, `src/uts_signature/sources/checksums.py`, `src/uts_signature/sources/provenance.py`, manifest and sample loading modules, CLI, public city scoring provenance, public sample templates/manifests, tests, README, concept docs, governance docs, status docs, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 51 tests; import-report, checksum, and public-sample scoring CLI commands returned JSON without live fetching.
+Decisions made: Kept Phase 04 offline and file-backed only; added required manifest fields for attribution, license, retrieval, redistribution, checksums, and public-repo inclusion; rejected high personal-data risk, non-public-safe manifests, synthetic test fixture source types, unknown license status, undeclared raw files, and checksum mismatches; added a copyable public geospatial sample template without real city data.
+Risks / gaps: The included OSM/Overture example remains a public-sample format fixture, not model evidence or a real city extract. No live fetching, point-radius scoring, H3, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic is implemented.
+Next step: Add a first license-reviewed real public sample through the Phase 04 import workflow or implement a city open data adapter with equivalent manifest, attribution, and checksum controls.

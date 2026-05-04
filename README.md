@@ -36,13 +36,14 @@ UTS vectors are exposure domains and final score outputs. VANGUARD factors are s
 - Phase 01: weighted scoring engine and fixture validation
 - Phase 02: public-source catalog
 - Phase 03: file-backed OSM/Overture public sample adapter
-- Phase 04: point-radius signature
-- Phase 05: H3 map layer
-- Phase 06: knowledge graph explanations
-- Phase 07: Bayesian / factor graph uncertainty
-- Phase 08: UI dashboard
+- Phase 04: real public-source import workflow
+- Phase 05: point-radius signature
+- Phase 06: H3 map layer
+- Phase 07: knowledge graph explanations
+- Phase 08: Bayesian / factor graph uncertainty
+- Phase 09: UI dashboard
 
-Current status: `phase_03_file_backed_osm_overture_adapter` is active.
+Current status: `phase_04_real_public_source_import_workflow` is active.
 
 ## Quickstart
 
@@ -54,6 +55,8 @@ pytest
 uts-signature score --location "Washington, DC" --radius-m 1000
 uts-signature city-score --fixture-profile test_fixture_baseline --pretty
 uts-signature sources validate-manifest --path data/public_samples/osm_overture_example/source_manifest.yaml
+uts-signature sources import-report --sample-path data/public_samples/osm_overture_example --pretty
+uts-signature sources checksum --sample-path data/public_samples/osm_overture_example --pretty
 uts-signature public-sample score --sample-path data/public_samples/osm_overture_example --pretty
 ```
 
@@ -61,7 +64,9 @@ The `city-score --fixture-profile` command is fixture mode only. It must not be 
 
 The `public-sample` commands are local file-backed only. They validate a source manifest, load declared local raw files, extract coarse city-level features, and report missing feature families as data gaps. They do not perform live geocoding, live map calls, Overpass calls, OSMnx downloads, Overture downloads, protected scraping, or live data fetching.
 
-Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 03 does not implement point-radius scoring, H3, or dynamic map UI.
+Phase 04 adds import-governance commands for real externally downloaded public OSM/Overture-style files. Use `uts-signature sources init-sample --sample-id <id>` to create a governed sample directory, then complete the manifest, run an import report, compute checksums, and add checksum declarations before feature extraction or scoring. These commands do not fetch live data and do not modify raw files after creation.
+
+Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 04 does not implement point-radius scoring, H3, or dynamic map UI.
 
 ## Codex-Only Workflow
 

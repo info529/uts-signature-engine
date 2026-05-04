@@ -13,6 +13,7 @@ from uts_signature.schemas import CityFeature, CityFeatureSet, DataGap
 from uts_signature.scoring import score_city_feature_set
 from uts_signature.sources.manifest import manifest_metadata
 from uts_signature.sources.osm_overture_adapter import load_osm_overture_features
+from uts_signature.sources.provenance import provenance_summary
 from uts_signature.sources.public_sample_loader import load_public_sample
 
 FEATURE_TO_SCORE_INPUT: dict[str, tuple[str, str, str]] = {
@@ -165,6 +166,7 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
     payload["provenance"] = {
         "sample_path": sample_path.as_posix(),
         "raw_files": [path.relative_to(sample_path).as_posix() for path in sample.raw_files],
+        "source": provenance_summary(sample.manifest),
         "not_live_fetched": True,
         "coverage_note": (
             "Local public-sample file-backed run. Missing source feature families are "

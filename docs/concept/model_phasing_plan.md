@@ -8,22 +8,30 @@ Implement a transparent city-level baseline using synthetic and approved public 
 
 Add governed public-source city feature ingestion before real city examples or point-radius expansion. Every sample must document provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations.
 
-## Phase 3: Point-Radius Model
+## Phase 3: File-Backed Public Sample Adapter
+
+Read local OSM/Overture-style files with mandatory manifest validation. Missing public-source feature families remain data gaps, not zero exposure.
+
+## Phase 4: Real Public Source Import Workflow
+
+Support externally downloaded public geospatial files with source manifests, attribution fields, license fields, retrieval provenance, checksum validation, and import reports. Do not implement live fetching.
+
+## Phase 5: Point-Radius Model
 
 Add coordinate and radius inputs to estimate local exposure around an analysis area. Keep live geocoding and live API calls out until data source policies are approved.
 
-## Phase 4: H3 Map Layer
+## Phase 6: H3 Map Layer
 
 Add H3-ready spatial aggregation for public-safe map outputs and test-only fixtures or governed public-source samples.
 
-## Phase 5: Knowledge Graph Explanations
+## Phase 7: Knowledge Graph Explanations
 
 Represent relationships among features, vectors, factors, evidence sources, and explanations in a graph structure.
 
-## Phase 6: Bayesian / Factor Graph Uncertainty
+## Phase 8: Bayesian / Factor Graph Uncertainty
 
 Introduce probabilistic uncertainty only after weighted scoring is stable and documented.
 
-## Phase 7: UI Dashboard
+## Phase 9: UI Dashboard
 
 Build a dashboard for signature cards, radar charts, vector-by-factor matrices, top drivers, confidence, and data gaps.

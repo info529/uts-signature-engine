@@ -18,7 +18,8 @@ def test_phase_01_is_complete_after_fixture_quarantine() -> None:
     assert registry["phases"]["phase_00_repo_operating_system"]["status"] == "complete"
     assert registry["phases"]["phase_01_city_baseline_signature"]["status"] == "complete"
     assert registry["phases"]["phase_02_public_source_city_ingestion"]["status"] == "complete"
-    assert registry["phases"]["phase_03_file_backed_osm_overture_adapter"]["status"] == "active"
+    assert registry["phases"]["phase_03_file_backed_osm_overture_adapter"]["status"] == "complete"
+    assert registry["phases"]["phase_04_real_public_source_import_workflow"]["status"] == "active"
 
 
 def test_repo_skills_have_codex_frontmatter() -> None:

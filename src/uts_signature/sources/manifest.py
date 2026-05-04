@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 REQUIRED_MANIFEST_FIELDS: tuple[str, ...] = (
     "source_id",
@@ -25,6 +25,21 @@ REQUIRED_MANIFEST_FIELDS: tuple[str, ...] = (
     "limitations",
     "raw_files",
     "processed_outputs_allowed",
+    "attribution_required",
+    "source_license_name",
+    "downloaded_by",
+    "retrieval_tool",
+    "retrieval_query_or_area",
+    "raw_file_checksums",
+    "include_in_public_repo",
+    "redistribution_notes",
+    "derived_outputs_license_notes",
+)
+
+SURVEILLANCE_COVERAGE_CLAIM_TERMS: tuple[str, ...] = (
+    "real surveillance coverage",
+    "surveillance coverage claim",
+    "represents surveillance coverage",
 )
 
 
@@ -49,6 +64,18 @@ class SourceManifest(BaseModel):
     limitations: list[str]
     raw_files: list[str] = Field(min_length=1)
     processed_outputs_allowed: bool
+    attribution_required: bool
+    attribution_text: str | None = None
+    source_license_name: str
+    source_license_url: str | None = None
+    source_terms_url: str | None = None
+    downloaded_by: str
+    retrieval_tool: str
+    retrieval_query_or_area: str
+    raw_file_checksums: dict[str, str] = Field(default_factory=dict)
+    include_in_public_repo: bool
+    redistribution_notes: str
+    derived_outputs_license_notes: str
 
     @field_validator("retrieval_date", mode="before")
     @classmethod
@@ -82,6 +109,35 @@ class SourceManifest(BaseModel):
         if value == "unknown":
             raise ValueError("license_or_terms_status unknown is not allowed")
         return value
+
+    @model_validator(mode="after")
+    def validate_public_sample_governance(self) -> SourceManifest:
+        if self.include_in_public_repo and self.license_or_terms_status != "known":
+            raise ValueError(
+                "include_in_public_repo true requires license_or_terms_status known"
+            )
+        if self.attribution_required and not (self.attribution_text or "").strip():
+            raise ValueError("attribution_text is required when attribution_required is true")
+        raw_file_set = set(self.raw_files)
+        extra_checksum_files = set(self.raw_file_checksums) - raw_file_set
+        if extra_checksum_files:
+            names = ", ".join(sorted(extra_checksum_files))
+            raise ValueError(f"raw_file_checksums contains undeclared raw files: {names}")
+        text_fields = [
+            self.source_name,
+            self.license_or_terms,
+            self.retrieval_method,
+            self.geographic_scope,
+            self.redistribution_notes,
+            self.derived_outputs_license_notes,
+            *(self.transformation_notes or []),
+            *(self.limitations or []),
+        ]
+        joined = " ".join(text_fields).lower()
+        for term in SURVEILLANCE_COVERAGE_CLAIM_TERMS:
+            if term in joined:
+                raise ValueError("manifest must not claim real surveillance coverage")
+        return self
 
 
 def load_manifest(path: Path) -> SourceManifest:

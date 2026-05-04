@@ -15,6 +15,14 @@
 - Add CLI commands for manifest validation, feature extraction, and public-sample scoring.
 - Keep Parquet, live Overpass, OSMnx, and Overture fetching deferred.
 
+## Phase 04 Import Workflow
+
+- Add source-manifest fields for attribution, source license, source terms, downloader, retrieval tool, retrieval query or area, checksums, public-repo inclusion, redistribution notes, and derived-output license notes.
+- Add import reports that identify declared files, undeclared files, missing files, checksum status, source status, and public-repo safety status.
+- Add a copyable public geospatial sample template without real city data.
+- Keep live fetching disabled.
+- Next public-source work should onboard one license-reviewed real public sample or implement a city open data adapter with equivalent manifest validation.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.
