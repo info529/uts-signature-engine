@@ -6,7 +6,10 @@ Approved initial sources:
 - Overture data
 - city open data
 - sample files with documented provenance
-- synthetic fixtures
+
+Synthetic data is allowed only as isolated test fixtures under `data/samples/test_fixtures/`. It must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons.
+
+Future real public samples must include provenance, license, retrieval method, retrieval date, source URL, transformation notes, limitations, and public-repo safety review.
 
 Disallowed sources:
 

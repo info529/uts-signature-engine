@@ -1,6 +1,6 @@
 # UTS Signature Engine
 
-UTS Signature Engine is a public, defensive, analytic project for estimating a location-specific Ubiquitous Technical Surveillance exposure signature from public geospatial indicators, public infrastructure indicators, and synthetic or sample data.
+UTS Signature Engine is a public, defensive, analytic project for estimating a location-specific Ubiquitous Technical Surveillance exposure signature from public geospatial indicators, public infrastructure indicators, and documented public-source sample data.
 
 The repository is public from the start. Every file, fixture, example, comment, and issue must be safe for public release. The project is for defensive exposure assessment, OPSEC awareness, analytic sensemaking, public-data research, educational modeling, and uncertainty-aware risk visualization. It must not provide exploit guidance, surveillance evasion guidance, collection tasking, bypass instructions, credential theft support, stalking support, individual targeting, personal-data ingestion in the MVP, or use of stolen, leaked, classified, proprietary, protected, or scraped protected data.
 
@@ -28,19 +28,20 @@ VANGUARD is the factor schema used to score and explain each vector:
 7. Retention / Resolution
 8. Devices / Artifacts
 
-UTS vectors are exposure domains and final score outputs. VANGUARD factors are scoring and explanation dimensions applied across each vector. The initial implementation supports a vector-by-factor scoring matrix using placeholder synthetic scoring.
+UTS vectors are exposure domains and final score outputs. VANGUARD factors are scoring and explanation dimensions applied across each vector. The current implementation supports a vector-by-factor scoring engine and test-only fixture scoring.
 
 ## Phase Plan
 
 - Phase 00: repo operating system, safety boundaries, hooks, docs, skills, tests
-- Phase 01: weighted city baseline signature
-- Phase 02: point-radius signature
-- Phase 03: H3 map layer
-- Phase 04: knowledge graph explanations
-- Phase 05: Bayesian / factor graph uncertainty
-- Phase 06: UI dashboard
+- Phase 01: weighted scoring engine and fixture validation
+- Phase 02: public-source city feature ingestion
+- Phase 03: point-radius signature
+- Phase 04: H3 map layer
+- Phase 05: knowledge graph explanations
+- Phase 06: Bayesian / factor graph uncertainty
+- Phase 07: UI dashboard
 
-Current status: `phase_00_repo_operating_system` is active.
+Current status: `phase_01_city_baseline_signature` is complete after quarantining test fixtures. The next recommended phase is `phase_02_public_source_city_ingestion`.
 
 ## Quickstart
 
@@ -50,9 +51,12 @@ source .venv/bin/activate
 python -m pip install -e ".[dev]"
 pytest
 uts-signature score --location "Washington, DC" --radius-m 1000
+uts-signature city-score --fixture-profile test_fixture_baseline --pretty
 ```
 
-Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design. Phase 00 does not perform live geocoding, live map calls, or live data fetching.
+The `city-score --fixture-profile` command is fixture mode only. It must not be used as a real city score, model calibration run, weight-tuning run, evidence claim, screenshot, validation result, or city comparison. Fixture outputs include `data_status: test_fixture_only` and `not_for_model_validation: true`.
+
+Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design. The repository does not perform live geocoding, live map calls, or live data fetching.
 
 ## Codex-Only Workflow
 
@@ -62,4 +66,4 @@ Before meaningful work, Codex should read the project memory and governance file
 
 ## Limitations
 
-The current code is a placeholder scaffold. It uses synthetic/sample data only and does not implement live APIs, full model logic, map UI, probabilistic modeling, factor graphs, or personal data ingestion.
+Test fixtures under `data/samples/test_fixtures/` are synthetic, fixture-only, and not representative of any real city or real surveillance environment. Synthetic data must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons. Real examples must come from public-source data with provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations.

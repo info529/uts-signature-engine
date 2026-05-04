@@ -13,4 +13,4 @@ The repository must not contain:
 - proprietary or non-public datasets
 - sensitive operational examples
 
-Examples must use synthetic fixtures or clearly public non-sensitive data. All data provenance must be documented before source onboarding.
+Real examples must use clearly public non-sensitive data with documented provenance. Synthetic data is allowed only as isolated test fixtures and must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons.

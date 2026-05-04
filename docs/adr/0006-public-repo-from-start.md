@@ -14,4 +14,4 @@ The project has a dual-use topic area and must maintain defensive analytic bound
 
 ## Consequences
 
-All fixtures are synthetic unless clearly public and non-sensitive. Secrets, personal data, classified markings, non-public datasets, sensitive operational details, exploit guidance, and evasion guidance are disallowed.
+Synthetic data is allowed only as test-only fixtures. Real examples must be clearly public, non-sensitive, and documented with provenance. Secrets, personal data, classified markings, non-public datasets, sensitive operational details, exploit guidance, and evasion guidance are disallowed.

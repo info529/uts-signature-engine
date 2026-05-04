@@ -23,8 +23,9 @@ phases:
     dependencies: []
     public_repo_review_required: true
   phase_01_city_baseline_signature:
-    status: active
-    objective: Implement transparent weighted city baseline signatures from synthetic and approved public city-profile inputs.
+    status: complete
+    objective: Implement transparent weighted city baseline scoring engine and quarantine test fixtures before public-source ingestion.
+    completion_note: Phase 01 is closed as a scoring-engine and fixture-validation phase, not a real-data validation phase.
     entry_criteria:
       - Phase 00 complete.
       - Public-safe city-profile schema approved.
@@ -32,10 +33,11 @@ phases:
       - City baseline scoring implemented.
       - Data provenance and confidence handling documented.
       - Tests cover vector-factor scoring.
+      - Synthetic fixtures are quarantined as test-only and cannot produce high-confidence outputs.
     key_outputs:
       - City baseline scorer
-      - Synthetic city fixtures
-      - Baseline report output
+      - Test-only fixture profiles
+      - Fixture-mode JSON output with test-only metadata
     tests_required:
       - pytest
       - ruff check .
@@ -43,13 +45,34 @@ phases:
     dependencies:
       - phase_00_repo_operating_system
     public_repo_review_required: true
-  phase_02_point_radius_signature:
+  phase_02_public_source_city_ingestion:
     status: pending
-    objective: Add point-radius input handling and exposure scoring for local analysis areas.
+    objective: Add governed public-source city feature ingestion before real city examples or point-radius scoring.
     entry_criteria:
       - Phase 01 complete.
     exit_criteria:
-      - Point-radius scoring implemented with synthetic fixtures.
+      - Public-source city feature schema implemented.
+      - Source manifest requirements enforced for sample data.
+      - No personal data, protected scraping, or live API dependency required.
+    key_outputs:
+      - Public-source feature ingestion module
+      - Source manifest examples
+      - Public-source sample validation
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_01_city_baseline_signature
+    public_repo_review_required: true
+  phase_03_point_radius_signature:
+    status: pending
+    objective: Add point-radius input handling and exposure scoring for local analysis areas after public-source city ingestion is governed.
+    entry_criteria:
+      - Phase 02 complete.
+    exit_criteria:
+      - Point-radius scoring implemented with governed public-source or test-fixture inputs.
       - No live geocoding or protected scraping required.
     key_outputs:
       - Point-radius scorer
@@ -60,9 +83,9 @@ phases:
       - ruff check .
     owner_agent: geo_data_engineer
     dependencies:
-      - phase_01_city_baseline_signature
+      - phase_02_public_source_city_ingestion
     public_repo_review_required: true
-  phase_03_h3_map_layer:
+  phase_04_h3_map_layer:
     status: pending
     objective: Add H3-ready spatial aggregation layer for public-safe map outputs.
     entry_criteria:
@@ -78,9 +101,9 @@ phases:
       - ruff check .
     owner_agent: geo_data_engineer
     dependencies:
-      - phase_02_point_radius_signature
+      - phase_03_point_radius_signature
     public_repo_review_required: true
-  phase_04_knowledge_graph_explanations:
+  phase_05_knowledge_graph_explanations:
     status: pending
     objective: Add graph-backed explanation structures for vector and factor drivers.
     entry_criteria:
@@ -96,9 +119,9 @@ phases:
       - ruff check .
     owner_agent: graph_engineer
     dependencies:
-      - phase_03_h3_map_layer
+      - phase_04_h3_map_layer
     public_repo_review_required: true
-  phase_05_probabilistic_modeling:
+  phase_06_probabilistic_modeling:
     status: pending
     objective: Add Bayesian or factor graph uncertainty modeling after transparent weighted scoring is validated.
     entry_criteria:
@@ -115,9 +138,9 @@ phases:
       - ruff check .
     owner_agent: model_engineer
     dependencies:
-      - phase_04_knowledge_graph_explanations
+      - phase_05_knowledge_graph_explanations
     public_repo_review_required: true
-  phase_06_ui_dashboard:
+  phase_07_ui_dashboard:
     status: pending
     objective: Build a dashboard for signatures, vector-factor matrices, drivers, confidence, and data gaps.
     entry_criteria:
@@ -133,5 +156,5 @@ phases:
       - UI checks when UI framework is introduced
     owner_agent: ui_engineer
     dependencies:
-      - phase_05_probabilistic_modeling
+      - phase_06_probabilistic_modeling
     public_repo_review_required: true

@@ -1,0 +1,15 @@
+source_name: Example public source name
+source_url: https://example.invalid/public-dataset
+license: Example license name
+retrieval_method: Manual download or scripted retrieval description
+retrieval_date: YYYY-MM-DD
+retrieved_by: Codex
+source_type: public_source_sample
+contains_personal_data: false
+transformation_notes:
+  - Describe filtering, aggregation, normalization, and fields retained.
+limitations:
+  - Describe freshness, coverage, missing fields, known uncertainty, and source caveats.
+public_repo_review:
+  status: required_before_commit
+  notes: Confirm source is public-safe and non-sensitive before adding real data.

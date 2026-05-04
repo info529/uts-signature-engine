@@ -25,13 +25,15 @@ class CityFeature(BaseModel):
     factor: str
     value: float = Field(ge=0, le=1)
     summary: str
-    source: str = "synthetic"
+    source: str = "synthetic_test_fixture"
 
 
 class CityFeatureSet(BaseModel):
     profile_id: str
     display_name: str
-    source_type: str = "synthetic"
+    source_type: str = "synthetic_test_fixture"
+    fixture_only: bool = True
+    not_representative: bool = True
     provenance: str
     features: list[CityFeature]
 
@@ -94,6 +96,8 @@ class SignatureScore(BaseModel):
 class CitySignatureResult(BaseModel):
     city_profile: str
     display_name: str
+    data_status: str
+    not_for_model_validation: bool
     vectors: dict[str, VectorSignatureScore]
     confidence: str
     data_gaps: list[DataGap]

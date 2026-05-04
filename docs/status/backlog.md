@@ -2,18 +2,20 @@
 
 ## Phase 01
 
-- Validate Phase 01 city baseline outputs against additional synthetic fixtures as needed.
-- Consider a small golden-output fixture after the weighted scoring contract stabilizes.
+- Closed as scoring-engine and fixture-validation only.
+- Keep synthetic data quarantined under `data/samples/test_fixtures/`.
+- Do not use synthetic data for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons.
 
 ## Phase 02
 
-- Add point-radius analysis areas using synthetic fixtures and no live geocoding.
-- Define public-safe point/radius schema and fixture provenance.
-- Document how point-radius scoring differs from city baseline scoring.
-- Keep live data fetching, live city lookup, and dynamic map UI deferred.
+- Implement public-source city feature ingestion before point-radius expansion.
+- Define source manifests with provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations.
+- Add public-source sample handling under `data/public_samples/` after public-repo safety review.
+- Keep personal data, protected sources, live city lookup, live APIs, and dynamic map UI deferred until explicitly approved.
 
 ## Later Phases
 
+- Add point-radius analysis areas after public-source city feature extraction is governed and tested.
 - Add H3 spatial aggregation.
 - Add knowledge graph explanations.
 - Add Bayesian or factor graph uncertainty after weighted scoring is validated.

@@ -26,9 +26,14 @@ from uts_signature.vanguard import VANGUARD_FACTORS
 from uts_signature.vectors import UTS_VECTORS
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_FEATURES_PATH = ROOT / "data/samples/synthetic_city_features.json"
+DEFAULT_FEATURES_PATH = ROOT / "data/samples/test_fixtures/city_feature_fixtures.json"
 DEFAULT_WEIGHTS_PATH = ROOT / "configs/scoring_weights.yaml"
 PRIMARY_VECTORS = tuple(vector for vector in UTS_VECTORS if vector != "radr_fusion")
+DEPRECATED_PROFILE_ALIASES: dict[str, str] = {
+    "baseline_metro": "test_fixture_baseline",
+    "transit_hub_city": "test_fixture_transit_hub",
+    "commercial_border_city": "test_fixture_commercial_crossing",
+}
 
 
 def _bounded_score(value: float) -> float:
@@ -40,7 +45,7 @@ def _load_weights(path: Path = DEFAULT_WEIGHTS_PATH) -> dict[str, Any]:
 
 
 def load_city_feature_sets(path: Path = DEFAULT_FEATURES_PATH) -> dict[str, CityFeatureSet]:
-    """Load synthetic/public-safe city profiles from the repository sample fixture."""
+    """Load test-only fixture profiles from the repository fixture file."""
     payload = json.loads(path.read_text())
     profiles = payload.get("profiles", {})
     return {
@@ -50,7 +55,8 @@ def load_city_feature_sets(path: Path = DEFAULT_FEATURES_PATH) -> dict[str, City
 
 
 def load_city_signature_input(city_profile: str) -> CitySignatureInput:
-    """Load one named city signature input profile."""
+    """Load one named test fixture signature input profile."""
+    city_profile = DEPRECATED_PROFILE_ALIASES.get(city_profile, city_profile)
     profiles = load_city_feature_sets()
     try:
         feature_set = profiles[city_profile]
@@ -159,9 +165,10 @@ def _radr_vector_score(
 
 
 def score_city_signature(city_profile: str) -> CitySignatureResult:
-    """Score a named synthetic city profile with transparent weighted factors."""
+    """Score a named test fixture profile with transparent weighted factors."""
     weights = _load_weights()
     city_input = load_city_signature_input(city_profile)
+    city_profile = city_input.city_profile
     feature_set = city_input.feature_set
     index = _feature_index(feature_set)
     vectors: dict[str, VectorSignatureScore] = {}
@@ -179,6 +186,8 @@ def score_city_signature(city_profile: str) -> CitySignatureResult:
     return CitySignatureResult(
         city_profile=city_profile,
         display_name=feature_set.display_name,
+        data_status="test_fixture_only" if feature_set.fixture_only else "public_source",
+        not_for_model_validation=feature_set.fixture_only,
         vectors=vectors,
         confidence=confidence,
         data_gaps=data_gaps,

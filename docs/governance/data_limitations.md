@@ -5,3 +5,7 @@ Public data is incomplete. Source freshness, local coverage, and collection meth
 Mapped camera data is sparse and inconsistent. Private, commercial, and government systems may not be observable. Telecom and platform telemetry are not available to the MVP and must be represented as blind spots, not inferred as facts.
 
 Confidence ratings must reflect these gaps and avoid implying precision that the data cannot support.
+
+Synthetic data is test-only. It must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons. Synthetic fixtures are not representative of any real city, real surveillance environment, or public-source evidence base.
+
+Real examples must come from public-source data with documented provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations. Until public-source ingestion is implemented, fixture-mode outputs must remain marked `data_status: test_fixture_only` and `not_for_model_validation: true`.

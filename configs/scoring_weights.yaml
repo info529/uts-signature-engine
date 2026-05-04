@@ -1,7 +1,7 @@
 version: 0.2.0
 model_version: phase-01-city-baseline-v0.2.0
 status: phase_01_city_baseline
-description: Transparent auditable weights for synthetic city baseline scoring.
+description: Transparent auditable engineering weights for fixture-only scoring tests. These weights are not calibrated from synthetic data.
 scoring_method: weighted vector-factor scoring with transparent RADR cross-vector overlap
 radr_fusion_rule:
   overlap_component_weight: 0.65

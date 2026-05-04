@@ -1,12 +1,14 @@
 # Current Context
 
-Active phase: `phase_01_city_baseline_signature`
+Active phase: none
 
 Current branch: `phase/01-city-baseline-signature`
 
-The repository is implementing the Phase 01 city baseline UTS signature MVP for defensive analytic exposure modeling. Phase 01 is limited to a transparent weighted city-level baseline using synthetic/public-safe city profiles, explicit scoring weights, vector-by-factor outputs, confidence labels, explanation drivers, and data gaps.
+Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
-Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples.
+Next recommended phase: `phase_02_public_source_city_ingestion`.
+
+Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
 ## 2026-05-04 Codex Runtime Loading Repair
 
@@ -46,3 +48,11 @@ Objective: implement a transparent weighted city baseline signature using synthe
 Current branch: `phase/01-city-baseline-signature`.
 
 Public-safety constraints: fixtures are synthetic and do not represent real surveillance coverage; no live data fetching, no personal data, no external API calls, no map UI, and no probabilistic, factor graph, or knowledge graph logic are in scope for Phase 01.
+
+## 2026-05-04 Phase 01A Fixture Quarantine
+
+Phase 01A corrected synthetic-data governance before public-source ingestion. The former city-like fixture profiles were moved to `data/samples/test_fixtures/city_feature_fixtures.json` and renamed to `test_fixture_baseline`, `test_fixture_transit_hub`, and `test_fixture_commercial_crossing`.
+
+Fixture files and fixture outputs are explicitly marked test-only with `fixture_only`, `not_representative`, `data_status: test_fixture_only`, and `not_for_model_validation: true`. Fixture confidence is capped at `low-medium`.
+
+Phase 01 is now closed as a scoring-engine and fixture-validation phase only. The next phase should prioritize public-source city feature ingestion before point-radius expansion.

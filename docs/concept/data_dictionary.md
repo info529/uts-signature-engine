@@ -2,7 +2,7 @@
 
 - LocationInput: User-provided location string or coordinate input.
 - AnalysisArea: Spatial area derived from city, coordinate, radius, or future route inputs.
-- ObservedFeature: Public, approved, or synthetic indicator used by scoring.
+- ObservedFeature: Public or approved indicator used by scoring.
 - UTSVector: One of the six exposure output domains.
 - VanguardFactor: One of the eight VANGUARD scoring and explanation dimensions.
 - VectorFactorScore: Score for one UTS vector and one VANGUARD factor.
@@ -14,10 +14,12 @@
 - ModelRun: Metadata for a scoring run.
 - ConfidenceRating: Bounded confidence label.
 - ExplanationDriver: Human-readable driver that cites vector and factor context.
-- CitySignatureInput: Named synthetic/public-safe city profile selected for Phase 01 scoring.
-- CityFeatureSet: Collection of synthetic city features, provenance, source status, and profile metadata.
+- CitySignatureInput: Named fixture or future public-source city profile selected for scoring.
+- CityFeatureSet: Collection of city features, provenance, source status, fixture flags, and profile metadata.
 - VanguardFactorScore: Bounded 0 to 100 score for one VANGUARD factor within a UTS vector, including weight and feature count.
 - VectorSignatureScore: Bounded 0 to 100 UTS vector score with all eight factor scores and vector drivers.
 - CitySignatureResult: Full Phase 01 city baseline output with six vectors, confidence, data gaps, drivers, and model run metadata.
 - DataGap: Missing or limited evidence note that describes uncertainty impact without operational guidance.
 - ModelRunMetadata: Model version, timestamp, input profile, and scoring method for a city baseline run.
+- data_status: Output marker such as `test_fixture_only` or future `public_source`.
+- not_for_model_validation: Boolean output marker that prevents fixture scoring from being treated as calibration, validation, evidence, or a real city comparison.

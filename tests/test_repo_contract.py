@@ -12,11 +12,12 @@ def test_project_memory_files_exist() -> None:
     assert (ROOT / "docs/status/phase_registry.yaml").exists()
 
 
-def test_active_phase_is_phase_01_city_baseline_signature() -> None:
+def test_phase_01_is_complete_after_fixture_quarantine() -> None:
     registry = yaml.safe_load((ROOT / "docs/status/phase_registry.yaml").read_text())
 
     assert registry["phases"]["phase_00_repo_operating_system"]["status"] == "complete"
-    assert registry["phases"]["phase_01_city_baseline_signature"]["status"] == "active"
+    assert registry["phases"]["phase_01_city_baseline_signature"]["status"] == "complete"
+    assert registry["phases"]["phase_02_public_source_city_ingestion"]["status"] == "pending"
 
 
 def test_repo_skills_have_codex_frontmatter() -> None:
@@ -44,3 +45,28 @@ def test_codex_hooks_json_matches_loader_contract() -> None:
             for handler in hook_group["hooks"]:
                 assert handler["type"]
                 assert handler["command"]
+
+
+def test_docs_do_not_present_test_fixtures_as_representative_examples() -> None:
+    docs_to_check = [
+        ROOT / "README.md",
+        ROOT / "docs/concept/uts_signature_model.md",
+        ROOT / "docs/concept/vanguard_factor_model.md",
+        ROOT / "docs/concept/model_assumptions.md",
+        ROOT / "docs/governance/data_source_policy.md",
+        ROOT / "docs/governance/data_limitations.md",
+        ROOT / "docs/status/current_context.md",
+        ROOT / "docs/status/backlog.md",
+    ]
+    forbidden = [
+        "baseline_metro",
+        "transit_hub_city",
+        "commercial_border_city",
+        "synthetic city profiles",
+        "synthetic examples",
+    ]
+
+    for doc_path in docs_to_check:
+        text = doc_path.read_text()
+        for phrase in forbidden:
+            assert phrase not in text, f"{phrase} found in {doc_path}"

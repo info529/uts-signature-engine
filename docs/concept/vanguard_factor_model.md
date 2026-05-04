@@ -26,4 +26,6 @@ Phase 01 applies all eight VANGUARD factors to every UTS vector. The result is a
 
 This keeps the model distinction explicit: UTS vectors are the output domains, while VANGUARD factors explain why each output domain scores higher or lower. The same factor can carry different weights by vector. For example, `geospatial_context` is weighted more strongly for `travel`, while `user_identity_data` is weighted more strongly for `cyber_financial` and `online_activity_services`.
 
-The `radr_fusion` vector is not a black-box fusion model in Phase 01. It uses a documented overlap rule across the other five vectors and optional synthetic RADR/fusion indicators. Knowledge graph, Bayesian, and factor graph logic remain deferred to later phases.
+The `radr_fusion` vector is not a black-box fusion model in Phase 01. It uses a documented overlap rule across the other five vectors and optional fixture RADR/fusion indicators. Knowledge graph, Bayesian, and factor graph logic remain deferred to later phases.
+
+The fixture matrix is for unit testing only. Synthetic data must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons. Public-source feature ingestion must provide real provenance before any example is presented as evidence.

@@ -1,11 +1,15 @@
 {
   "version": "0.2.0",
-  "source_type": "synthetic",
-  "description": "Public-safe synthetic city profiles for Phase 01 deterministic scoring. These examples do not represent real surveillance coverage.",
+  "source_type": "synthetic_test_fixture",
+  "fixture_only": true,
+  "not_representative": true,
+  "description": "Public-safe test-only city feature fixtures for Phase 01 deterministic scoring. These fixtures are not representative and must not be used for calibration, demos, validation, evidence claims, screenshots, or city comparisons.",
   "profiles": {
-    "baseline_metro": {
-      "display_name": "Baseline Metro",
-      "source_type": "synthetic",
+    "test_fixture_baseline": {
+      "display_name": "Test Fixture Baseline",
+      "source_type": "synthetic_test_fixture",
+      "fixture_only": true,
+      "not_representative": true,
       "provenance": "Hand-authored synthetic fixture for public-safe model tests.",
       "features": [
         {"name": "synthetic mixed-use venue density", "vector": "visual_physical", "factor": "visibility", "value": 0.56, "summary": "Generic venue density raises visible public-space exposure."},
@@ -57,9 +61,11 @@
         {"name": "synthetic record resolution overlap", "vector": "radr_fusion", "factor": "retention_resolution", "value": 0.43, "summary": "Synthetic fixture marks moderate retention overlap."}
       ]
     },
-    "transit_hub_city": {
-      "display_name": "Transit Hub City",
-      "source_type": "synthetic",
+    "test_fixture_transit_hub": {
+      "display_name": "Test Fixture Transit Hub",
+      "source_type": "synthetic_test_fixture",
+      "fixture_only": true,
+      "not_representative": true,
       "provenance": "Hand-authored synthetic fixture emphasizing public transit and mobility indicators.",
       "features": [
         {"name": "synthetic station-area density", "vector": "visual_physical", "factor": "visibility", "value": 0.70, "summary": "Dense station areas increase visible public activity."},
@@ -111,9 +117,11 @@
         {"name": "synthetic route-account overlap", "vector": "radr_fusion", "factor": "user_identity_data", "value": 0.58, "summary": "Synthetic fixture marks travel and account overlap."}
       ]
     },
-    "commercial_border_city": {
-      "display_name": "Commercial Border City",
-      "source_type": "synthetic",
+    "test_fixture_commercial_crossing": {
+      "display_name": "Test Fixture Commercial Crossing",
+      "source_type": "synthetic_test_fixture",
+      "fixture_only": true,
+      "not_representative": true,
       "provenance": "Hand-authored synthetic fixture emphasizing commerce, travel gateways, and public services.",
       "features": [
         {"name": "synthetic gateway venue visibility", "vector": "visual_physical", "factor": "visibility", "value": 0.62, "summary": "Gateway venues increase visible public activity."},

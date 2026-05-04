@@ -69,3 +69,14 @@ Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 21 te
 Decisions made: Marked Phase 00 complete and Phase 01 active; kept scoring deterministic and weighted; computed RADR/fusion through a transparent cross-vector overlap rule; used synthetic fixtures only; kept live data lookup, map UI, probabilistic modeling, factor graphs, and knowledge graph logic out of scope.
 Risks / gaps: Synthetic city profiles are useful for model validation but do not represent real surveillance coverage; Phase 02 still needs point-radius schema and synthetic fixtures.
 Next step: Commit Phase 01 changes and prepare Phase 02 point-radius planning.
+
+## 2026-05-04 Phase 01A Fixture Quarantine
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated model_engineer, geo_data_engineer, qa_reviewer, safety_reviewer, and docs_ledger roles
+Task: Quarantined Phase 01 synthetic data as test-only fixtures and corrected data-governance language before public-source ingestion.
+Files changed: Fixture data path and profile names, scoring schemas and metadata, confidence cap logic, CLI fixture option, public-sample placeholders, tests, concept docs, governance docs, status docs, phase registry, README, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 24 tests.
+Decisions made: Moved synthetic fixture data to `data/samples/test_fixtures/city_feature_fixtures.json`; renamed fixture profiles with `test_fixture_` prefixes; added `fixture_only`, `not_representative`, `data_status`, and `not_for_model_validation` markers; capped fixture confidence at `low-medium`; closed Phase 01 as scoring-engine and fixture-validation only; made public-source city ingestion the next pending phase.
+Risks / gaps: No real public-source city ingestion is implemented yet; scoring weights remain transparent engineering defaults and are not calibrated from synthetic data.
+Next step: Begin `phase_02_public_source_city_ingestion` planning without adding personal data, protected sources, or live API dependencies.

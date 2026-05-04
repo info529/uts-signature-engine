@@ -33,8 +33,8 @@ def confidence_for_city_baseline(
 ) -> str:
     """Assess confidence from completeness, source status, coverage, and transparency.
 
-    Phase 01 fixtures are synthetic/public-safe baselines. They are useful for deterministic
-    model validation, but they should not be treated as high-confidence real-world estimates.
+    Phase 01 fixtures are test-only. They are useful for deterministic unit tests,
+    but they must not be treated as model validation or real-world estimates.
     """
     if expected_feature_slots <= 0:
         return "low"
@@ -42,10 +42,14 @@ def confidence_for_city_baseline(
     completeness = len(feature_set.features) / expected_feature_slots
     gap_penalty = min(0.35, len(data_gaps) * 0.015)
     synthetic_penalty = 0.2 if feature_set.source_type == "synthetic" else 0.0
+    fixture_penalty = 0.35 if feature_set.fixture_only else 0.0
     transparency_bonus = 0.1
     confidence_score = max(
         0.0,
-        min(1.0, completeness - gap_penalty - synthetic_penalty + transparency_bonus),
+        min(
+            1.0,
+            completeness - gap_penalty - synthetic_penalty - fixture_penalty + transparency_bonus,
+        ),
     )
 
     if confidence_score < 0.25:
@@ -59,6 +63,8 @@ def confidence_for_city_baseline(
     else:
         label = "high"
 
-    if feature_set.source_type == "synthetic" and label == "high":
-        return "medium-high"
+    if feature_set.fixture_only:
+        return "low-medium" if label not in {"low", "low-medium"} else label
+    if feature_set.source_type == "synthetic" and label in {"medium", "medium-high", "high"}:
+        return "low-medium"
     return label

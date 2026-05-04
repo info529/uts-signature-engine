@@ -8,7 +8,7 @@ from typing import Annotated
 
 import typer
 
-from uts_signature.scoring import score_city_signature, score_signature
+from uts_signature.scoring import DEPRECATED_PROFILE_ALIASES, score_city_signature, score_signature
 
 app = typer.Typer(help="UTS Signature Engine CLI.")
 
@@ -27,12 +27,27 @@ def score(location: str = typer.Option(...), radius_m: int = typer.Option(1000))
 
 @app.command("city-score")
 def city_score(
-    city_profile: Annotated[str, typer.Option(help="Synthetic city profile id.")],
+    fixture_profile: Annotated[
+        str | None,
+        typer.Option("--fixture-profile", help="Test-only fixture profile id."),
+    ] = None,
+    city_profile: Annotated[
+        str | None,
+        typer.Option(
+            "--city-profile",
+            help="Deprecated test-fixture alias; use --fixture-profile.",
+        ),
+    ] = None,
     pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
     output: Annotated[Path | None, typer.Option(help="Optional JSON output path.")] = None,
 ) -> None:
-    """Score a synthetic/public-safe Phase 01 city baseline profile."""
-    result = score_city_signature(city_profile=city_profile)
+    """Score a test-only fixture profile; this is not a real city score."""
+    selected_profile = fixture_profile or city_profile
+    if selected_profile is None:
+        raise typer.BadParameter("Provide --fixture-profile.")
+    if city_profile is not None and fixture_profile is None:
+        selected_profile = DEPRECATED_PROFILE_ALIASES.get(city_profile, city_profile)
+    result = score_city_signature(city_profile=selected_profile)
     json_text = json.dumps(result.model_dump(), indent=2 if pretty else None)
     if output is not None:
         target = output
