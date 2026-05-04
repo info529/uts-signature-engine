@@ -1,0 +1,77 @@
+# Feature Dictionary
+
+This dictionary describes candidate public-source features for future UTS scoring. It is not an ingestion implementation and does not validate any source as evidence.
+
+## Geospatial Basemap Features
+
+- `amenity_density_by_category`: Count or density of public OSM or Overture place categories in an analysis area.
+- `building_footprint_density`: Density or coverage of public building footprints.
+- `road_and_path_network_density`: Public street, path, and road network length per area.
+- `road_intersection_density`: Count of public road intersections per area.
+- `public_facility_counts`: Counts of civic, transport, health, education, or public service facilities.
+
+Likely vectors: `visual_physical`, `travel`, `electronic_signals`.
+
+Likely factors: `visibility`, `networks_infrastructure`, `geospatial_context`, `devices_artifacts`.
+
+## Transportation Features
+
+- `transit_stop_density`: GTFS or public map stop counts per area.
+- `route_density`: Public transit route count or route length per area.
+- `service_frequency_bins`: Coarse scheduled service frequency categories.
+- `transfer_hub_count`: Count of public transit hubs or high-connectivity transfer nodes.
+- `public_air_traffic_density`: Aggregated public aviation activity density, if terms permit.
+- `port_facility_presence`: Public port, ferry, cargo, or terminal presence.
+
+Likely vectors: `travel`, `visual_physical`, `electronic_signals`.
+
+Likely factors: `activity_pattern`, `networks_infrastructure`, `geospatial_context`, `devices_artifacts`.
+
+## Communications and Digital Infrastructure Features
+
+- `fixed_broadband_availability_by_area`: FCC fixed broadband availability summarized by area.
+- `mobile_broadband_technology_presence`: FCC mobile technology availability summarized by area.
+- `provider_count_by_area`: Count of public broadband providers by area.
+- `cloud_region_presence_by_metro`: Public cloud region presence by metro.
+- `data_center_presence`: Public data center or interconnection facility presence after license review.
+- `cable_landing_station_proximity`: Distance band to public undersea cable landing stations after license review.
+- `outage_frequency_by_country_or_region`: Aggregate internet outage or disruption context.
+
+Likely vectors: `electronic_signals`, `online_activity_services`, `cyber_financial`, `radr_fusion`.
+
+Likely factors: `networks_infrastructure`, `geospatial_context`, `architecture_fusion_maturity`, `retention_resolution`.
+
+## Civic and Public Open Data Features
+
+- `public_wifi_locations_if_available`: Public Wi-Fi locations from city open data after review.
+- `permitted_public_camera_metadata_if_non_sensitive`: Non-sensitive public camera metadata only if license and safety review permit.
+- `curb_and_traffic_asset_counts`: Public traffic assets, sensors, signals, or curb assets after review.
+- `public_facility_counts`: Public facilities from city open data or public basemaps.
+
+Likely vectors: `visual_physical`, `travel`, `electronic_signals`.
+
+Likely factors: `visibility`, `networks_infrastructure`, `geospatial_context`, `retention_resolution`, `devices_artifacts`.
+
+## Contextual Features
+
+- `public_news_event_volume`: Aggregated public news-event volume by area.
+- `regional_disruption_context`: Broad contextual disruption indicator from public event or humanitarian sources.
+- `internet_penetration_national`: National-level internet penetration context.
+- `mobile_subscription_rate`: National-level mobile subscription context.
+- `energy_infrastructure_context`: Public energy infrastructure or market-region context.
+
+Likely vectors: `radr_fusion`, `online_activity_services`, `cyber_financial`, `travel`.
+
+Likely factors: `activity_pattern`, `geospatial_context`, `architecture_fusion_maturity`.
+
+## Exclusions
+
+The following are not valid baseline UTS features for this public repository:
+
+- personal records
+- account-level records
+- credential, wallet, transaction, passenger, vehicle, or device-level records
+- protected or scraped data
+- private, leaked, classified, proprietary, or non-public data
+- prediction-market narratives as exposure evidence
+- synthetic data as model evidence

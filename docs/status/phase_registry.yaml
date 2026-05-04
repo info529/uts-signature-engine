@@ -55,6 +55,7 @@ phases:
       - Source manifest requirements enforced for sample data.
       - No personal data, protected scraping, or live API dependency required.
     key_outputs:
+      - Public source catalog
       - Public-source feature ingestion module
       - Source manifest examples
       - Public-source sample validation

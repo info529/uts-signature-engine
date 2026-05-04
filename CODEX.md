@@ -80,3 +80,14 @@ Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 24 te
 Decisions made: Moved synthetic fixture data to `data/samples/test_fixtures/city_feature_fixtures.json`; renamed fixture profiles with `test_fixture_` prefixes; added `fixture_only`, `not_representative`, `data_status`, and `not_for_model_validation` markers; capped fixture confidence at `low-medium`; closed Phase 01 as scoring-engine and fixture-validation only; made public-source city ingestion the next pending phase.
 Risks / gaps: No real public-source city ingestion is implemented yet; scoring weights remain transparent engineering defaults and are not calibrated from synthetic data.
 Next step: Begin `phase_02_public_source_city_ingestion` planning without adding personal data, protected sources, or live API dependencies.
+
+## 2026-05-04 Public Source Catalog
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated model_engineer, geo_data_engineer, qa_reviewer, safety_reviewer, and docs_ledger roles
+Task: Created a PPA-derived open/public source catalog for future UTS public-source city ingestion.
+Files changed: `configs/public_source_catalog.yaml`, `docs/concept/public_source_catalog.md`, `docs/concept/feature_dictionary.md`, `docs/status/public_source_backlog.md`, status docs, tests, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 29 tests.
+Decisions made: Used the user-provided PPA source-mining focus list and adjacent public-source equivalents because no local PPA checkout was found in `/workspaces`; did not copy PPA mission logic, scenario configs, proprietary labels, or narrative maneuver logic; kept all sources non-mandatory and live fetching disabled; prioritized OSM, Overture, city open data, FCC broadband, GTFS, OpenSky, and public port/trade datasets for review.
+Risks / gaps: Source terms and licenses still require per-source review before ingestion; no adapters or real public data ingestion are implemented.
+Next step: Implement the first offline public-source adapter contract after approval, starting with OSM or Overture local sample handling.

@@ -1,0 +1,924 @@
+version: 0.1.0
+status: planning_catalog_only
+provenance:
+  derived_from:
+    - user-provided PPA source-mining focus list
+    - UTS public-source governance requirements
+  ppa_repository_access: local checkout not found in /workspaces during catalog pass
+  exclusions:
+    - no PPA mission logic copied
+    - no scenario configs copied
+    - no proprietary labels copied
+    - no narrative maneuver logic copied
+defaults:
+  live_fetching_enabled: false
+  mandatory_sources: []
+allowed_phase_recommendations:
+  - phase_02_candidate
+  - later_candidate
+  - reject_for_uts
+  - requires_legal_or_license_review
+sources:
+  - source_id: openstreetmap
+    source_name: OpenStreetMap
+    tier: 1
+    source_family: geospatial_basemap
+    public_url: https://www.openstreetmap.org/
+    source_type: open_public_geospatial
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: low
+    geographic_granularity: point
+    update_cadence: continuous_community_updates
+    likely_uts_vectors_supported:
+      - visual_physical
+      - travel
+      - electronic_signals
+    likely_vanguard_factors_supported:
+      - visibility
+      - networks_infrastructure
+      - geospatial_context
+      - devices_artifacts
+    candidate_features:
+      - amenity_density_by_category
+      - road_and_path_network_density
+      - transit_stop_density
+      - public_facility_counts
+      - communications_infrastructure_tags_where_present
+    limitations:
+      - Coverage and tag quality vary by region.
+      - Private systems and unmapped infrastructure are not observable.
+      - Must respect ODbL attribution and share-alike requirements.
+    phase_recommendation: phase_02_candidate
+
+  - source_id: overpass_api
+    source_name: Overpass API
+    tier: 1
+    source_family: geospatial_basemap
+    public_url: https://overpass-api.de/
+    source_type: open_public_geospatial_api
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: low
+    geographic_granularity: point
+    update_cadence: near_real_time_osm_replica_dependent
+    likely_uts_vectors_supported:
+      - visual_physical
+      - travel
+      - electronic_signals
+    likely_vanguard_factors_supported:
+      - visibility
+      - networks_infrastructure
+      - geospatial_context
+      - devices_artifacts
+    candidate_features:
+      - bounded_osm_poi_extracts
+      - transport_node_counts
+      - road_intersection_density
+      - tagged_infrastructure_presence
+    limitations:
+      - Public instances have rate limits and availability constraints.
+      - OSM license obligations still apply.
+      - Not a mandatory default source.
+    phase_recommendation: phase_02_candidate
+
+  - source_id: osmnx
+    source_name: OSMnx
+    tier: 1
+    source_family: geospatial_tooling
+    public_url: https://osmnx.readthedocs.io/
+    source_type: open_source_adapter_library
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: low
+    geographic_granularity: point
+    update_cadence: library_release_dependent
+    likely_uts_vectors_supported:
+      - visual_physical
+      - travel
+    likely_vanguard_factors_supported:
+      - networks_infrastructure
+      - geospatial_context
+    candidate_features:
+      - street_network_centrality
+      - intersection_density
+      - walkable_route_density
+      - drivable_network_density
+    limitations:
+      - Tooling wrapper, not an independent data source.
+      - Derived outputs inherit OSM data limitations and license duties.
+    phase_recommendation: phase_02_candidate
+
+  - source_id: overture_maps
+    source_name: Overture Maps
+    tier: 1
+    source_family: geospatial_basemap
+    public_url: https://overturemaps.org/
+    source_type: open_public_geospatial_dataset
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: low
+    geographic_granularity: point
+    update_cadence: periodic_release
+    likely_uts_vectors_supported:
+      - visual_physical
+      - travel
+      - electronic_signals
+    likely_vanguard_factors_supported:
+      - visibility
+      - networks_infrastructure
+      - geospatial_context
+    candidate_features:
+      - places_density
+      - building_footprint_density
+      - transportation_network_features
+      - infrastructure_place_categories
+    limitations:
+      - Schema and coverage are release-dependent.
+      - License and attribution must be reviewed per release.
+    phase_recommendation: phase_02_candidate
+
+  - source_id: city_open_data_portals
+    source_name: City Open Data Portals
+    tier: 1
+    source_family: civic_open_data
+    public_url: unknown
+    source_type: public_city_data_portal
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: medium
+    geographic_granularity: city
+    update_cadence: varies_by_city_and_dataset
+    likely_uts_vectors_supported:
+      - visual_physical
+      - travel
+      - electronic_signals
+      - cyber_financial
+    likely_vanguard_factors_supported:
+      - visibility
+      - activity_pattern
+      - networks_infrastructure
+      - geospatial_context
+      - retention_resolution
+      - devices_artifacts
+    candidate_features:
+      - public_facility_counts
+      - transit_facility_locations
+      - permitted_public_camera_metadata_if_non_sensitive
+      - public_wifi_locations_if_available
+      - curb_and_traffic_asset_counts
+    limitations:
+      - Licenses, fields, and personal-data risk vary by portal.
+      - Datasets must be reviewed individually before public repo use.
+      - Do not ingest records containing personal data.
+    phase_recommendation: requires_legal_or_license_review
+
+  - source_id: fcc_broadband_data_collection
+    source_name: FCC Broadband Data Collection
+    tier: 1
+    source_family: telecommunications_public_data
+    public_url: https://broadbandmap.fcc.gov/data-download
+    source_type: public_government_dataset
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: low
+    geographic_granularity: national
+    update_cadence: periodic_release
+    likely_uts_vectors_supported:
+      - electronic_signals
+      - online_activity_services
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+      - retention_resolution
+      - devices_artifacts
+    candidate_features:
+      - fixed_broadband_availability_by_area
+      - mobile_broadband_technology_presence
+      - provider_count_by_area
+      - maximum_advertised_speed_bins
+    limitations:
+      - Availability is not direct telemetry.
+      - Spatial resolution and reporting assumptions must be documented.
+      - Does not reveal private user behavior.
+    phase_recommendation: phase_02_candidate
+
+  - source_id: gtfs_public_transit_feeds
+    source_name: GTFS Public Transit Feeds
+    tier: 1
+    source_family: transportation_public_data
+    public_url: https://gtfs.org/
+    source_type: open_transit_schedule_standard
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: city
+    update_cadence: agency_release_dependent
+    likely_uts_vectors_supported:
+      - travel
+      - visual_physical
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - networks_infrastructure
+      - geospatial_context
+      - devices_artifacts
+    candidate_features:
+      - stop_density
+      - route_density
+      - service_frequency_bins
+      - transfer_hub_count
+    limitations:
+      - Feed license varies by agency.
+      - Schedule availability is not ridership or individual movement.
+      - Realtime feeds may have additional terms.
+    phase_recommendation: phase_02_candidate
+
+  - source_id: opensky_network
+    source_name: OpenSky Network
+    tier: 1
+    source_family: aviation_public_data
+    public_url: https://opensky-network.org/
+    source_type: public_aviation_network
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: point
+    update_cadence: near_real_time_and_historical_access_dependent
+    likely_uts_vectors_supported:
+      - travel
+      - electronic_signals
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - visibility
+      - activity_pattern
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+    candidate_features:
+      - public_air_traffic_density
+      - airport_proximity_activity_bins
+      - flight_corridor_presence
+      - aviation_signal_observability_proxy
+    limitations:
+      - Terms and fair-use limits require review.
+      - Aircraft data is not individual traveler data.
+      - Live fetching is out of scope for this catalog.
+    phase_recommendation: requires_legal_or_license_review
+
+  - source_id: public_port_datasets
+    source_name: Public Port Authority and Port Boundary Datasets
+    tier: 1
+    source_family: maritime_trade_public_data
+    public_url: unknown
+    source_type: public_transportation_infrastructure_dataset
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: point
+    update_cadence: authority_release_dependent
+    likely_uts_vectors_supported:
+      - travel
+      - visual_physical
+      - cyber_financial
+    likely_vanguard_factors_supported:
+      - visibility
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+      - devices_artifacts
+    candidate_features:
+      - port_facility_presence
+      - cargo_terminal_count
+      - ferry_terminal_count
+      - port_proximity_bins
+    limitations:
+      - Source terms vary across authorities.
+      - Use infrastructure-level features only.
+      - Do not ingest cargo manifests or personal travel records.
+    phase_recommendation: requires_legal_or_license_review
+
+  - source_id: unctadstat_maritime_transport
+    source_name: UNCTADstat Maritime Transport Indicators
+    tier: 1
+    source_family: maritime_trade_public_data
+    public_url: https://unctadstat.unctad.org/
+    source_type: public_institutional_statistics
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: national
+    update_cadence: periodic_release
+    likely_uts_vectors_supported:
+      - travel
+      - cyber_financial
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+    candidate_features:
+      - national_maritime_connectivity_index
+      - port_throughput_bins
+      - trade_route_connectivity_proxy
+    limitations:
+      - National granularity may be too coarse for city baselines.
+      - Terms and citation requirements require review.
+    phase_recommendation: later_candidate
+
+  - source_id: cloud_region_catalogs
+    source_name: Public Cloud Region Catalogs
+    tier: 2
+    source_family: digital_infrastructure_public_data
+    public_url: unknown
+    source_type: public_vendor_documentation
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: city
+    update_cadence: vendor_update_dependent
+    likely_uts_vectors_supported:
+      - online_activity_services
+      - cyber_financial
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+      - retention_resolution
+    candidate_features:
+      - cloud_region_presence_by_metro
+      - availability_zone_public_count
+      - regional_service_ecosystem_proxy
+    limitations:
+      - Vendor terms and reuse restrictions require review.
+      - Public region presence is not user telemetry.
+    phase_recommendation: later_candidate
+
+  - source_id: datacenter_map_public_listings
+    source_name: Public Data Center Listings
+    tier: 2
+    source_family: digital_infrastructure_public_data
+    public_url: unknown
+    source_type: public_or_commercial_directory
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: city
+    update_cadence: directory_dependent
+    likely_uts_vectors_supported:
+      - online_activity_services
+      - electronic_signals
+      - cyber_financial
+    likely_vanguard_factors_supported:
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+      - retention_resolution
+    candidate_features:
+      - data_center_presence
+      - interconnection_facility_count
+      - facility_density_by_metro
+    limitations:
+      - Many directories have restrictive commercial terms.
+      - Facility-level details may be incomplete or sensitive.
+    phase_recommendation: requires_legal_or_license_review
+
+  - source_id: telegeography_submarine_cable_map
+    source_name: TeleGeography Submarine Cable Map
+    tier: 2
+    source_family: internet_backbone_public_data
+    public_url: https://www.submarinecablemap.com/
+    source_type: public_reference_map
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: point
+    update_cadence: periodic_update
+    likely_uts_vectors_supported:
+      - electronic_signals
+      - online_activity_services
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+      - retention_resolution
+    candidate_features:
+      - cable_landing_station_proximity
+      - undersea_cable_presence
+      - international_connectivity_proxy
+    limitations:
+      - Reuse terms require review before storing derived data.
+      - Use only public, non-sensitive infrastructure indicators.
+    phase_recommendation: requires_legal_or_license_review
+
+  - source_id: caida_ioda
+    source_name: CAIDA IODA Internet Outage Detection and Analysis
+    tier: 2
+    source_family: internet_resilience_public_data
+    public_url: https://ioda.caida.org/
+    source_type: public_research_dataset
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: national
+    update_cadence: near_real_time_and_historical
+    likely_uts_vectors_supported:
+      - electronic_signals
+      - online_activity_services
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+      - retention_resolution
+    candidate_features:
+      - outage_frequency_by_country_or_region
+      - internet_reachability_instability
+      - routing_visibility_disruption_proxy
+    limitations:
+      - Often coarse for city-level scoring.
+      - Terms and citation requirements require review.
+      - Outages are not direct surveillance indicators.
+    phase_recommendation: later_candidate
+
+  - source_id: cloudflare_radar
+    source_name: Cloudflare Radar
+    tier: 2
+    source_family: internet_resilience_public_data
+    public_url: https://radar.cloudflare.com/
+    source_type: public_internet_measurement_portal
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: national
+    update_cadence: near_real_time
+    likely_uts_vectors_supported:
+      - online_activity_services
+      - electronic_signals
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+    candidate_features:
+      - internet_traffic_trend_proxy
+      - outage_or_disruption_events
+      - adoption_or_protocol_maturity_proxy
+    limitations:
+      - Terms and API use require review.
+      - Public aggregate metrics do not expose personal activity.
+    phase_recommendation: later_candidate
+
+  - source_id: public_stock_exchange_reference
+    source_name: Public Stock Exchange and Financial Center Reference Data
+    tier: 2
+    source_family: financial_infrastructure_public_data
+    public_url: unknown
+    source_type: public_reference_dataset
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: city
+    update_cadence: periodic_update
+    likely_uts_vectors_supported:
+      - cyber_financial
+      - online_activity_services
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - visibility
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+      - retention_resolution
+    candidate_features:
+      - stock_exchange_presence
+      - financial_district_presence
+      - financial_market_infrastructure_proxy
+    limitations:
+      - Source selection and licensing require review.
+      - Do not ingest account, transaction, or personal financial data.
+    phase_recommendation: later_candidate
+
+  - source_id: public_traffic_feeds
+    source_name: Public Traffic Flow and Incident Feeds
+    tier: 2
+    source_family: transportation_public_data
+    public_url: unknown
+    source_type: public_transportation_feed
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: medium
+    geographic_granularity: city
+    update_cadence: feed_dependent
+    likely_uts_vectors_supported:
+      - travel
+      - visual_physical
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - networks_infrastructure
+      - geospatial_context
+      - retention_resolution
+      - devices_artifacts
+    candidate_features:
+      - traffic_sensor_corridor_density
+      - incident_frequency_by_area
+      - congestion_pattern_bins
+      - public_road_sensor_presence
+    limitations:
+      - Feed terms vary and may restrict redistribution.
+      - Must avoid vehicle-level or personally identifying records.
+    phase_recommendation: requires_legal_or_license_review
+
+  - source_id: gdelt
+    source_name: GDELT Project
+    tier: 3
+    source_family: news_event_public_data
+    public_url: https://www.gdeltproject.org/
+    source_type: public_event_database
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: medium
+    geographic_granularity: city
+    update_cadence: near_real_time
+    likely_uts_vectors_supported:
+      - radr_fusion
+      - online_activity_services
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - geospatial_context
+      - architecture_fusion_maturity
+    candidate_features:
+      - public_news_event_volume
+      - location_mention_density
+      - civic_disruption_context_flags
+    limitations:
+      - News bias and geocoding uncertainty can be high.
+      - Not suitable for baseline exposure scoring without careful aggregation.
+      - Avoid person-level event interpretation.
+    phase_recommendation: later_candidate
+
+  - source_id: acled
+    source_name: ACLED
+    tier: 3
+    source_family: conflict_event_public_data
+    public_url: https://acleddata.com/
+    source_type: public_interest_event_dataset
+    requires_api_key: true
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: medium
+    geographic_granularity: point
+    update_cadence: regular_release
+    likely_uts_vectors_supported:
+      - radr_fusion
+      - travel
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - geospatial_context
+      - architecture_fusion_maturity
+    candidate_features:
+      - aggregate_public_disruption_event_density
+      - aggregate_protest_or_conflict_context
+      - public_safety_context_flags
+    limitations:
+      - Requires API key and license review.
+      - Not a baseline UTS source by default.
+      - Must avoid targeting individuals or operational interpretations.
+    phase_recommendation: later_candidate
+
+  - source_id: ucdp
+    source_name: Uppsala Conflict Data Program
+    tier: 3
+    source_family: conflict_event_public_data
+    public_url: https://ucdp.uu.se/
+    source_type: public_research_dataset
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: medium
+    geographic_granularity: point
+    update_cadence: periodic_release
+    likely_uts_vectors_supported:
+      - radr_fusion
+      - travel
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - geospatial_context
+    candidate_features:
+      - aggregate_conflict_context_bins
+      - regional_instability_context
+    limitations:
+      - Not a direct UTS exposure source.
+      - License and citation terms require review.
+      - Use only aggregated contextual features.
+    phase_recommendation: later_candidate
+
+  - source_id: world_bank
+    source_name: World Bank Open Data
+    tier: 3
+    source_family: socioeconomic_public_data
+    public_url: https://data.worldbank.org/
+    source_type: public_institutional_statistics
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: low
+    geographic_granularity: national
+    update_cadence: periodic_release
+    likely_uts_vectors_supported:
+      - cyber_financial
+      - online_activity_services
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+    candidate_features:
+      - internet_penetration_national
+      - mobile_subscription_rate
+      - financial_inclusion_context
+      - urbanization_rate
+    limitations:
+      - National granularity is coarse for city scoring.
+      - Indicators are contextual, not direct exposure evidence.
+    phase_recommendation: later_candidate
+
+  - source_id: fred
+    source_name: Federal Reserve Economic Data
+    tier: 3
+    source_family: economic_public_data
+    public_url: https://fred.stlouisfed.org/
+    source_type: public_government_economic_data
+    requires_api_key: true
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: low
+    geographic_granularity: national
+    update_cadence: series_dependent
+    likely_uts_vectors_supported:
+      - cyber_financial
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - architecture_fusion_maturity
+    candidate_features:
+      - regional_economic_activity_context
+      - financial_system_context
+      - macroeconomic_update_frequency
+    limitations:
+      - API key should not be committed or mandatory.
+      - Coarse economic indicators are not direct UTS evidence.
+    phase_recommendation: later_candidate
+
+  - source_id: eia
+    source_name: U.S. Energy Information Administration Open Data
+    tier: 3
+    source_family: energy_public_data
+    public_url: https://www.eia.gov/opendata/
+    source_type: public_government_energy_data
+    requires_api_key: true
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: low
+    geographic_granularity: national
+    update_cadence: series_dependent
+    likely_uts_vectors_supported:
+      - electronic_signals
+      - online_activity_services
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - networks_infrastructure
+      - geospatial_context
+      - architecture_fusion_maturity
+    candidate_features:
+      - energy_infrastructure_context
+      - electricity_market_region
+      - fuel_and_power_system_context
+    limitations:
+      - API key should not be committed or mandatory.
+      - Mostly contextual for UTS city baselines.
+    phase_recommendation: later_candidate
+
+  - source_id: nasa_firms
+    source_name: NASA FIRMS
+    tier: 3
+    source_family: environmental_public_data
+    public_url: https://firms.modaps.eosdis.nasa.gov/
+    source_type: public_government_satellite_data
+    requires_api_key: true
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: low
+    geographic_granularity: point
+    update_cadence: near_real_time
+    likely_uts_vectors_supported:
+      - travel
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - visibility
+      - activity_pattern
+      - geospatial_context
+    candidate_features:
+      - active_fire_presence
+      - wildfire_disruption_context
+      - smoke_or_event_context_proxy
+    limitations:
+      - API key should not be committed or mandatory.
+      - Environmental disruption context is not baseline UTS exposure.
+    phase_recommendation: later_candidate
+
+  - source_id: reliefweb
+    source_name: ReliefWeb
+    tier: 3
+    source_family: humanitarian_public_data
+    public_url: https://reliefweb.int/
+    source_type: public_humanitarian_information_portal
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: known
+    public_repo_safe: "yes"
+    personal_data_risk: medium
+    geographic_granularity: national
+    update_cadence: frequent_public_updates
+    likely_uts_vectors_supported:
+      - travel
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - geospatial_context
+    candidate_features:
+      - humanitarian_event_context
+      - disaster_response_context
+      - regional_disruption_context
+    limitations:
+      - Contextual only for UTS.
+      - Avoid person-level or vulnerable-population analysis.
+    phase_recommendation: later_candidate
+
+  - source_id: sipri
+    source_name: SIPRI Databases
+    tier: 3
+    source_family: security_research_public_data
+    public_url: https://www.sipri.org/databases
+    source_type: public_research_statistics
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: low
+    geographic_granularity: national
+    update_cadence: periodic_release
+    likely_uts_vectors_supported:
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - architecture_fusion_maturity
+      - geospatial_context
+    candidate_features:
+      - national_security_context
+      - defense_industrial_context
+    limitations:
+      - Too coarse for city baseline scoring.
+      - License and reuse terms require review.
+    phase_recommendation: later_candidate
+
+  - source_id: public_rss_feeds
+    source_name: Public RSS Feeds
+    tier: 3
+    source_family: public_news_feeds
+    public_url: unknown
+    source_type: public_web_feed
+    requires_api_key: false
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: medium
+    geographic_granularity: unknown
+    update_cadence: feed_dependent
+    likely_uts_vectors_supported:
+      - online_activity_services
+      - radr_fusion
+    likely_vanguard_factors_supported:
+      - activity_pattern
+      - architecture_fusion_maturity
+    candidate_features:
+      - public_feed_update_frequency
+      - local_news_context_flags
+      - public_incident_context_mentions
+    limitations:
+      - Copyright and terms vary by publisher.
+      - Do not store article bodies without review.
+      - Geocoding and event extraction are deferred.
+    phase_recommendation: requires_legal_or_license_review
+
+  - source_id: polymarket
+    source_name: Polymarket
+    tier: reject
+    source_family: prediction_market
+    public_url: https://polymarket.com/
+    source_type: public_web_market
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: medium
+    geographic_granularity: unknown
+    update_cadence: market_dependent
+    likely_uts_vectors_supported: []
+    likely_vanguard_factors_supported: []
+    candidate_features: []
+    limitations:
+      - Not suitable for baseline UTS exposure scoring.
+      - Market narratives can create misleading evidence claims.
+      - Terms and data reuse require review.
+    phase_recommendation: reject_for_uts
+
+  - source_id: kalshi
+    source_name: Kalshi
+    tier: reject
+    source_family: prediction_market
+    public_url: https://kalshi.com/
+    source_type: regulated_event_market
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: medium
+    geographic_granularity: unknown
+    update_cadence: market_dependent
+    likely_uts_vectors_supported: []
+    likely_vanguard_factors_supported: []
+    candidate_features: []
+    limitations:
+      - Not suitable for baseline UTS exposure scoring.
+      - Financial market behavior is not exposure evidence.
+      - API and reuse terms require review.
+    phase_recommendation: reject_for_uts
+
+  - source_id: dune
+    source_name: Dune
+    tier: reject
+    source_family: blockchain_analytics
+    public_url: https://dune.com/
+    source_type: public_or_commercial_analytics_platform
+    requires_api_key: unknown
+    default_enabled: false
+    license_or_terms_status: requires_review
+    public_repo_safe: requires_review
+    personal_data_risk: medium
+    geographic_granularity: unknown
+    update_cadence: query_dependent
+    likely_uts_vectors_supported: []
+    likely_vanguard_factors_supported: []
+    candidate_features: []
+    limitations:
+      - Not suitable for baseline UTS exposure scoring.
+      - Wallet and transaction analytics can create privacy and misuse risk.
+      - Terms and query provenance require review.
+    phase_recommendation: reject_for_uts

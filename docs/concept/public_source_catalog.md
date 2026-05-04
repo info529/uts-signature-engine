@@ -1,0 +1,73 @@
+# Public Source Catalog
+
+This catalog records open/public data sources that may support UTS exposure modeling after source governance review. It is derived from the user-provided PPA source-mining focus list and adjacent public-source equivalents. A separate local PPA checkout was not found in `/workspaces` during this pass, so no PPA mission logic, scenario configuration, proprietary label set, or narrative maneuver logic was copied.
+
+The machine-readable catalog is `configs/public_source_catalog.yaml`.
+
+## Scope
+
+The catalog is planning documentation only. It does not implement live fetching, does not ingest data, does not add API keys, and does not treat synthetic data as model evidence.
+
+Every future adapter must satisfy the data source policy:
+
+- source provenance is documented
+- license or terms are reviewed
+- retrieval method and retrieval date are recorded
+- source URL is recorded
+- transformations and limitations are documented
+- personal data is excluded
+- protected scraping and private sources are excluded
+
+## Tiers
+
+Tier 1 sources are the best first candidates for governed public-source city feature ingestion:
+
+- OpenStreetMap, Overpass, and OSMnx
+- Overture Maps
+- city open data portals after per-dataset review
+- FCC Broadband Data Collection
+- GTFS public transit feeds
+- OpenSky Network after terms review
+- public port and trade-route datasets after license review
+
+Tier 2 sources may help later with digital, communications, transportation, and financial infrastructure context:
+
+- public cloud region catalogs
+- public data center listings
+- undersea cable references
+- internet outage and measurement portals
+- public financial center and stock-exchange references
+- public traffic flow and incident feeds
+
+Tier 3 sources are broad contextual feeds. They are not first-choice baseline exposure sources:
+
+- GDELT
+- ACLED
+- UCDP
+- World Bank
+- FRED
+- EIA
+- NASA FIRMS
+- ReliefWeb
+- SIPRI
+- public RSS feeds
+
+Rejected or deferred sources include prediction markets and analytics platforms that do not provide defensible baseline UTS exposure evidence:
+
+- Polymarket
+- Kalshi
+- Dune
+
+## Phase 02 Recommendation
+
+Phase 02 should start with an offline, non-fetching OpenStreetMap or Overture feature adapter contract. The first adapter should read a small governed public-source extract or manifest-controlled sample from `data/public_samples/`, not call external APIs by default.
+
+The first adapter should produce infrastructure-level features only, such as amenity density, street-network density, public transit stop density, and broad communications-infrastructure tags where available. It must not ingest personal data or infer private systems.
+
+## Source Governance Notes
+
+Sources marked `requires_legal_or_license_review` or `public_repo_safe: requires_review` are not approved for repository data inclusion. They are only candidates for future review.
+
+Sources with `requires_api_key: true` or `requires_api_key: unknown` are not mandatory defaults. Any future API key must be supplied by user environment, never committed.
+
+Open/public status is not enough by itself. A source can be public and still be unsuitable because of license restrictions, personal-data risk, poor granularity, misleading inference risk, or operational misuse risk.

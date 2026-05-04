@@ -56,3 +56,16 @@ Phase 01A corrected synthetic-data governance before public-source ingestion. Th
 Fixture files and fixture outputs are explicitly marked test-only with `fixture_only`, `not_representative`, `data_status: test_fixture_only`, and `not_for_model_validation: true`. Fixture confidence is capped at `low-medium`.
 
 Phase 01 is now closed as a scoring-engine and fixture-validation phase only. The next phase should prioritize public-source city feature ingestion before point-radius expansion.
+
+## 2026-05-04 Public Source Catalog
+
+Created a planning catalog for open/public sources that can support future UTS exposure modeling. The catalog is PPA-derived from the user-provided source-mining focus list and adjacent public-source equivalents; no local PPA checkout was found in `/workspaces`, and no PPA mission logic, scenario configs, proprietary labels, or narrative maneuver logic were copied.
+
+Catalog outputs:
+
+- `configs/public_source_catalog.yaml`
+- `docs/concept/public_source_catalog.md`
+- `docs/concept/feature_dictionary.md`
+- `docs/status/public_source_backlog.md`
+
+This work does not implement live fetching, does not ingest personal data, does not add API keys, and does not treat synthetic data as model evidence. Phase 02 remains pending; the recommended first adapter is an offline OpenStreetMap or Overture public-source feature reader with source-manifest validation.

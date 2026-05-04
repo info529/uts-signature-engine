@@ -1,0 +1,32 @@
+# Public Source Backlog
+
+## Phase 02 Candidates
+
+- Define a source manifest schema for public-source city feature samples.
+- Add a non-fetching OpenStreetMap or Overture sample reader that reads local governed extracts only.
+- Add source validation for provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations.
+- Add feature extraction tests for infrastructure-level city features.
+- Add public-repo safety checks for public sample files.
+
+## Review Before Use
+
+- City open data portals require per-dataset license, privacy, and field review.
+- GTFS feeds require agency license review.
+- OpenSky requires terms and fair-use review before any adapter.
+- Public port and trade-route datasets require source-specific license review.
+- Data center, undersea cable, traffic, and financial center datasets require reuse and sensitivity review.
+
+## Later Candidates
+
+- Internet outage indicators for broad digital infrastructure context.
+- Public cloud and data-center indicators for architecture maturity context.
+- GDELT, ACLED, UCDP, ReliefWeb, and RSS feeds for contextual reporting only.
+- World Bank, FRED, EIA, NASA FIRMS, and SIPRI for coarse context only.
+
+## Rejected for Baseline UTS
+
+- Polymarket
+- Kalshi
+- Dune
+
+These sources are not appropriate for baseline UTS exposure scoring because they are not defensible public infrastructure evidence and may create misleading inference, privacy, licensing, or misuse risk.

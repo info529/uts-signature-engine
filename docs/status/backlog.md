@@ -8,6 +8,8 @@
 
 ## Phase 02
 
+- Use `configs/public_source_catalog.yaml` to select the first governed public-source adapter.
+- Start with offline OpenStreetMap or Overture feature extraction from manifest-controlled local samples.
 - Implement public-source city feature ingestion before point-radius expansion.
 - Define source manifests with provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations.
 - Add public-source sample handling under `data/public_samples/` after public-repo safety review.
