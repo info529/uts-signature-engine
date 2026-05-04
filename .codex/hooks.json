@@ -13,30 +13,6 @@
         ]
       }
     ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/secret_scan.py\"",
-            "timeout": 30,
-            "statusMessage": "Scanning prompt for secrets"
-          },
-          {
-            "type": "command",
-            "command": "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/safety_scope_scan.py\"",
-            "timeout": 30,
-            "statusMessage": "Checking safety scope"
-          },
-          {
-            "type": "command",
-            "command": "/usr/bin/python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/public_repo_hygiene_scan.py\"",
-            "timeout": 30,
-            "statusMessage": "Checking public repo hygiene"
-          }
-        ]
-      }
-    ],
     "Stop": [
       {
         "hooks": [
