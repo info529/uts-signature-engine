@@ -26,6 +26,16 @@ Likely factors: `visibility`, `networks_infrastructure`, `geospatial_context`, `
 - `route_density`: Public transit route count or route length per area.
 - `service_frequency_bins`: Coarse scheduled service frequency categories.
 - `transfer_hub_count`: Count of public transit hubs or high-connectivity transfer nodes.
+- `gtfs_stop_count`: Count of stops in a local GTFS static feed.
+- `gtfs_stop_density`: GTFS stop density when area metadata is available.
+- `gtfs_route_count`: Count of routes in a local GTFS static feed.
+- `gtfs_trip_count`: Count of trips in a local GTFS static feed.
+- `gtfs_service_days_present`: Whether `calendar.txt` or `calendar_dates.txt` schedule structure is present.
+- `gtfs_transfer_proxy_count`: Count of repeated stop names or shared `parent_station` values as a transfer proxy.
+- `gtfs_transit_coverage_indicator`: Indicator that required GTFS route, stop, trip, and stop-time structures are present.
+- `route_network_density`: GTFS route-network intensity proxy.
+- `transit_service_intensity`: GTFS trip and service calendar intensity proxy.
+- `travel_network_observability_proxy`: Public transit schedule structure proxy for travel-network coverage.
 - `public_air_traffic_density`: Aggregated public aviation activity density, if terms permit.
 - `port_facility_presence`: Public port, ferry, cargo, or terminal presence.
 - `rail_station_proximity`: Presence of public rail station features in a local sample.

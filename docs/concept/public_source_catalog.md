@@ -74,6 +74,14 @@ The manifest records license and terms status, required attribution text, retrie
 
 No live fetching is enabled. Import reports are governance checks, not evidence claims.
 
+## Phase 07 GTFS File-Backed Adapter
+
+Phase 07 adds GTFS static feeds as a file-backed `public_transit` source family. The adapter reads only local GTFS directories or local `.zip` files that are governed by a source manifest. It does not download feeds, call agency APIs, or use realtime GTFS endpoints.
+
+GTFS supports travel, visual/physical context, and RADR/fusion coverage through public transit schedule and stop structure. It does not provide rider data, payment data, device data, account data, or surveillance coverage. Missing required GTFS files are validation errors. Missing optional files or unavailable derived values become data gaps.
+
+Any committed real GTFS sample must have feed-specific license or terms review, attribution text, retrieval metadata, manifest declaration, checksum coverage, public-repo safety status, and redistribution notes. Until a feed license is reviewed, GTFS raw data should remain outside the repository.
+
 ## Source Governance Notes
 
 Sources marked `requires_legal_or_license_review` or `public_repo_safe: requires_review` are not approved for repository data inclusion. They are only candidates for future review.

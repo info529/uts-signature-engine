@@ -165,11 +165,37 @@ phases:
     dependencies:
       - phase_05_first_real_public_geospatial_sample
     public_repo_review_required: true
-  phase_07_point_radius_signature:
-    status: pending
-    objective: Add point-radius input handling and exposure scoring for local analysis areas after coverage-aware public-sample scoring is implemented.
+  phase_07_gtfs_source_family_adapter:
+    status: complete
+    objective: Add a file-backed GTFS public transit source-family adapter integrated with public-sample scoring, coverage, and provenance.
     entry_criteria:
       - Phase 06 complete.
+    exit_criteria:
+      - Local GTFS static feed directories and zip files can be validated and loaded without network calls.
+      - Required GTFS files are validated with clear errors for missing files.
+      - GTFS aggregate features are extracted and mapped to valid UTS vectors and VANGUARD factors.
+      - Public-sample scoring can include OSM/Overture geospatial files and GTFS static feeds together.
+      - Source-family coverage improves when GTFS is present.
+      - GTFS fixtures remain test-only and are not model evidence.
+      - Real GTFS raw feed inclusion is deferred until feed-specific license or terms review.
+    key_outputs:
+      - GTFS adapter
+      - GTFS feature extraction
+      - GTFS CLI validation command
+      - GTFS public sample template
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_06_coverage_aware_scoring
+    public_repo_review_required: true
+  phase_08_point_radius_signature:
+    status: pending
+    objective: Add point-radius input handling and exposure scoring for local analysis areas after GTFS source-family support is implemented.
+    entry_criteria:
+      - Phase 07 complete.
     exit_criteria:
       - Point-radius scoring implemented with governed public-source or test-fixture inputs.
       - No live geocoding or protected scraping required.
@@ -182,13 +208,13 @@ phases:
       - ruff check .
     owner_agent: geo_data_engineer
     dependencies:
-      - phase_06_coverage_aware_scoring
+      - phase_07_gtfs_source_family_adapter
     public_repo_review_required: true
-  phase_08_h3_map_layer:
+  phase_09_h3_map_layer:
     status: pending
     objective: Add H3-ready spatial aggregation layer for public-safe map outputs.
     entry_criteria:
-      - Phase 07 complete.
+      - Phase 08 complete.
     exit_criteria:
       - H3 grid aggregation tested with governed public-source samples or test fixtures.
       - Map artifacts avoid sensitive examples.
@@ -200,13 +226,13 @@ phases:
       - ruff check .
     owner_agent: geo_data_engineer
     dependencies:
-      - phase_07_point_radius_signature
+      - phase_08_point_radius_signature
     public_repo_review_required: true
-  phase_09_knowledge_graph_explanations:
+  phase_10_knowledge_graph_explanations:
     status: pending
     objective: Add graph-backed explanation structures for vector and factor drivers.
     entry_criteria:
-      - Phase 08 complete.
+      - Phase 09 complete.
     exit_criteria:
       - Graph explanations use governed public-source samples or test fixtures.
       - Driver provenance is documented.
@@ -218,13 +244,13 @@ phases:
       - ruff check .
     owner_agent: graph_engineer
     dependencies:
-      - phase_08_h3_map_layer
+      - phase_09_h3_map_layer
     public_repo_review_required: true
-  phase_10_probabilistic_modeling:
+  phase_11_probabilistic_modeling:
     status: pending
     objective: Add Bayesian or factor graph uncertainty modeling after transparent weighted scoring is validated.
     entry_criteria:
-      - Phase 09 complete.
+      - Phase 10 complete.
       - Uncertainty assumptions documented.
     exit_criteria:
       - Probabilistic outputs are explainable and tested.
@@ -237,13 +263,13 @@ phases:
       - ruff check .
     owner_agent: model_engineer
     dependencies:
-      - phase_09_knowledge_graph_explanations
+      - phase_10_knowledge_graph_explanations
     public_repo_review_required: true
-  phase_11_ui_dashboard:
+  phase_12_ui_dashboard:
     status: pending
     objective: Build a dashboard for signatures, vector-factor matrices, drivers, confidence, and data gaps.
     entry_criteria:
-      - Phase 10 complete or dashboard scope explicitly narrowed.
+      - Phase 11 complete or dashboard scope explicitly narrowed.
     exit_criteria:
       - UI communicates limitations and avoids misuse guidance.
       - UI tests or screenshots are documented.
@@ -255,5 +281,5 @@ phases:
       - UI checks when UI framework is introduced
     owner_agent: ui_engineer
     dependencies:
-      - phase_10_probabilistic_modeling
+      - phase_11_probabilistic_modeling
     public_repo_review_required: true

@@ -37,3 +37,9 @@ For public geospatial samples, VANGUARD factor scores first describe observed lo
 This means a VANGUARD factor cell can show a high raw observed contribution while the final vector score remains lower. The raw factor evidence remains visible for transparency, but final scores must reflect uncertainty and coverage limits. Missing factor evidence is treated as unknown, not as proof that exposure is low.
 
 RADR/fusion must not be interpreted as strong correlation from a single public geospatial source. It requires cross-source coverage before confidence or final score can rise.
+
+## GTFS Factor Mapping
+
+GTFS static feeds support a narrow public-transit evidence family. Stop counts and feed completeness inform geospatial context; route counts and transfer proxies inform networks/infrastructure; trip counts inform activity pattern; calendar or calendar-dates presence informs retention/resolution of schedule structure.
+
+These factors explain public transit structure only. They do not claim rider tracking, account linkage, realtime observability, or surveillance coverage.

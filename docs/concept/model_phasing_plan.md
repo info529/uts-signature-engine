@@ -24,22 +24,26 @@ Add one small, license-reviewed real public geospatial sample through the offlin
 
 Separate raw observed feature intensity from coverage-adjusted final public-sample scores. Damp final scores and confidence when source-family coverage, feature-family completeness, geographic scope, or data gaps are limited.
 
-## Phase 7: Point-Radius Model
+## Phase 7: GTFS Source Family Adapter
+
+Add file-backed GTFS static feed support as a second public source family. Read only local manifest-governed GTFS directories or zip files; extract aggregate public transit schedule and stop-structure features without live fetching.
+
+## Phase 8: Point-Radius Model
 
 Add coordinate and radius inputs to estimate local exposure around an analysis area. Keep live geocoding and live API calls out until data source policies are approved.
 
-## Phase 8: H3 Map Layer
+## Phase 9: H3 Map Layer
 
 Add H3-ready spatial aggregation for public-safe map outputs and test-only fixtures or governed public-source samples.
 
-## Phase 9: Knowledge Graph Explanations
+## Phase 10: Knowledge Graph Explanations
 
 Represent relationships among features, vectors, factors, evidence sources, and explanations in a graph structure.
 
-## Phase 10: Bayesian / Factor Graph Uncertainty
+## Phase 11: Bayesian / Factor Graph Uncertainty
 
 Introduce probabilistic uncertainty only after weighted scoring is stable and documented.
 
-## Phase 11: UI Dashboard
+## Phase 12: UI Dashboard
 
 Build a dashboard for signature cards, radar charts, vector-by-factor matrices, top drivers, confidence, and data gaps.

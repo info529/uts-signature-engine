@@ -41,3 +41,8 @@
 - final_score: Reported vector score for public samples; equal to `coverage_adjusted_score`.
 - dampening_factor: Multiplier applied to raw observed score based on source-family coverage, feature-family completeness, geographic scope, and data gaps.
 - dampening_reason: Public-safe explanation of why coverage adjustment was applied.
+- GTFSFeedSummary: Public-safe local GTFS static feed summary with required file status, optional file status, stop count, route count, trip count, service-day presence, transfer proxy count, and feature observations.
+- GTFSFeatureObservation: Aggregate GTFS-derived feature observation with value, units, source provenance, and coverage notes.
+- public_transit: Source family for reviewed file-backed GTFS static feeds.
+- public_static_feed: Source type for local GTFS static feeds loaded from a directory or `.zip` without network calls.
+- gtfs_validation: Public-sample output block describing local GTFS validation status and aggregate counts.

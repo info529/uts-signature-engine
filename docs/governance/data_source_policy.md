@@ -15,6 +15,8 @@ Local public samples must include `source_manifest.yaml`. Validation rejects mis
 
 Real public OSM/Overture-style exports must be obtained outside this repository. Before any raw file is committed or scored, the manifest must document source URL, license or terms, license status, attribution requirements, retrieval method, retrieval date, retrieval tool, retrieval query or area, downloader, transformation notes, limitations, redistribution notes, derived-output license notes, public-repo safety status, personal-data risk, raw-file declarations, and checksums where available.
 
+Real public GTFS static feeds must also be obtained outside this repository and reviewed per feed or agency. A committed GTFS feed requires known license or terms status, attribution when required, public-repo safety status `yes`, low personal-data risk, raw-file declarations, checksum coverage, redistribution notes, and documentation that the feed contains schedule and stop structure only. Realtime feeds, rider records, payment records, account records, device records, and personal data are out of scope.
+
 If `include_in_public_repo` is true, `license_or_terms_status` must be `known`. If `attribution_required` is true, `attribution_text` must be present. No manifest may claim real surveillance coverage.
 
 Disallowed sources:

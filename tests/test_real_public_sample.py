@@ -111,7 +111,7 @@ def test_real_public_sample_coverage_metadata_caps_confidence() -> None:
     assert coverage["coverage_ratio"] < 0.5
     assert coverage["coverage_confidence_cap"] == "low"
     assert source_coverage["source_families_present"] == ["geospatial_basemap"]
-    assert "transportation_public_data" in source_coverage["source_families_missing"]
+    assert "public_transit" in source_coverage["source_families_missing"]
     assert feature_coverage["coverage_ratio"] < 0.5
     assert "airport_proximity" in feature_coverage["missing_feature_families"]
     assert confidence["manifest_valid"] is True

@@ -9,6 +9,7 @@ from uts_signature.confidence import confidence_for_public_sample
 from uts_signature.feature_engineering import (
     EXPECTED_PUBLIC_SAMPLE_FEATURES,
     ExtractedFeature,
+    extract_gtfs_city_features,
     extract_osm_overture_city_features,
 )
 from uts_signature.schemas import (
@@ -21,6 +22,11 @@ from uts_signature.schemas import (
     SourceFamilyCoverage,
 )
 from uts_signature.scoring import score_city_feature_set
+from uts_signature.sources.gtfs_adapter import (
+    GTFSFeedSummary,
+    is_gtfs_path,
+    load_gtfs_feed,
+)
 from uts_signature.sources.import_workflow import build_import_report
 from uts_signature.sources.manifest import manifest_metadata
 from uts_signature.sources.osm_overture_adapter import load_osm_overture_features
@@ -103,11 +109,41 @@ FEATURE_TO_SCORE_INPUT: dict[str, tuple[str, str, str]] = {
         "devices_artifacts",
         "Public parking or toll indicators suggest travel artifact infrastructure.",
     ),
+    "gtfs_stop_count": (
+        "travel",
+        "geospatial_context",
+        "GTFS stop counts describe public transit stop coverage.",
+    ),
+    "gtfs_route_count": (
+        "travel",
+        "networks_infrastructure",
+        "GTFS route counts describe public transit network structure.",
+    ),
+    "gtfs_trip_count": (
+        "travel",
+        "activity_pattern",
+        "GTFS trip counts describe scheduled public transit activity structure.",
+    ),
+    "gtfs_service_days_present": (
+        "travel",
+        "retention_resolution",
+        "GTFS service calendars describe schedule structure availability.",
+    ),
+    "gtfs_transfer_proxy_count": (
+        "travel",
+        "networks_infrastructure",
+        "GTFS transfer proxy counts describe repeated stop or station groupings.",
+    ),
+    "gtfs_transit_coverage_indicator": (
+        "visual_physical",
+        "geospatial_context",
+        "GTFS static feed completeness indicates public transit coverage context.",
+    ),
 }
 
 EXPECTED_PUBLIC_SOURCE_FAMILIES: tuple[str, ...] = (
     "geospatial_basemap",
-    "transportation_public_data",
+    "public_transit",
     "telecommunications_public_data",
     "civic_open_data",
     "contextual_public_data",
@@ -146,13 +182,13 @@ def _assess_public_sample_coverage(
     *,
     extracted: list[ExtractedFeature],
     feature_gaps: list[DataGap],
-    source_family: str,
+    source_families: list[str],
     geographic_scope: str,
 ) -> tuple[CoverageAssessment, SourceFamilyCoverage, FeatureFamilyCoverage]:
     observed_families = sorted({feature.feature_name for feature in extracted})
     expected_families = list(EXPECTED_PUBLIC_SAMPLE_FEATURES)
     missing_families = sorted(set(expected_families) - set(observed_families))
-    source_present = [source_family]
+    source_present = sorted(set(source_families))
     source_missing = sorted(set(EXPECTED_PUBLIC_SOURCE_FAMILIES) - set(source_present))
     feature_ratio = _ratio(len(observed_families), len(expected_families))
     source_ratio = _ratio(len(source_present), len(EXPECTED_PUBLIC_SOURCE_FAMILIES))
@@ -202,6 +238,55 @@ def _assess_public_sample_coverage(
     return assessment, source_coverage, feature_coverage
 
 
+def _split_raw_files(raw_files: tuple[Path, ...]) -> tuple[tuple[Path, ...], tuple[Path, ...]]:
+    osm_files: list[Path] = []
+    gtfs_files: list[Path] = []
+    for raw_file in raw_files:
+        if is_gtfs_path(raw_file):
+            gtfs_files.append(raw_file)
+        else:
+            osm_files.append(raw_file)
+    return tuple(osm_files), tuple(gtfs_files)
+
+
+def _load_source_features(
+    raw_files: tuple[Path, ...],
+    source_id: str,
+) -> tuple[list[Any], list[GTFSFeedSummary], list[str]]:
+    osm_files, gtfs_files = _split_raw_files(raw_files)
+    source_features = load_osm_overture_features(osm_files) if osm_files else []
+    gtfs_summaries = [
+        load_gtfs_feed(gtfs_file, source_id=source_id)
+        for gtfs_file in gtfs_files
+    ]
+    source_families: list[str] = []
+    if source_features:
+        source_families.append("geospatial_basemap")
+    if gtfs_summaries:
+        source_families.append("public_transit")
+    return source_features, gtfs_summaries, source_families
+
+
+def _gtfs_validation_payload(summaries: list[GTFSFeedSummary]) -> list[dict[str, Any]]:
+    return [
+        {
+            "valid": True,
+            "source_path": summary.source_path,
+            "source_family": summary.source_family,
+            "source_type": summary.source_type,
+            "required_files_present": list(summary.required_files_present),
+            "optional_files_present": list(summary.optional_files_present),
+            "stop_count": summary.stop_count,
+            "route_count": summary.route_count,
+            "trip_count": summary.trip_count,
+            "service_days_present": summary.service_days_present,
+            "transfer_proxy_count": summary.transfer_proxy_count,
+            "not_live_fetched": True,
+        }
+        for summary in summaries
+    ]
+
+
 def _vector_data_gaps(vector: str, gaps: list[DataGap]) -> list[DataGap]:
     return [
         gap
@@ -225,7 +310,7 @@ def _coverage_adjusted_vectors(
                 len(coverage.source_families_present),
                 len(coverage.source_families_present) + len(coverage.source_families_missing),
             )
-            dampening_factor = max(0.05, dampening_factor * min(0.6, source_ratio + 0.1))
+            dampening_factor = max(0.02, dampening_factor * min(0.6, source_ratio + 0.1))
             dampening_reason = (
                 f"{coverage.dampening_reason} RADR/fusion is additionally dampened "
                 "because cross-source corroboration is sparse."
@@ -296,16 +381,32 @@ def _city_features_from_extracted(features: list[ExtractedFeature]) -> list[City
 
 
 def extract_public_sample_features(sample_path: Path) -> dict[str, Any]:
-    """Validate and extract local OSM/Overture public-sample features."""
+    """Validate and extract local public-sample features."""
     sample = load_public_sample(sample_path)
-    source_features = load_osm_overture_features(sample.raw_files)
+    source_features, gtfs_summaries, source_families = _load_source_features(
+        sample.raw_files,
+        source_id=sample.manifest.source_id,
+    )
     extracted, data_gaps = extract_osm_overture_city_features(
         source_features,
         source_id=sample.manifest.source_id,
+    ) if source_features else ([], [])
+    gtfs_observations = [
+        observation
+        for summary in gtfs_summaries
+        for observation in summary.feature_observations
+    ]
+    gtfs_extracted, gtfs_gaps = extract_gtfs_city_features(
+        gtfs_observations,
+        source_id=sample.manifest.source_id,
     )
+    extracted.extend(gtfs_extracted)
+    data_gaps.extend(gtfs_gaps)
     return {
         "source_manifest": manifest_metadata(sample.manifest),
         "extracted_features": [feature.__dict__ for feature in extracted],
+        "source_families_present": source_families,
+        "gtfs_validation": _gtfs_validation_payload(gtfs_summaries),
         "data_gaps": [gap.model_dump() for gap in data_gaps],
         "not_live_fetched": True,
     }
@@ -315,11 +416,25 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
     """Score a validated local public sample with provenance and data gaps."""
     sample = load_public_sample(sample_path)
     import_report = build_import_report(sample_path)
-    source_features = load_osm_overture_features(sample.raw_files)
+    source_features, gtfs_summaries, source_families = _load_source_features(
+        sample.raw_files,
+        source_id=sample.manifest.source_id,
+    )
     extracted, feature_gaps = extract_osm_overture_city_features(
         source_features,
         source_id=sample.manifest.source_id,
+    ) if source_features else ([], [])
+    gtfs_observations = [
+        observation
+        for summary in gtfs_summaries
+        for observation in summary.feature_observations
+    ]
+    gtfs_extracted, gtfs_gaps = extract_gtfs_city_features(
+        gtfs_observations,
+        source_id=sample.manifest.source_id,
     )
+    extracted.extend(gtfs_extracted)
+    feature_gaps.extend(gtfs_gaps)
     city_feature_set = CityFeatureSet(
         profile_id=sample_path.name,
         display_name=f"Public sample: {sample.manifest.source_name}",
@@ -329,7 +444,8 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
         provenance=(
             f"{sample.manifest.source_id}; retrieval_method="
             f"{sample.manifest.retrieval_method}; retrieval_date="
-            f"{sample.manifest.retrieval_date}"
+            f"{sample.manifest.retrieval_date}; source_families="
+            f"{','.join(source_families)}"
         ),
         features=_city_features_from_extracted(extracted),
     )
@@ -343,7 +459,7 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
     coverage, source_coverage, feature_coverage = _assess_public_sample_coverage(
         extracted=extracted,
         feature_gaps=feature_gaps,
-        source_family=sample.manifest.source_family,
+        source_families=source_families or [sample.manifest.source_family],
         geographic_scope=sample.manifest.geographic_scope,
     )
     adjusted_vectors = _coverage_adjusted_vectors(
@@ -385,6 +501,8 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
         "raw_file_checksums": import_report.raw_file_checksums,
     }
     payload["extracted_features"] = [feature.__dict__ for feature in extracted]
+    payload["source_families_present"] = source_families
+    payload["gtfs_validation"] = _gtfs_validation_payload(gtfs_summaries)
     payload["coverage_assessment"] = coverage.model_dump()
     payload["source_family_coverage"] = source_coverage.model_dump()
     payload["feature_family_coverage"] = feature_coverage.model_dump()
@@ -407,6 +525,7 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
             "Local public-sample file-backed run. Missing source feature families are "
             "reported as data gaps and are not treated as zero exposure."
         ),
+        "source_families_present": source_families,
         "coverage_claim": "none",
     }
     payload["not_live_fetched"] = True

@@ -46,3 +46,9 @@ This distinction is required because a tiny OpenStreetMap extract can contain de
 Missing public-source families and missing feature families are treated as unknowns and data gaps. They reduce confidence and dampen final scores; they are not scored as evidence of low exposure. A valid manifest and checksum improve data integrity confidence, but they do not override analytic coverage limits.
 
 `radr_fusion` is especially sensitive to source diversity. Single-source geospatial evidence may contribute a raw observed signal through cross-vector overlap, but final RADR/fusion scoring is dampened when cross-source corroboration is sparse.
+
+## Phase 07 GTFS Public Transit Source Family
+
+Phase 07 adds file-backed GTFS static feeds as a second public source family. GTFS contributes aggregate public transit schedule and stop-structure observations to travel, visual/physical context, and RADR/fusion coverage.
+
+GTFS improves source-family coverage when combined with OSM or Overture-style geospatial basemap data, but it still does not imply complete UTS observability. It does not contain rider identity, payment, account, device, or realtime movement records in this project. Missing GTFS files produce validation errors or data gaps.

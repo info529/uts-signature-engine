@@ -42,6 +42,14 @@
 - Keep RADR/fusion especially sensitive to sparse cross-source coverage.
 - Keep missing source and feature families as uncertainty and data gaps, not low-exposure evidence.
 
+## Phase 07
+
+- Complete. Added file-backed GTFS static feed adapter for the `public_transit` source family.
+- Keep GTFS loading local-only from directories or `.zip` files declared by a manifest.
+- Defer real GTFS raw feed inclusion until feed-specific license, attribution, and redistribution terms are reviewed.
+- Keep fixture GTFS data under `tests/fixtures/` as test-only, not model evidence.
+- Treat missing GTFS files as validation errors and missing optional GTFS-derived evidence as data gaps.
+
 ## Later Phases
 
 - Add point-radius analysis areas after real public-source import governance and coverage-aware scoring are tested, and point-radius scope is approved.

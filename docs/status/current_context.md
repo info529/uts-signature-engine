@@ -1,8 +1,8 @@
 # Current Context
 
-Latest completed phase: `phase_06_coverage_aware_scoring`
+Latest completed phase: `phase_07_gtfs_source_family_adapter`
 
-Current branch: `phase/06-coverage-aware-scoring`
+Current branch: `phase/07-gtfs-source-family-adapter`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
@@ -10,7 +10,9 @@ Phase 05 adds the first license-reviewed real public geospatial sample through t
 
 Phase 06 adds coverage-aware scoring and confidence dampening for file-backed public geospatial samples. Public-sample scoring now preserves raw observed local intensity while reporting coverage-adjusted final vector scores. Tiny single-source OSM samples cannot produce saturated final UTS vector scores, and RADR/fusion is dampened further when cross-source coverage is sparse.
 
-Next recommended phase after Phase 06: plan point-radius analysis only after explicit scope approval. Do not start point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic as part of coverage-aware scoring work.
+Phase 07 adds file-backed GTFS static feed support as the `public_transit` source family. GTFS can improve source-family coverage when a manifest-controlled local feed is present, but it remains schedule and stop structure only and does not imply complete UTS observability.
+
+Next recommended phase after Phase 07: plan point-radius analysis only after explicit scope approval. Do not start point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic as part of GTFS source-family work.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -105,3 +107,11 @@ Phase 06 separates observed feature intensity from coverage-adjusted final UTS s
 The Portland OSM sample still exposes raw observed scores for transparency, but final vector scores are dampened by feature-family completeness, source-family diversity, geographic scope, and data gaps. A valid manifest and checksum now improve data integrity confidence without overriding analytic coverage limits.
 
 Coverage metadata now includes observed and missing feature families, present and missing source families, geographic scope notes, coverage ratio, confidence cap, dampening factor, and dampening reason. Explanations state that high raw local density does not equal complete exposure, and missing data is uncertainty rather than low exposure evidence.
+
+## 2026-05-05 Phase 07 GTFS Source Family Adapter
+
+Phase 07 adds a file-backed GTFS static feed adapter for local directories and `.zip` files. The adapter validates required GTFS files, reads aggregate stop, route, trip, stop-time, and service-calendar structure, and emits public-safe feature observations.
+
+No real GTFS raw feed was committed because feed license and redistribution terms vary by agency and require feed-specific review. A template directory exists under `data/public_samples/_TEMPLATE_gtfs_public_transit_sample/`, and tests use clearly labeled fixture-only GTFS data under `tests/fixtures/gtfs_minimal/`.
+
+Public-sample extraction and scoring now detect GTFS source-family presence, report GTFS validation status, include GTFS-derived features, update source-family coverage, and preserve provenance. GTFS supports public transit schedule/context coverage only; it does not provide rider data, personal data, payment data, realtime movement, or surveillance coverage.

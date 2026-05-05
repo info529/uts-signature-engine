@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from uts_signature.schemas import DataGap
+from uts_signature.sources.gtfs_adapter import GTFSFeatureObservation
 from uts_signature.sources.osm_overture_adapter import SourceFeature
 
 
@@ -34,6 +35,12 @@ EXPECTED_PUBLIC_SAMPLE_FEATURES: tuple[str, ...] = (
     "government_facility_proximity",
     "public_event_venue_density",
     "parking_or_toll_infrastructure_density",
+    "gtfs_stop_count",
+    "gtfs_route_count",
+    "gtfs_trip_count",
+    "gtfs_service_days_present",
+    "gtfs_transfer_proxy_count",
+    "gtfs_transit_coverage_indicator",
 )
 
 
@@ -163,6 +170,62 @@ def extract_osm_overture_city_features(
                 coverage_notes=(
                     f"Derived from {count} matching local feature(s) out of "
                     f"{total_features}; sample may be incomplete."
+                ),
+            )
+        )
+    return extracted, gaps
+
+
+def extract_gtfs_city_features(
+    observations: list[GTFSFeatureObservation],
+    source_id: str,
+) -> tuple[list[ExtractedFeature], list[DataGap]]:
+    """Convert GTFS adapter observations into public-sample features."""
+    extracted: list[ExtractedFeature] = []
+    observed = {observation.feature_name for observation in observations}
+    expected = {
+        "gtfs_stop_count",
+        "gtfs_route_count",
+        "gtfs_trip_count",
+        "gtfs_service_days_present",
+        "gtfs_transfer_proxy_count",
+        "gtfs_transit_coverage_indicator",
+    }
+    for observation in observations:
+        if observation.value <= 0:
+            continue
+        extracted.append(
+            ExtractedFeature(
+                feature_name=observation.feature_name,
+                value=observation.value,
+                units=observation.units,
+                source_provenance=observation.source_provenance or source_id,
+                coverage_notes=observation.coverage_notes,
+            )
+        )
+
+    gaps: list[DataGap] = []
+    for feature_name in sorted(expected - observed):
+        gaps.append(
+            DataGap(
+                vector="public_sample",
+                factor="source_coverage",
+                gap=f"{feature_name} unavailable in the local GTFS sample.",
+                impact=(
+                    "Unavailable GTFS feature is treated as a data gap, not zero "
+                    "exposure."
+                ),
+            )
+        )
+    if "gtfs_service_days_present" not in {feature.feature_name for feature in extracted}:
+        gaps.append(
+            DataGap(
+                vector="travel",
+                factor="activity_pattern",
+                gap="GTFS service-day structure unavailable in the local sample.",
+                impact=(
+                    "Schedule structure is unknown; travel activity-pattern evidence "
+                    "is incomplete."
                 ),
             )
         )

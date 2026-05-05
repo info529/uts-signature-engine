@@ -38,6 +38,14 @@
 - Complete. RADR/fusion is additionally dampened when cross-source corroboration is sparse.
 - Remaining work: future sources should add reviewed source-family diversity before confidence or final scores can rise.
 
+## Phase 07 GTFS Source Family Adapter
+
+- Complete. Added a file-backed GTFS static feed adapter for local directories and `.zip` files.
+- Complete. Added `public_transit` source-family detection, aggregate GTFS feature extraction, public-sample scoring integration, GTFS validation CLI output, and fixture-only tests.
+- Real-feed status: deferred. No real GTFS raw feed was committed because agency feed licenses and redistribution terms require feed-specific review.
+- Template added: `data/public_samples/_TEMPLATE_gtfs_public_transit_sample/`.
+- License/terms blocker: before committing any real GTFS feed, confirm public-repo redistribution, attribution requirements, source URL, retrieval metadata, raw-file checksums, and limitations in `source_manifest.yaml`.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.
