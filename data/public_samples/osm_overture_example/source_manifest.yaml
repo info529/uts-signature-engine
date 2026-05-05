@@ -1,0 +1,36 @@
+source_id: openstreetmap
+source_name: OpenStreetMap public sample format fixture
+source_family: geospatial_basemap
+public_url: https://www.openstreetmap.org/
+license_or_terms: Open Database License 1.0 attribution required for real OSM extracts
+license_or_terms_status: known
+source_license_name: Open Database License 1.0
+source_license_url: https://opendatacommons.org/licenses/odbl/1-0/
+source_terms_url: https://www.openstreetmap.org/copyright
+attribution_required: true
+attribution_text: "OpenStreetMap contributors"
+retrieval_method: Hand-curated local GeoJSON file-format fixture; no live source access.
+retrieval_date: 2026-05-04
+downloaded_by: Codex local fixture author
+retrieval_tool: Manual fixture authoring; no external download tool
+retrieval_query_or_area: Illustrative nonrepresentative feature mix for file-format testing
+geographic_scope: illustrative_nonrepresentative_sample_area
+source_type: public_sample_format_fixture
+public_repo_safe: "yes"
+personal_data_risk: low
+transformation_notes:
+  - Tiny local GeoJSON fixture with generic OSM-like tags.
+  - Does not represent a real city or real infrastructure coverage.
+  - Used only to test local file-backed ingestion contracts.
+limitations:
+  - Not model evidence.
+  - Not a real public-source extract.
+  - Not representative of any city, region, or surveillance environment.
+raw_files:
+  - raw/sample_osm_pois.geojson
+raw_file_checksums:
+  raw/sample_osm_pois.geojson: 9d7db4897c56fdfad213477b80f41d69617977a964739f4c9c8e30537503a08a
+processed_outputs_allowed: true
+include_in_public_repo: true
+redistribution_notes: Public-sample format fixture only; real OSM extracts must satisfy ODbL attribution and redistribution duties before commit.
+derived_outputs_license_notes: Derived outputs from real OSM extracts may inherit ODbL attribution and share-alike obligations.

@@ -1,0 +1,8 @@
+# Example only. Trust project-local Codex config before enabling hooks.
+[project]
+name = "uts-signature-engine"
+codex_only = true
+
+[hooks]
+enabled = true
+config = ".codex/hooks.json"

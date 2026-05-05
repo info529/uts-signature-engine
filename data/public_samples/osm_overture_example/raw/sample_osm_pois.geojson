@@ -1,0 +1,130 @@
+{
+  "type": "FeatureCollection",
+  "name": "public_sample_format_fixture_osm_pois",
+  "metadata": {
+    "fixture_note": "Illustrative public-sample format fixture only; not a real city extract."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "amenity": "bank",
+        "office": "financial",
+        "name": "Generic public finance POI"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.001, 0.001]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "amenity": "atm",
+        "shop": "convenience",
+        "name": "Generic ATM POI"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.002, 0.001]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "public_transport": "station",
+        "railway": "station",
+        "name": "Generic transit station"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.003, 0.002]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "public_transport": "platform",
+        "highway": "bus_stop",
+        "name": "Generic bus stop"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.004, 0.002]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "commercial",
+        "shop": "mall",
+        "name": "Generic commercial building"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[0.0, 0.0], [0.0, 0.002], [0.002, 0.002], [0.002, 0.0], [0.0, 0.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tourism": "hotel",
+        "building": "hotel",
+        "name": "Generic hotel"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.005, 0.003]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "amenity": "events_venue",
+        "building": "public",
+        "name": "Generic event venue"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.006, 0.003]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "amenity": "parking",
+        "barrier": "toll_booth",
+        "name": "Generic parking and toll infrastructure"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.007, 0.004]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "government": "administrative",
+        "office": "government",
+        "building": "civic",
+        "name": "Generic civic office"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.008, 0.004]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "amenity": "public_wifi",
+        "man_made": "communications_tower",
+        "name": "Generic public connectivity POI"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.009, 0.005]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "man_made": "surveillance",
+        "surveillance": "public_sample_indicator",
+        "name": "Generic public camera metadata point"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.010, 0.005]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "traffic_signals",
+        "man_made": "traffic_sensor",
+        "name": "Generic traffic sensor metadata point"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.011, 0.006]}
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "amenity": "ferry_terminal",
+        "harbour": "yes",
+        "name": "Generic port POI"
+      },
+      "geometry": {"type": "Point", "coordinates": [0.013, 0.007]}
+    }
+  ]
+}

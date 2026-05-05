@@ -1,0 +1,81 @@
+# UTS Signature Engine
+
+UTS Signature Engine is a public, defensive, analytic project for estimating a location-specific Ubiquitous Technical Surveillance exposure signature from public geospatial indicators, public infrastructure indicators, and documented public-source sample data.
+
+The repository is public from the start. Every file, fixture, example, comment, and issue must be safe for public release. The project is for defensive exposure assessment, OPSEC awareness, analytic sensemaking, public-data research, educational modeling, and uncertainty-aware risk visualization. It must not provide exploit guidance, surveillance evasion guidance, collection tasking, bypass instructions, credential theft support, stalking support, individual targeting, personal-data ingestion in the MVP, or use of stolen, leaked, classified, proprietary, protected, or scraped protected data.
+
+## UTS Signature
+
+The eventual model will estimate six exposure vectors:
+
+1. `visual_physical`
+2. `electronic_signals`
+3. `cyber_financial`
+4. `travel`
+5. `online_activity_services`
+6. `radr_fusion`
+
+## VANGUARD Factor Model
+
+VANGUARD is the factor schema used to score and explain each vector:
+
+1. Visibility
+2. Activity Pattern
+3. Networks / Infrastructure
+4. Geospatial Context
+5. User / Identity Data
+6. Architecture / Fusion Maturity
+7. Retention / Resolution
+8. Devices / Artifacts
+
+UTS vectors are exposure domains and final score outputs. VANGUARD factors are scoring and explanation dimensions applied across each vector. The current implementation supports a vector-by-factor scoring engine and test-only fixture scoring.
+
+## Phase Plan
+
+- Phase 00: repo operating system, safety boundaries, hooks, docs, skills, tests
+- Phase 01: weighted scoring engine and fixture validation
+- Phase 02: public-source catalog
+- Phase 03: file-backed OSM/Overture public sample adapter
+- Phase 04: real public-source import workflow
+- Phase 05: point-radius signature
+- Phase 06: H3 map layer
+- Phase 07: knowledge graph explanations
+- Phase 08: Bayesian / factor graph uncertainty
+- Phase 09: UI dashboard
+
+Current status: `phase_04_real_public_source_import_workflow` is active.
+
+## Quickstart
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+pytest
+uts-signature score --location "Washington, DC" --radius-m 1000
+uts-signature city-score --fixture-profile test_fixture_baseline --pretty
+uts-signature sources validate-manifest --path data/public_samples/osm_overture_example/source_manifest.yaml
+uts-signature sources import-report --sample-path data/public_samples/osm_overture_example --pretty
+uts-signature sources checksum --sample-path data/public_samples/osm_overture_example --pretty
+uts-signature public-sample score --sample-path data/public_samples/osm_overture_example --pretty
+```
+
+The `city-score --fixture-profile` command is fixture mode only. It must not be used as a real city score, model calibration run, weight-tuning run, evidence claim, screenshot, validation result, or city comparison. Fixture outputs include `data_status: test_fixture_only` and `not_for_model_validation: true`.
+
+The `public-sample` commands are local file-backed only. They validate a source manifest, load declared local raw files, extract coarse city-level features, and report missing feature families as data gaps. They do not perform live geocoding, live map calls, Overpass calls, OSMnx downloads, Overture downloads, protected scraping, or live data fetching.
+
+Phase 04 adds import-governance commands for real externally downloaded public OSM/Overture-style files. Use `uts-signature sources init-sample --sample-id <id>` to create a governed sample directory, then complete the manifest, run an import report, compute checksums, and add checksum declarations before feature extraction or scoring. These commands do not fetch live data and do not modify raw files after creation.
+
+Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 04 does not implement point-radius scoring, H3, or dynamic map UI.
+
+## Codex-Only Workflow
+
+`AGENTS.md` is the main Codex project instruction file. This repository is designed for Codex CLI and Codex app workflows only. Do not add Claude-specific files, agent configs, commands, or references.
+
+Before meaningful work, Codex should read the project memory and governance files listed in `AGENTS.md`. Every meaningful task must append an entry to `CODEX.md`.
+
+## Limitations
+
+Test fixtures under `data/samples/test_fixtures/` are synthetic, fixture-only, and not representative of any real city or real surveillance environment. Synthetic data must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons. Real examples must come from public-source data with provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations.
+
+The example under `data/public_samples/osm_overture_example/` is a public-sample format fixture. It is hand-curated and illustrative, not a real city extract or model evidence.

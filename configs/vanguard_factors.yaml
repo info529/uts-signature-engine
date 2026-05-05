@@ -1,0 +1,25 @@
+factors:
+  - id: visibility
+    name: Visibility
+    definition: What can be observed physically, digitally, or behaviorally.
+  - id: activity_pattern
+    name: Activity Pattern
+    definition: What actions create records, routines, anomalies, or repeatable signatures.
+  - id: networks_infrastructure
+    name: Networks / Infrastructure
+    definition: What systems, platforms, facilities, or infrastructure carry or observe the signal.
+  - id: geospatial_context
+    name: Geospatial Context
+    definition: Where exposure is generated through density, proximity, routes, chokepoints, venues, borders, or transit nodes.
+  - id: user_identity_data
+    name: User / Identity Data
+    definition: What identifiers, metadata, biometrics, accounts, or attributes can link activity to a person or entity.
+  - id: architecture_fusion_maturity
+    name: Architecture / Fusion Maturity
+    definition: How mature the local technical, commercial, government, or platform ecosystem is for correlation or fusion.
+  - id: retention_resolution
+    name: Retention / Resolution
+    definition: How persistent the trace is and how easily fragmented traces can be resolved into a coherent identity or pattern.
+  - id: devices_artifacts
+    name: Devices / Artifacts
+    definition: What endpoints, sensors, cards, documents, vehicles, accounts, or digital and physical artifacts generate exposure.

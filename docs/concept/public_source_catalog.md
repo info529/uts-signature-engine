@@ -1,0 +1,83 @@
+# Public Source Catalog
+
+This catalog records open/public data sources that may support UTS exposure modeling after source governance review. It is derived from the user-provided PPA source-mining focus list and adjacent public-source equivalents. A separate local PPA checkout was not found in `/workspaces` during this pass, so no PPA mission logic, scenario configuration, proprietary label set, or narrative maneuver logic was copied.
+
+The machine-readable catalog is `configs/public_source_catalog.yaml`.
+
+## Scope
+
+The catalog is planning documentation only. It does not implement live fetching, does not ingest data, does not add API keys, and does not treat synthetic data as model evidence.
+
+Every future adapter must satisfy the data source policy:
+
+- source provenance is documented
+- license or terms are reviewed
+- retrieval method and retrieval date are recorded
+- source URL is recorded
+- transformations and limitations are documented
+- personal data is excluded
+- protected scraping and private sources are excluded
+
+## Tiers
+
+Tier 1 sources are the best first candidates for governed public-source city feature ingestion:
+
+- OpenStreetMap, Overpass, and OSMnx
+- Overture Maps
+- city open data portals after per-dataset review
+- FCC Broadband Data Collection
+- GTFS public transit feeds
+- OpenSky Network after terms review
+- public port and trade-route datasets after license review
+
+Tier 2 sources may help later with digital, communications, transportation, and financial infrastructure context:
+
+- public cloud region catalogs
+- public data center listings
+- undersea cable references
+- internet outage and measurement portals
+- public financial center and stock-exchange references
+- public traffic flow and incident feeds
+
+Tier 3 sources are broad contextual feeds. They are not first-choice baseline exposure sources:
+
+- GDELT
+- ACLED
+- UCDP
+- World Bank
+- FRED
+- EIA
+- NASA FIRMS
+- ReliefWeb
+- SIPRI
+- public RSS feeds
+
+Rejected or deferred sources include prediction markets and analytics platforms that do not provide defensible baseline UTS exposure evidence:
+
+- Polymarket
+- Kalshi
+- Dune
+
+## Phase 03 File-Backed Adapter
+
+Phase 03 implements an offline, non-fetching OpenStreetMap or Overture-style feature adapter contract. The adapter reads a small manifest-controlled local sample from `data/public_samples/` and does not call external APIs.
+
+The first adapter should produce infrastructure-level features only, such as amenity density, street-network density, public transit stop density, and broad communications-infrastructure tags where available. It must not ingest personal data or infer private systems.
+
+Missing feature families are data gaps, not zero exposure. The sample must include `source_manifest.yaml`, and raw files must be listed in that manifest.
+
+## Phase 04 Import Workflow
+
+Phase 04 adds a governed workflow for real user-provided public OSM/Overture-style exports. Files must be obtained outside the repository and placed in a sample directory with a completed `source_manifest.yaml`.
+
+The manifest records license and terms status, required attribution text, retrieval method, retrieval date, retrieval tool, retrieval query or area, redistribution notes, derived-output license notes, raw-file declarations, and optional SHA-256 checksums. The import workflow rejects unmanifested files, high personal-data risk, non-public-safe manifests, synthetic test fixtures, unknown license status for public repo inclusion, and checksum mismatches.
+
+No live fetching is enabled. Import reports are governance checks, not evidence claims.
+
+## Source Governance Notes
+
+Sources marked `requires_legal_or_license_review` or `public_repo_safe: requires_review` are not approved for repository data inclusion. They are only candidates for future review.
+
+Sources with `requires_api_key: true` or `requires_api_key: unknown` are not mandatory defaults. Any future API key must be supplied by user environment, never committed.
+
+Open/public status is not enough by itself. A source can be public and still be unsuitable because of license restrictions, personal-data risk, poor granularity, misleading inference risk, or operational misuse risk.

@@ -1,0 +1,115 @@
+# CODEX Project Ledger
+
+This file is append-only. Do not rewrite prior entries except to fix formatting in the same active task before commit.
+
+## Required Entry Template
+
+```text
+Date:
+Agent / subagent:
+Task:
+Files changed:
+Tests run:
+Decisions made:
+Risks / gaps:
+Next step:
+```
+
+## 2026-05-03
+
+Date: 2026-05-03
+Agent / subagent: Codex
+Task: Created phase 00 repository operating system for the public UTS Signature Engine.
+Files changed: Created project docs, Codex instructions, hooks, subagent role docs, repo skills, configs, synthetic fixtures, placeholder Python package, tests, GitHub templates, CI, Dependabot, and Apache-2.0 license.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 11 tests; `python -m uts_signature.cli score --location "Washington, DC" --radius-m 1000` returned placeholder JSON.
+Decisions made: Set `phase_00_repo_operating_system` active; confirmed the repository is public from start; selected Apache-2.0; defined UTS vectors as exposure output domains; defined VANGUARD as the factor schema applied across every vector; kept implementation to placeholder scoring only.
+Risks / gaps: No live data ingestion, no probabilistic modeling, no H3 layer, no UI, and no real data are implemented in phase 00. Hook behavior is conservative and must be explicitly enabled by future Codex users.
+Next step: Start phase 01 by implementing a transparent weighted city baseline signature using synthetic and approved public city-profile inputs.
+
+## 2026-05-03 Remote Setup Note
+
+Date: 2026-05-03
+Agent / subagent: Codex
+Task: Attempted to create requested public GitHub repository `info529/uts-signature-engine` and pushed the phase 00 branch where permissions allowed.
+Files changed: `CODEX.md`
+Tests run: Not rerun for this ledger-only update. Prior phase 00 verification passed with `python -m ruff check .` and `python -m pytest`.
+Decisions made: The requested repository name without trailing dash could not be created because GitHub returned `Resource not accessible by integration` for repository creation. The committed branch was pushed to the existing public remote `https://github.com/info529/uts-signature-engine-`.
+Risks / gaps: The public GitHub repository currently available from this environment has a trailing dash in its name. Creating or renaming to `uts-signature-engine` requires GitHub permissions not available to the current token.
+Next step: Create or rename the GitHub repository to `info529/uts-signature-engine`, then push `phase/00-repo-operating-system` there.
+
+## 2026-05-04
+
+Date: 2026-05-04
+Agent / subagent: Codex
+Task: Repaired Codex runtime loading issues for repo-specific skills and hooks without implementing Phase 01 model features.
+Files changed: `.agents/skills/*/SKILL.md`, `.codex/hooks.json`, `tests/test_repo_contract.py`, `docs/status/current_context.md`, `CODEX.md`
+Tests run: `python -m pytest tests/test_repo_contract.py` passed; `python -m ruff check .` passed; `python -m pytest` passed with 13 tests.
+Decisions made: Preserved existing skill bodies and added Codex YAML frontmatter using folder names as skill names; rewrote hooks to the top-level `hooks` event mapping with git-root-resolved script paths; added repository contract tests for skill frontmatter and hook JSON shape.
+Risks / gaps: Codex runtime loading should be rechecked by restarting Codex after the commit; hooks still require the Codex hooks feature/trust configuration in the local runtime.
+Next step: Restart Codex so repo skills and hooks are reloaded from the repaired configuration.
+
+## 2026-05-04 Runtime Verification
+
+Date: 2026-05-04
+Agent / subagent: Codex
+Task: Verified repaired Codex runtime setup before Phase 01 without implementing Phase 01 features.
+Files changed: `docs/status/current_context.md`, `CODEX.md`
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 13 tests.
+Decisions made: Confirmed all repo skills have valid YAML frontmatter; confirmed `.codex/hooks.json` parses and uses valid list-valued hook events; confirmed branch `phase/00-repo-operating-system`; confirmed `origin` points to public repo `https://github.com/info529/uts-signature-engine.git`.
+Risks / gaps: Branch was already ahead of `origin/phase/00-repo-operating-system` by one commit before this verification; local runtime should still be restarted by users who need startup-time skill and hook reload confirmation.
+Next step: Begin Phase 01 only after this verification commit is accepted.
+
+## 2026-05-04 Phase 01 City Baseline
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated model_engineer, qa_reviewer, safety_reviewer, and docs_ledger roles
+Task: Started Phase 01 and implemented the synthetic/public-safe city baseline UTS signature MVP.
+Files changed: `src/uts_signature/schemas.py`, `src/uts_signature/scoring.py`, `src/uts_signature/confidence.py`, `src/uts_signature/explanations.py`, `src/uts_signature/cli.py`, `configs/scoring_weights.yaml`, `data/samples/synthetic_city_features.json`, tests, concept docs, status docs, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 21 tests; `python -m uts_signature.cli city-score --city-profile baseline_metro --pretty` returned JSON.
+Decisions made: Marked Phase 00 complete and Phase 01 active; kept scoring deterministic and weighted; computed RADR/fusion through a transparent cross-vector overlap rule; used synthetic fixtures only; kept live data lookup, map UI, probabilistic modeling, factor graphs, and knowledge graph logic out of scope.
+Risks / gaps: Synthetic city profiles are useful for model validation but do not represent real surveillance coverage; Phase 02 still needs point-radius schema and synthetic fixtures.
+Next step: Commit Phase 01 changes and prepare Phase 02 point-radius planning.
+
+## 2026-05-04 Phase 01A Fixture Quarantine
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated model_engineer, geo_data_engineer, qa_reviewer, safety_reviewer, and docs_ledger roles
+Task: Quarantined Phase 01 synthetic data as test-only fixtures and corrected data-governance language before public-source ingestion.
+Files changed: Fixture data path and profile names, scoring schemas and metadata, confidence cap logic, CLI fixture option, public-sample placeholders, tests, concept docs, governance docs, status docs, phase registry, README, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 24 tests.
+Decisions made: Moved synthetic fixture data to `data/samples/test_fixtures/city_feature_fixtures.json`; renamed fixture profiles with `test_fixture_` prefixes; added `fixture_only`, `not_representative`, `data_status`, and `not_for_model_validation` markers; capped fixture confidence at `low-medium`; closed Phase 01 as scoring-engine and fixture-validation only; made public-source city ingestion the next pending phase.
+Risks / gaps: No real public-source city ingestion is implemented yet; scoring weights remain transparent engineering defaults and are not calibrated from synthetic data.
+Next step: Begin `phase_02_public_source_city_ingestion` planning without adding personal data, protected sources, or live API dependencies.
+
+## 2026-05-04 Public Source Catalog
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated model_engineer, geo_data_engineer, qa_reviewer, safety_reviewer, and docs_ledger roles
+Task: Created a PPA-derived open/public source catalog for future UTS public-source city ingestion.
+Files changed: `configs/public_source_catalog.yaml`, `docs/concept/public_source_catalog.md`, `docs/concept/feature_dictionary.md`, `docs/status/public_source_backlog.md`, status docs, tests, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 29 tests.
+Decisions made: Used the user-provided PPA source-mining focus list and adjacent public-source equivalents because no local PPA checkout was found in `/workspaces`; did not copy PPA mission logic, scenario configs, proprietary labels, or narrative maneuver logic; kept all sources non-mandatory and live fetching disabled; prioritized OSM, Overture, city open data, FCC broadband, GTFS, OpenSky, and public port/trade datasets for review.
+Risks / gaps: Source terms and licenses still require per-source review before ingestion; no adapters or real public data ingestion are implemented.
+Next step: Implement the first offline public-source adapter contract after approval, starting with OSM or Overture local sample handling.
+
+## 2026-05-04 Phase 03 File-Backed OSM/Overture Adapter
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated geo_data_engineer, model_engineer, safety_reviewer, qa_reviewer, and docs_ledger roles
+Task: Started Phase 03 and implemented local file-backed OSM/Overture-style public-sample ingestion with mandatory source-manifest validation.
+Files changed: `src/uts_signature/sources/*`, `src/uts_signature/public_city_signature.py`, `src/uts_signature/feature_engineering.py`, `src/uts_signature/scoring.py`, `src/uts_signature/cli.py`, `data/public_samples/*`, tests, docs, phase status, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 42 tests; `python -m uts_signature.cli sources validate-manifest --path data/public_samples/osm_overture_example/source_manifest.yaml --pretty` returned valid JSON; `python -m uts_signature.cli public-sample score --sample-path data/public_samples/osm_overture_example --pretty` returned file-backed scoring JSON.
+Decisions made: Kept ingestion offline and file-backed only; required manifest validation before loading raw files; rejected unsafe, high personal-data-risk, synthetic-test-fixture, unknown-license, and undeclared-file samples; treated missing feature families as data gaps; preserved provenance and `not_live_fetched` metadata in outputs.
+Risks / gaps: The included OSM/Overture sample is a public-sample format fixture, not real city evidence; live fetching, Parquet loading, point-radius scoring, H3, and city open data adapters remain deferred.
+Next step: Commit Phase 03 and plan either live-disabled OSM/Overpass export workflow documentation or a city open data adapter with manifest validation.
+
+## 2026-05-04 Phase 04 Real Public Source Import Workflow
+
+Date: 2026-05-04
+Agent / subagent: Codex orchestrator with simulated geo_data_engineer, model_engineer, safety_reviewer, qa_reviewer, and docs_ledger roles
+Task: Started Phase 04 and implemented the offline real public-source OSM/Overture import workflow with manifest, attribution, license, and checksum controls.
+Files changed: `src/uts_signature/sources/import_workflow.py`, `src/uts_signature/sources/checksums.py`, `src/uts_signature/sources/provenance.py`, manifest and sample loading modules, CLI, public city scoring provenance, public sample templates/manifests, tests, README, concept docs, governance docs, status docs, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 51 tests; import-report, checksum, and public-sample scoring CLI commands returned JSON without live fetching.
+Decisions made: Kept Phase 04 offline and file-backed only; added required manifest fields for attribution, license, retrieval, redistribution, checksums, and public-repo inclusion; rejected high personal-data risk, non-public-safe manifests, synthetic test fixture source types, unknown license status, undeclared raw files, and checksum mismatches; added a copyable public geospatial sample template without real city data.
+Risks / gaps: The included OSM/Overture example remains a public-sample format fixture, not model evidence or a real city extract. No live fetching, point-radius scoring, H3, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic is implemented.
+Next step: Add a first license-reviewed real public sample through the Phase 04 import workflow or implement a city open data adapter with equivalent manifest, attribution, and checksum controls.

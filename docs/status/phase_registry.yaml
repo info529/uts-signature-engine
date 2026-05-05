@@ -1,0 +1,211 @@
+phases:
+  phase_00_repo_operating_system:
+    status: complete
+    objective: Establish Codex-native project operating system, safety boundaries, public-repo hygiene, hooks, skills, docs, placeholder code, and tests.
+    entry_criteria:
+      - Empty or initial repository available.
+    exit_criteria:
+      - Repository structure exists.
+      - Placeholder code and tests pass.
+      - Safety and public-repo policies are documented.
+      - CODEX.md contains initial entry.
+    key_outputs:
+      - Codex instructions
+      - Governance docs
+      - Hook stubs
+      - Repo skills
+      - Placeholder Python package
+      - Test suite
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: orchestrator
+    dependencies: []
+    public_repo_review_required: true
+  phase_01_city_baseline_signature:
+    status: complete
+    objective: Implement transparent weighted city baseline scoring engine and quarantine test fixtures before public-source ingestion.
+    completion_note: Phase 01 is closed as a scoring-engine and fixture-validation phase, not a real-data validation phase.
+    entry_criteria:
+      - Phase 00 complete.
+      - Public-safe city-profile schema approved.
+    exit_criteria:
+      - City baseline scoring implemented.
+      - Data provenance and confidence handling documented.
+      - Tests cover vector-factor scoring.
+      - Synthetic fixtures are quarantined as test-only and cannot produce high-confidence outputs.
+    key_outputs:
+      - City baseline scorer
+      - Test-only fixture profiles
+      - Fixture-mode JSON output with test-only metadata
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: model_engineer
+    dependencies:
+      - phase_00_repo_operating_system
+    public_repo_review_required: true
+  phase_02_public_source_city_ingestion:
+    status: complete
+    objective: Add governed public-source city feature ingestion before real city examples or point-radius scoring.
+    entry_criteria:
+      - Phase 01 complete.
+    exit_criteria:
+      - Public-source city feature schema implemented.
+      - Source manifest requirements enforced for sample data.
+      - No personal data, protected scraping, or live API dependency required.
+    key_outputs:
+      - Public source catalog
+      - Public-source feature ingestion module
+      - Source manifest examples
+      - Public-source sample validation
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_01_city_baseline_signature
+    public_repo_review_required: true
+  phase_03_file_backed_osm_overture_adapter:
+    status: complete
+    objective: Add local file-backed OSM/Overture-style public-sample ingestion with mandatory source-manifest validation.
+    completion_note: Phase 03 is closed as an offline adapter and format-fixture validation phase, not a real city data validation phase.
+    entry_criteria:
+      - Phase 02 public source catalog complete.
+    exit_criteria:
+      - Manifest validation rejects unsafe or incomplete samples.
+      - Local GeoJSON adapter extracts city-level feature candidates without network calls.
+      - Public-sample scoring preserves provenance, data gaps, and no-live-fetch metadata.
+      - Tests cover validation, loading, extraction, CLI, and synthetic fixture quarantine.
+    key_outputs:
+      - Source manifest validator
+      - Local OSM/Overture adapter
+      - Public sample scoring bridge
+      - CLI commands
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_02_public_source_city_ingestion
+    public_repo_review_required: true
+  phase_04_real_public_source_import_workflow:
+    status: active
+    objective: Add real public-source import workflow for externally downloaded OSM/Overture-style files with manifest, attribution, license, and checksum controls.
+    entry_criteria:
+      - Phase 03 complete.
+      - Public-source catalog and feature dictionary available.
+    exit_criteria:
+      - Import workflow initializes governed sample directories without fetching data.
+      - Manifests support attribution, source license, source terms, retrieval, redistribution, and checksum fields.
+      - Import reports detect declared, undeclared, missing, and checksum-mismatched raw files.
+      - CLI commands cover init-sample, import-report, and checksum.
+      - Tests cover import governance and existing public-sample scoring.
+    key_outputs:
+      - Import workflow module
+      - Checksum helpers
+      - Provenance helpers
+      - Public geospatial sample template
+      - CLI import-governance commands
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_03_file_backed_osm_overture_adapter
+    public_repo_review_required: true
+  phase_05_point_radius_signature:
+    status: pending
+    objective: Add point-radius input handling and exposure scoring for local analysis areas after public-source city ingestion is governed.
+    entry_criteria:
+      - Phase 04 complete.
+    exit_criteria:
+      - Point-radius scoring implemented with governed public-source or test-fixture inputs.
+      - No live geocoding or protected scraping required.
+    key_outputs:
+      - Point-radius scorer
+      - Analysis area schema
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_04_real_public_source_import_workflow
+    public_repo_review_required: true
+  phase_06_h3_map_layer:
+    status: pending
+    objective: Add H3-ready spatial aggregation layer for public-safe map outputs.
+    entry_criteria:
+      - Phase 05 complete.
+    exit_criteria:
+      - H3 grid aggregation tested with governed public-source samples or test fixtures.
+      - Map artifacts avoid sensitive examples.
+    key_outputs:
+      - H3 grid module
+      - Map layer artifacts
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_05_point_radius_signature
+    public_repo_review_required: true
+  phase_07_knowledge_graph_explanations:
+    status: pending
+    objective: Add graph-backed explanation structures for vector and factor drivers.
+    entry_criteria:
+      - Phase 06 complete.
+    exit_criteria:
+      - Graph explanations use governed public-source samples or test fixtures.
+      - Driver provenance is documented.
+    key_outputs:
+      - Graph schema
+      - Explanation queries
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: graph_engineer
+    dependencies:
+      - phase_06_h3_map_layer
+    public_repo_review_required: true
+  phase_08_probabilistic_modeling:
+    status: pending
+    objective: Add Bayesian or factor graph uncertainty modeling after transparent weighted scoring is validated.
+    entry_criteria:
+      - Phase 07 complete.
+      - Uncertainty assumptions documented.
+    exit_criteria:
+      - Probabilistic outputs are explainable and tested.
+      - Confidence limitations are documented.
+    key_outputs:
+      - Probabilistic model components
+      - Uncertainty reports
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: model_engineer
+    dependencies:
+      - phase_07_knowledge_graph_explanations
+    public_repo_review_required: true
+  phase_09_ui_dashboard:
+    status: pending
+    objective: Build a dashboard for signatures, vector-factor matrices, drivers, confidence, and data gaps.
+    entry_criteria:
+      - Phase 08 complete or dashboard scope explicitly narrowed.
+    exit_criteria:
+      - UI communicates limitations and avoids misuse guidance.
+      - UI tests or screenshots are documented.
+    key_outputs:
+      - Dashboard
+      - Signature reporting views
+    tests_required:
+      - pytest
+      - UI checks when UI framework is introduced
+    owner_agent: ui_engineer
+    dependencies:
+      - phase_08_probabilistic_modeling
+    public_repo_review_required: true

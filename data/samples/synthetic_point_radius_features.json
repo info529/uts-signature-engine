@@ -1,0 +1,19 @@
+{
+  "source": "synthetic",
+  "location": "Synthetic Civic Center",
+  "radius_m": 1000,
+  "features": [
+    {
+      "name": "venue_density_indicator",
+      "vector": "visual_physical",
+      "factor": "visibility",
+      "value": 0.55
+    },
+    {
+      "name": "network_density_indicator",
+      "vector": "electronic_signals",
+      "factor": "networks_infrastructure",
+      "value": 0.51
+    }
+  ]
+}

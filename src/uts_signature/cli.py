@@ -1,0 +1,164 @@
+"""Command-line interface for UTS scoring."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Annotated
+
+import typer
+
+from uts_signature.public_city_signature import extract_public_sample_features, score_public_sample
+from uts_signature.scoring import DEPRECATED_PROFILE_ALIASES, score_city_signature, score_signature
+from uts_signature.sources.checksums import compute_raw_file_checksums
+from uts_signature.sources.import_workflow import build_import_report, prepare_sample_directory
+from uts_signature.sources.manifest import ManifestValidationError, load_manifest, manifest_metadata
+
+app = typer.Typer(help="UTS Signature Engine CLI.")
+sources_app = typer.Typer(help="Public source manifest tools.")
+public_sample_app = typer.Typer(help="Local public-sample tools.")
+app.add_typer(sources_app, name="sources")
+app.add_typer(public_sample_app, name="public-sample")
+
+
+@app.callback()
+def main() -> None:
+    """UTS Signature Engine command group."""
+
+
+@app.command()
+def score(location: str = typer.Option(...), radius_m: int = typer.Option(1000)) -> None:
+    """Score a location with placeholder synthetic defaults."""
+    result = score_signature(location=location, radius_m=radius_m)
+    typer.echo(json.dumps(result.model_dump(), indent=2))
+
+
+@app.command("city-score")
+def city_score(
+    fixture_profile: Annotated[
+        str | None,
+        typer.Option("--fixture-profile", help="Test-only fixture profile id."),
+    ] = None,
+    city_profile: Annotated[
+        str | None,
+        typer.Option(
+            "--city-profile",
+            help="Deprecated test-fixture alias; use --fixture-profile.",
+        ),
+    ] = None,
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+    output: Annotated[Path | None, typer.Option(help="Optional JSON output path.")] = None,
+) -> None:
+    """Score a test-only fixture profile; this is not a real city score."""
+    selected_profile = fixture_profile or city_profile
+    if selected_profile is None:
+        raise typer.BadParameter("Provide --fixture-profile.")
+    if city_profile is not None and fixture_profile is None:
+        selected_profile = DEPRECATED_PROFILE_ALIASES.get(city_profile, city_profile)
+    result = score_city_signature(city_profile=selected_profile)
+    json_text = json.dumps(result.model_dump(), indent=2 if pretty else None)
+    if output is not None:
+        target = output
+        if not target.is_absolute() and target.parent == Path("."):
+            target = Path("outputs/signatures") / target
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json_text + "\n")
+    typer.echo(json_text)
+
+
+@sources_app.command("validate-manifest")
+def validate_manifest(
+    path: Annotated[Path, typer.Option(help="Path to source_manifest.yaml.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Validate a local public-source manifest without live source access."""
+    try:
+        manifest = load_manifest(path)
+    except ManifestValidationError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    payload = {
+        "valid": True,
+        "path": path.as_posix(),
+        "source_manifest": manifest_metadata(manifest),
+        "not_live_fetched": True,
+    }
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@sources_app.command("init-sample")
+def init_sample(
+    sample_id: Annotated[str, typer.Option(help="New local public sample directory id.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Create a public geospatial sample directory skeleton without fetching data."""
+    try:
+        sample_path = prepare_sample_directory(sample_id)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    payload = {
+        "created_or_ready": True,
+        "sample_path": sample_path.as_posix(),
+        "raw_dir": (sample_path / "raw").as_posix(),
+        "processed_dir": (sample_path / "processed").as_posix(),
+        "manifest_path": (sample_path / "source_manifest.yaml").as_posix(),
+        "not_live_fetched": True,
+    }
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@sources_app.command("import-report")
+def import_report(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Report import readiness, manifest status, raw files, and checksums."""
+    payload = build_import_report(sample_path).as_dict()
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@sources_app.command("checksum")
+def checksum(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Compute checksums for declared raw files without modifying raw data."""
+    report = build_import_report(sample_path)
+    raw_files = [sample_path / raw_file for raw_file in report.present_declared_raw_files]
+    payload = {
+        "sample_path": sample_path.as_posix(),
+        "raw_file_checksums": compute_raw_file_checksums(sample_path, raw_files),
+        "manifest_valid": report.manifest_valid,
+        "manifest_errors": list(report.manifest_errors),
+        "not_live_fetched": True,
+    }
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@public_sample_app.command("extract-features")
+def public_sample_extract_features(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Extract features from a local public sample without network access."""
+    try:
+        payload = extract_public_sample_features(sample_path)
+    except (ManifestValidationError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@public_sample_app.command("score")
+def public_sample_score(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Score a local public sample without live fetching."""
+    try:
+        payload = score_public_sample(sample_path)
+    except (ManifestValidationError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+if __name__ == "__main__":
+    app()

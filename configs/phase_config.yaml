@@ -1,0 +1,5 @@
+active_phase: phase_00_repo_operating_system
+allow_live_api_calls: false
+allow_personal_data_ingestion: false
+allow_synthetic_data: true
+allow_public_approved_data: true

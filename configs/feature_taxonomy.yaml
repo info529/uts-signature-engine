@@ -1,0 +1,21 @@
+version: 0.1.0
+status: placeholder
+feature_groups:
+  visual_physical:
+    - public_camera_density_indicator
+    - public_venue_density_indicator
+  electronic_signals:
+    - public_cell_site_density_indicator
+    - wifi_density_indicator
+  cyber_financial:
+    - commercial_activity_density_indicator
+    - payment_acceptance_density_indicator
+  travel:
+    - transit_node_density_indicator
+    - road_network_density_indicator
+  online_activity_services:
+    - public_platform_activity_indicator
+    - service_venue_density_indicator
+  radr_fusion:
+    - cross_domain_infrastructure_indicator
+    - open_data_maturity_indicator

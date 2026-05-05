@@ -1,0 +1,5 @@
+profiles:
+  - id: synthetic_metro_baseline
+    name: Synthetic Metro Baseline
+    source: synthetic
+    notes: Public-safe synthetic fixture for phase 00 and phase 01 planning.

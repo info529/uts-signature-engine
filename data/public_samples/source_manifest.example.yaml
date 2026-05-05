@@ -1,0 +1,32 @@
+source_id: example_public_source
+source_name: Example public source name
+source_family: example_family
+public_url: https://example.invalid/public-dataset
+license_or_terms: Example license name or source terms
+license_or_terms_status: requires_review
+source_license_name: Example license name
+source_license_url: https://example.invalid/license
+source_terms_url: https://example.invalid/terms
+attribution_required: true
+attribution_text: Replace with required attribution text before public use
+retrieval_method: Manual download or scripted retrieval description
+retrieval_date: YYYY-MM-DD
+downloaded_by: Example person or team
+retrieval_tool: Example external export tool or public download UI
+retrieval_query_or_area: Example non-sensitive public area or query summary
+source_type: public_source_sample
+geographic_scope: Example city or region
+public_repo_safe: requires_review
+personal_data_risk: low
+transformation_notes:
+  - Describe filtering, aggregation, normalization, and fields retained.
+limitations:
+  - Describe freshness, coverage, missing fields, known uncertainty, and source caveats.
+raw_files:
+  - raw/example.geojson
+raw_file_checksums:
+  raw/example.geojson: replace_with_sha256_after_download
+processed_outputs_allowed: false
+include_in_public_repo: false
+redistribution_notes: Review source terms before committing raw files to the public repo.
+derived_outputs_license_notes: Document whether derived outputs inherit source license duties.

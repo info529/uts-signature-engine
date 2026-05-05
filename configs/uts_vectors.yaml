@@ -1,0 +1,13 @@
+vectors:
+  - id: visual_physical
+    name: Visual / Physical
+  - id: electronic_signals
+    name: Electronic Signals
+  - id: cyber_financial
+    name: Cyber / Financial
+  - id: travel
+    name: Travel
+  - id: online_activity_services
+    name: Online Activity / Services
+  - id: radr_fusion
+    name: RADR Fusion
