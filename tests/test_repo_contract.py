@@ -12,14 +12,19 @@ def test_project_memory_files_exist() -> None:
     assert (ROOT / "docs/status/phase_registry.yaml").exists()
 
 
-def test_phase_01_is_complete_after_fixture_quarantine() -> None:
+def test_phase_06_coverage_aware_scoring_is_complete() -> None:
     registry = yaml.safe_load((ROOT / "docs/status/phase_registry.yaml").read_text())
 
     assert registry["phases"]["phase_00_repo_operating_system"]["status"] == "complete"
     assert registry["phases"]["phase_01_city_baseline_signature"]["status"] == "complete"
     assert registry["phases"]["phase_02_public_source_city_ingestion"]["status"] == "complete"
     assert registry["phases"]["phase_03_file_backed_osm_overture_adapter"]["status"] == "complete"
-    assert registry["phases"]["phase_04_real_public_source_import_workflow"]["status"] == "active"
+    assert registry["phases"]["phase_04_real_public_source_import_workflow"]["status"] == "complete"
+    phase_05 = registry["phases"]["phase_05_first_real_public_geospatial_sample"]
+    assert phase_05["status"] == "complete"
+    phase_06 = registry["phases"]["phase_06_coverage_aware_scoring"]
+    assert phase_06["status"] == "complete"
+    assert registry["phases"]["phase_07_point_radius_signature"]["status"] == "pending"
 
 
 def test_repo_skills_have_codex_frontmatter() -> None:

@@ -34,3 +34,15 @@ Each primary UTS vector is scored from VANGUARD factor indicators:
 `radr_fusion` is computed with a transparent cross-vector overlap rule. For each VANGUARD factor, the model averages the corresponding factor scores across the five primary vectors. If a fixture RADR/fusion indicator is present for that factor, the final RADR factor score combines 65% cross-vector overlap with 35% explicit fixture signal. If no explicit RADR indicator is present, the overlap score is used directly.
 
 Confidence reflects feature coverage, source status, scoring transparency, and data gaps. Test fixtures are capped at `low-medium` and cannot produce high-confidence outputs.
+
+## Phase 06 Coverage-Aware Public-Sample Scoring
+
+Phase 06 separates observed feature intensity from final UTS exposure scoring for file-backed public samples.
+
+`raw_observed_score` preserves the transparent weighted result from observed local features. `coverage_adjusted_score` and `final_score` apply a dampening factor based on feature-family completeness, source-family coverage, geographic scope limitations, and data gaps.
+
+This distinction is required because a tiny OpenStreetMap extract can contain dense local building, road, transit, or commercial tags while still being incomplete as an analytic basis for city-level UTS exposure. High local density is an observed signal, not proof of broad source coverage or real-world system coverage.
+
+Missing public-source families and missing feature families are treated as unknowns and data gaps. They reduce confidence and dampen final scores; they are not scored as evidence of low exposure. A valid manifest and checksum improve data integrity confidence, but they do not override analytic coverage limits.
+
+`radr_fusion` is especially sensitive to source diversity. Single-source geospatial evidence may contribute a raw observed signal through cross-vector overlap, but final RADR/fusion scoring is dampened when cross-source corroboration is sparse.

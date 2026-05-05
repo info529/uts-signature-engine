@@ -68,3 +68,29 @@ def confidence_for_city_baseline(
     if feature_set.source_type == "synthetic" and label in {"medium", "medium-high", "high"}:
         return "low-medium"
     return label
+
+
+def confidence_for_public_sample(
+    *,
+    base_confidence: str,
+    manifest_valid: bool,
+    checksum_valid: bool,
+    coverage_confidence_cap: str,
+    feature_coverage_ratio: float,
+    source_coverage_ratio: float,
+    data_gap_count: int,
+) -> str:
+    """Cap public-sample confidence by analytic coverage, not only data integrity."""
+    label_rank = {label: index for index, label in enumerate(CONFIDENCE_LABELS)}
+    rank_label = {index: label for index, label in enumerate(CONFIDENCE_LABELS)}
+    base_rank = label_rank.get(base_confidence, 0)
+    cap_rank = label_rank.get(coverage_confidence_cap, 0)
+
+    if not manifest_valid or not checksum_valid:
+        cap_rank = min(cap_rank, label_rank["low"])
+    elif source_coverage_ratio < 0.4:
+        cap_rank = min(cap_rank, label_rank["low"])
+    elif feature_coverage_ratio < 0.6 or data_gap_count > 20:
+        cap_rank = min(cap_rank, label_rank["low-medium"])
+
+    return rank_label[min(base_rank, cap_rank)]

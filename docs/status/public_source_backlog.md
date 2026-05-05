@@ -17,11 +17,26 @@
 
 ## Phase 04 Import Workflow
 
-- Add source-manifest fields for attribution, source license, source terms, downloader, retrieval tool, retrieval query or area, checksums, public-repo inclusion, redistribution notes, and derived-output license notes.
-- Add import reports that identify declared files, undeclared files, missing files, checksum status, source status, and public-repo safety status.
-- Add a copyable public geospatial sample template without real city data.
+- Complete. Added source-manifest fields for attribution, source license, source terms, downloader, retrieval tool, retrieval query or area, checksums, public-repo inclusion, redistribution notes, and derived-output license notes.
+- Complete. Added import reports that identify declared files, undeclared files, missing files, checksum status, source status, and public-repo safety status.
+- Complete. Added a copyable public geospatial sample template without real city data.
 - Keep live fetching disabled.
-- Next public-source work should onboard one license-reviewed real public sample or implement a city open data adapter with equivalent manifest validation.
+
+## Phase 05 First Real Public Sample
+
+- Complete. Onboarded `osm_portland_me_monument_square`, a small OpenStreetMap-derived GeoJSON sample retrieved through a manual Overpass API query outside application code.
+- License/terms status: known ODbL with OpenStreetMap attribution and redistribution notes documented in `source_manifest.yaml`.
+- Public-repo status: included raw GeoJSON retains only coarse public tag keys needed by the adapter and excludes names, addresses, contact fields, contributor metadata, timestamps, versions, user IDs, and changeset metadata.
+- Validation status: import-report, checksum, feature extraction, scoring, focused tests, ruff, and full pytest pass on the Phase 05 branch.
+- Remaining work: city open data portals, GTFS feeds, OpenSky, public port/trade datasets, data center, cable, traffic, and financial center datasets still require source-specific review before use.
+
+## Phase 06 Coverage-Aware Scoring
+
+- Complete. Public-sample scoring now separates raw observed local intensity from coverage-adjusted final scores.
+- Complete. Coverage metadata reports observed and missing feature families, present and missing source families, geographic scope limitation notes, coverage ratio, confidence cap, dampening factor, and dampening reason.
+- Complete. Single-source OSM samples are useful for proving the file-backed path, but sparse source-family diversity and tiny geographic scope dampen final UTS scores and confidence.
+- Complete. RADR/fusion is additionally dampened when cross-source corroboration is sparse.
+- Remaining work: future sources should add reviewed source-family diversity before confidence or final scores can rise.
 
 ## Review Before Use
 

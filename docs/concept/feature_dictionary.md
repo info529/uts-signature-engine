@@ -6,6 +6,8 @@ Phase 03 implements local file-backed extraction for OSM/Overture-style GeoJSON 
 
 Phase 04 does not add new feature families. It adds import governance for real externally downloaded public OSM/Overture-style files: manifests must declare raw files, source provenance, license and attribution details, and checksums before the Phase 03 feature extraction path is used. Missing imported feature families remain data gaps, not zero exposure.
 
+Phase 06 uses this dictionary as the expected feature-family list for coverage-aware public-sample scoring. Observed feature families contribute raw local intensity. Missing feature families create data gaps and dampen final scores; they are not treated as zero exposure evidence.
+
 ## Geospatial Basemap Features
 
 - `amenity_density_by_category`: Count or density of public OSM or Overture place categories in an analysis area.
