@@ -16,22 +16,26 @@ Read local OSM/Overture-style files with mandatory manifest validation. Missing 
 
 Support externally downloaded public geospatial files with source manifests, attribution fields, license fields, retrieval provenance, checksum validation, and import reports. Do not implement live fetching.
 
-## Phase 5: Point-Radius Model
+## Phase 5: First Real Public Geospatial Sample
+
+Add one small, license-reviewed real public geospatial sample through the offline import workflow. The sample must include manifest provenance, attribution, license or terms status, retrieval metadata, raw file checksums, limitations, redistribution notes, feature extraction, scoring, and provenance-preserving output.
+
+## Phase 6: Point-Radius Model
 
 Add coordinate and radius inputs to estimate local exposure around an analysis area. Keep live geocoding and live API calls out until data source policies are approved.
 
-## Phase 6: H3 Map Layer
+## Phase 7: H3 Map Layer
 
 Add H3-ready spatial aggregation for public-safe map outputs and test-only fixtures or governed public-source samples.
 
-## Phase 7: Knowledge Graph Explanations
+## Phase 8: Knowledge Graph Explanations
 
 Represent relationships among features, vectors, factors, evidence sources, and explanations in a graph structure.
 
-## Phase 8: Bayesian / Factor Graph Uncertainty
+## Phase 9: Bayesian / Factor Graph Uncertainty
 
 Introduce probabilistic uncertainty only after weighted scoring is stable and documented.
 
-## Phase 9: UI Dashboard
+## Phase 10: UI Dashboard
 
 Build a dashboard for signature cards, radar charts, vector-by-factor matrices, top drivers, confidence, and data gaps.
