@@ -11,6 +11,7 @@ from uts_signature.feature_engineering import (
 )
 from uts_signature.schemas import CityFeature, CityFeatureSet, DataGap
 from uts_signature.scoring import score_city_feature_set
+from uts_signature.sources.import_workflow import build_import_report
 from uts_signature.sources.manifest import manifest_metadata
 from uts_signature.sources.osm_overture_adapter import load_osm_overture_features
 from uts_signature.sources.provenance import provenance_summary
@@ -134,6 +135,7 @@ def extract_public_sample_features(sample_path: Path) -> dict[str, Any]:
 def score_public_sample(sample_path: Path) -> dict[str, Any]:
     """Score a validated local public sample with provenance and data gaps."""
     sample = load_public_sample(sample_path)
+    import_report = build_import_report(sample_path)
     source_features = load_osm_overture_features(sample.raw_files)
     extracted, feature_gaps = extract_osm_overture_city_features(
         source_features,
@@ -160,8 +162,22 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
     )
     combined_gaps: list[DataGap] = [*feature_gaps, *signature.data_gaps]
     payload = signature.model_dump()
+    payload["fixture_only"] = city_feature_set.fixture_only
+    payload["not_representative"] = city_feature_set.not_representative
     payload["source_manifest"] = manifest_metadata(sample.manifest)
+    payload["checksum_status"] = {
+        "manifest_valid": import_report.manifest_valid,
+        "checksum_errors": list(import_report.checksum_errors),
+        "raw_file_checksums": import_report.raw_file_checksums,
+    }
     payload["extracted_features"] = [feature.__dict__ for feature in extracted]
+    payload["vanguard_factor_breakdown"] = {
+        vector: {
+            factor: factor_score.model_dump()
+            for factor, factor_score in vector_score.factors.items()
+        }
+        for vector, vector_score in signature.vectors.items()
+    }
     payload["data_gaps"] = [gap.model_dump() for gap in combined_gaps]
     payload["provenance"] = {
         "sample_path": sample_path.as_posix(),
@@ -172,6 +188,7 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
             "Local public-sample file-backed run. Missing source feature families are "
             "reported as data gaps and are not treated as zero exposure."
         ),
+        "coverage_claim": "none",
     }
     payload["not_live_fetched"] = True
     return payload

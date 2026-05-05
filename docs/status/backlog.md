@@ -23,15 +23,21 @@
 
 ## Phase 04
 
-- Implement real public-source import workflow for externally downloaded OSM/Overture-style files.
-- Require source manifest fields for attribution, license, retrieval, redistribution, checksums, public-repo safety, and limitations.
-- Keep live fetching disabled.
-- Do not add real city data until provenance and license review are complete.
-- Next expansion should add a first real public sample through this workflow or a city open data adapter using the same governance controls.
+- Complete. Real public-source import workflow exists for externally downloaded OSM/Overture-style files.
+- Source manifests require attribution, license, retrieval, redistribution, checksums, public-repo safety, and limitations.
+- Live fetching remains disabled.
+
+## Phase 05
+
+- Complete. Added `data/public_samples/osm_portland_me_monument_square/` as the first license-reviewed real public geospatial sample.
+- Preserve OpenStreetMap attribution and ODbL notes in sample manifests and derived outputs.
+- Keep the sample explicitly small, incomplete, low-confidence, and unsuitable for city comparison or model calibration.
+- Keep missing feature families as data gaps, not zero exposure.
+- Next expansion should plan point-radius scope only after explicit approval.
 
 ## Later Phases
 
-- Add point-radius analysis areas after real public-source import governance is tested.
+- Add point-radius analysis areas after real public-source import governance is tested and point-radius scope is approved.
 - Add H3 spatial aggregation.
 - Add knowledge graph explanations.
 - Add Bayesian or factor graph uncertainty after weighted scoring is validated.
