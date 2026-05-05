@@ -20,22 +20,26 @@ Support externally downloaded public geospatial files with source manifests, att
 
 Add one small, license-reviewed real public geospatial sample through the offline import workflow. The sample must include manifest provenance, attribution, license or terms status, retrieval metadata, raw file checksums, limitations, redistribution notes, feature extraction, scoring, and provenance-preserving output.
 
-## Phase 6: Point-Radius Model
+## Phase 6: Coverage-Aware Scoring
+
+Separate raw observed feature intensity from coverage-adjusted final public-sample scores. Damp final scores and confidence when source-family coverage, feature-family completeness, geographic scope, or data gaps are limited.
+
+## Phase 7: Point-Radius Model
 
 Add coordinate and radius inputs to estimate local exposure around an analysis area. Keep live geocoding and live API calls out until data source policies are approved.
 
-## Phase 7: H3 Map Layer
+## Phase 8: H3 Map Layer
 
 Add H3-ready spatial aggregation for public-safe map outputs and test-only fixtures or governed public-source samples.
 
-## Phase 8: Knowledge Graph Explanations
+## Phase 9: Knowledge Graph Explanations
 
 Represent relationships among features, vectors, factors, evidence sources, and explanations in a graph structure.
 
-## Phase 9: Bayesian / Factor Graph Uncertainty
+## Phase 10: Bayesian / Factor Graph Uncertainty
 
 Introduce probabilistic uncertainty only after weighted scoring is stable and documented.
 
-## Phase 10: UI Dashboard
+## Phase 11: UI Dashboard
 
 Build a dashboard for signature cards, radar charts, vector-by-factor matrices, top drivers, confidence, and data gaps.

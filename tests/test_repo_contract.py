@@ -12,7 +12,7 @@ def test_project_memory_files_exist() -> None:
     assert (ROOT / "docs/status/phase_registry.yaml").exists()
 
 
-def test_phase_05_real_public_sample_is_complete() -> None:
+def test_phase_06_coverage_aware_scoring_is_complete() -> None:
     registry = yaml.safe_load((ROOT / "docs/status/phase_registry.yaml").read_text())
 
     assert registry["phases"]["phase_00_repo_operating_system"]["status"] == "complete"
@@ -22,7 +22,9 @@ def test_phase_05_real_public_sample_is_complete() -> None:
     assert registry["phases"]["phase_04_real_public_source_import_workflow"]["status"] == "complete"
     phase_05 = registry["phases"]["phase_05_first_real_public_geospatial_sample"]
     assert phase_05["status"] == "complete"
-    assert registry["phases"]["phase_06_point_radius_signature"]["status"] == "pending"
+    phase_06 = registry["phases"]["phase_06_coverage_aware_scoring"]
+    assert phase_06["status"] == "complete"
+    assert registry["phases"]["phase_07_point_radius_signature"]["status"] == "pending"
 
 
 def test_repo_skills_have_codex_frontmatter() -> None:

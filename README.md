@@ -38,13 +38,14 @@ UTS vectors are exposure domains and final score outputs. VANGUARD factors are s
 - Phase 03: file-backed OSM/Overture public sample adapter
 - Phase 04: real public-source import workflow
 - Phase 05: first real public geospatial sample through the offline import workflow
-- Phase 06: point-radius signature
-- Phase 07: H3 map layer
-- Phase 08: knowledge graph explanations
-- Phase 09: Bayesian / factor graph uncertainty
-- Phase 10: UI dashboard
+- Phase 06: coverage-aware scoring and confidence dampening
+- Phase 07: point-radius signature
+- Phase 08: H3 map layer
+- Phase 09: knowledge graph explanations
+- Phase 10: Bayesian / factor graph uncertainty
+- Phase 11: UI dashboard
 
-Current status: `phase_05_first_real_public_geospatial_sample` is complete on the Phase 05 branch.
+Current status: `phase_06_coverage_aware_scoring` is complete on the Phase 06 branch.
 
 ## Quickstart
 
@@ -71,7 +72,9 @@ Phase 04 adds import-governance commands for real externally downloaded public O
 
 Phase 05 adds `data/public_samples/osm_portland_me_monument_square/`, the first real public geospatial sample. It is a tiny OpenStreetMap-derived GeoJSON extract for a neutral public area around Monument Square in Portland, Maine. The sample includes ODbL attribution, source/terms URLs, retrieval metadata, transformation notes, raw-file checksum coverage, limitations, and redistribution notes. It proves the offline path from public source manifest to checksum validation, feature extraction, scoring, and provenance-preserving output. It is not representative city evidence and does not describe actual observation coverage.
 
-Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 04 does not implement point-radius scoring, H3, or dynamic map UI.
+Phase 06 separates observed feature intensity from final UTS scoring. Public-sample outputs now include `raw_observed_score`, `coverage_adjusted_score`, `final_score`, `dampening_factor`, `dampening_reason`, coverage assessment, source-family coverage, and feature-family coverage. A tiny single-source OSM sample can show high local density, but final vector scores are dampened by incomplete source-family coverage, missing feature families, geographic scope limitations, and data gaps. RADR/fusion is dampened further when cross-source corroboration is sparse.
+
+Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 06 does not implement point-radius scoring, H3, or dynamic map UI.
 
 ## Codex-Only Workflow
 
@@ -86,3 +89,5 @@ Test fixtures under `data/samples/test_fixtures/` are synthetic, fixture-only, a
 The example under `data/public_samples/osm_overture_example/` is a public-sample format fixture. It is hand-curated and illustrative, not a real city extract or model evidence.
 
 The real sample under `data/public_samples/osm_portland_me_monument_square/` is also intentionally small and incomplete. Valid provenance and checksums do not make it representative, complete, high-confidence, or suitable for city comparisons. Missing feature families remain explicit data gaps.
+
+Observed feature intensity is not the same as final exposure. Missing public-source families and feature families are treated as uncertainty and data gaps, not evidence of low exposure. Coverage dampening prevents false precision and score saturation from small file-backed public samples.

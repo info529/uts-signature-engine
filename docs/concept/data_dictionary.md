@@ -31,3 +31,13 @@
 - raw_file_checksums: Manifest mapping from sample-relative raw file path to SHA-256 checksum.
 - attribution_required: Manifest boolean that requires `attribution_text` when true.
 - include_in_public_repo: Manifest boolean that requires known license or terms status before raw files are public-repo eligible.
+- CoverageAssessment: Public-sample coverage summary with observed feature count, expected and observed feature families, missing feature families, source-family coverage, geographic scope note, coverage ratio, confidence cap, dampening factor, and dampening reason.
+- SourceFamilyCoverage: Coverage record describing expected source families, present source families, missing source families, and source-family coverage ratio.
+- FeatureFamilyCoverage: Coverage record describing expected feature families, observed feature families, missing feature families, and feature-family coverage ratio.
+- ScoreDampeningMetadata: Per-score metadata preserving raw observed score, coverage-adjusted score, final score, dampening factor, and dampening reason.
+- CoverageAdjustedScore: Per-vector public-sample score that reports raw observed score, coverage-adjusted final score, dampening metadata, factor breakdown, and vector data gaps.
+- raw_observed_score: Transparent weighted score from observed local features before coverage dampening.
+- coverage_adjusted_score: Score after public-sample coverage dampening.
+- final_score: Reported vector score for public samples; equal to `coverage_adjusted_score`.
+- dampening_factor: Multiplier applied to raw observed score based on source-family coverage, feature-family completeness, geographic scope, and data gaps.
+- dampening_reason: Public-safe explanation of why coverage adjustment was applied.

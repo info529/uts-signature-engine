@@ -1,14 +1,16 @@
 # Current Context
 
-Latest completed phase: `phase_05_first_real_public_geospatial_sample`
+Latest completed phase: `phase_06_coverage_aware_scoring`
 
-Current branch: `phase/05-first-real-public-geospatial-sample`
+Current branch: `phase/06-coverage-aware-scoring`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
 Phase 05 adds the first license-reviewed real public geospatial sample through the Phase 04 offline import workflow. The included sample is a tiny OpenStreetMap-derived GeoJSON extract for a neutral public area around Monument Square in Portland, Maine. It is public-sample file-backed, attribution-preserving, checksum-validated, and not representative of Portland or any broader city area.
 
-Next recommended phase after Phase 05: plan point-radius analysis only after explicit scope approval. Do not start point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic as part of the real-sample onboarding work.
+Phase 06 adds coverage-aware scoring and confidence dampening for file-backed public geospatial samples. Public-sample scoring now preserves raw observed local intensity while reporting coverage-adjusted final vector scores. Tiny single-source OSM samples cannot produce saturated final UTS vector scores, and RADR/fusion is dampened further when cross-source coverage is sparse.
+
+Next recommended phase after Phase 06: plan point-radius analysis only after explicit scope approval. Do not start point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic as part of coverage-aware scoring work.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -95,3 +97,11 @@ Source: OpenStreetMap data retrieved through a small manual Overpass API query o
 Governance status: license and terms are documented as known ODbL, attribution is required and included, personal-data risk is low, public-repo inclusion is allowed, raw file checksum is declared, and redistribution notes are present.
 
 Validation status: import-report and checksum commands pass; feature extraction runs; public-sample scoring returns `data_status: public_sample_file_backed`, source manifest metadata, checksum status, extracted features, UTS vector scores, VANGUARD factor breakdown, data gaps, low confidence, limitations, and provenance. Missing feature families remain data gaps, not zero exposure.
+
+## 2026-05-05 Phase 06 Coverage-Aware Scoring
+
+Phase 06 separates observed feature intensity from coverage-adjusted final UTS scoring for public samples.
+
+The Portland OSM sample still exposes raw observed scores for transparency, but final vector scores are dampened by feature-family completeness, source-family diversity, geographic scope, and data gaps. A valid manifest and checksum now improve data integrity confidence without overriding analytic coverage limits.
+
+Coverage metadata now includes observed and missing feature families, present and missing source families, geographic scope notes, coverage ratio, confidence cap, dampening factor, and dampening reason. Explanations state that high raw local density does not equal complete exposure, and missing data is uncertainty rather than low exposure evidence.

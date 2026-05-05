@@ -78,7 +78,64 @@ def test_real_public_sample_scoring_preserves_provenance() -> None:
     assert payload["provenance"]["source"]["license_or_terms_status"] == "known"
     assert payload["provenance"]["not_live_fetched"] is True
     assert payload["extracted_features"]
-    assert payload["vectors"]["travel"]["score"] > 0
+    assert payload["vectors"]["travel"]["final_score"] > 0
     assert payload["vanguard_factor_breakdown"]
     assert payload["data_gaps"]
-    assert payload["confidence"] in {"low", "low-medium"}
+    assert payload["confidence"] == "low"
+
+
+def test_real_public_sample_preserves_raw_scores_and_dampens_final_scores() -> None:
+    payload = score_public_sample(REAL_SAMPLE_PATH)
+    vectors = payload["vectors"]
+
+    assert vectors["visual_physical"]["raw_observed_score"] == 100.0
+    assert vectors["visual_physical"]["coverage_adjusted_score"] < 100.0
+    assert vectors["visual_physical"]["final_score"] == (
+        vectors["visual_physical"]["coverage_adjusted_score"]
+    )
+    assert vectors["visual_physical"]["score"] == vectors["visual_physical"]["final_score"]
+    assert vectors["visual_physical"]["dampening_factor"] < 1.0
+    assert "Missing data is unknown" in vectors["visual_physical"]["dampening_reason"]
+    assert all(vector["final_score"] < 100.0 for vector in vectors.values())
+
+
+def test_real_public_sample_coverage_metadata_caps_confidence() -> None:
+    payload = score_public_sample(REAL_SAMPLE_PATH)
+
+    coverage = payload["coverage_assessment"]
+    source_coverage = payload["source_family_coverage"]
+    feature_coverage = payload["feature_family_coverage"]
+    confidence = payload["confidence_assessment"]
+
+    assert coverage["observed_feature_count"] == len(payload["extracted_features"])
+    assert coverage["coverage_ratio"] < 0.5
+    assert coverage["coverage_confidence_cap"] == "low"
+    assert source_coverage["source_families_present"] == ["geospatial_basemap"]
+    assert "transportation_public_data" in source_coverage["source_families_missing"]
+    assert feature_coverage["coverage_ratio"] < 0.5
+    assert "airport_proximity" in feature_coverage["missing_feature_families"]
+    assert confidence["manifest_valid"] is True
+    assert confidence["checksum_valid"] is True
+    assert confidence["final_confidence"] == "low"
+
+
+def test_real_public_sample_radr_is_dampened_for_single_source_family() -> None:
+    payload = score_public_sample(REAL_SAMPLE_PATH)
+    radr = payload["vectors"]["radr_fusion"]
+    travel = payload["vectors"]["travel"]
+
+    assert radr["raw_observed_score"] > radr["final_score"]
+    assert radr["dampening_factor"] < travel["dampening_factor"]
+    assert "cross-source corroboration is sparse" in radr["dampening_reason"]
+
+
+def test_real_public_sample_explains_dampening_and_unknowns() -> None:
+    payload = score_public_sample(REAL_SAMPLE_PATH)
+    explanations = payload["coverage_explanations"]
+
+    assert explanations["top_dampening_reasons"]
+    assert "airport_proximity" in explanations["missing_feature_families"]
+    assert "telecommunications_public_data" in explanations["missing_source_families"]
+    notes = " ".join(explanations["interpretation_notes"])
+    assert "does not equal a complete UTS exposure score" in notes
+    assert "not as evidence of low exposure" in notes

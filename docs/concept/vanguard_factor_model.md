@@ -29,3 +29,11 @@ This keeps the model distinction explicit: UTS vectors are the output domains, w
 The `radr_fusion` vector is not a black-box fusion model in Phase 01. It uses a documented overlap rule across the other five vectors and optional fixture RADR/fusion indicators. Knowledge graph, Bayesian, and factor graph logic remain deferred to later phases.
 
 The fixture matrix is for unit testing only. Synthetic data must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons. Public-source feature ingestion must provide real provenance before any example is presented as evidence.
+
+## Coverage-Aware Use
+
+For public geospatial samples, VANGUARD factor scores first describe observed local feature intensity. Coverage-aware scoring then dampens final UTS vector scores when the sample has limited feature-family completeness, sparse source-family diversity, narrow geographic scope, or many data gaps.
+
+This means a VANGUARD factor cell can show a high raw observed contribution while the final vector score remains lower. The raw factor evidence remains visible for transparency, but final scores must reflect uncertainty and coverage limits. Missing factor evidence is treated as unknown, not as proof that exposure is low.
+
+RADR/fusion must not be interpreted as strong correlation from a single public geospatial source. It requires cross-source coverage before confidence or final score can rise.

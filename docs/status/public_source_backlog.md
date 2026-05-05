@@ -30,6 +30,14 @@
 - Validation status: import-report, checksum, feature extraction, scoring, focused tests, ruff, and full pytest pass on the Phase 05 branch.
 - Remaining work: city open data portals, GTFS feeds, OpenSky, public port/trade datasets, data center, cable, traffic, and financial center datasets still require source-specific review before use.
 
+## Phase 06 Coverage-Aware Scoring
+
+- Complete. Public-sample scoring now separates raw observed local intensity from coverage-adjusted final scores.
+- Complete. Coverage metadata reports observed and missing feature families, present and missing source families, geographic scope limitation notes, coverage ratio, confidence cap, dampening factor, and dampening reason.
+- Complete. Single-source OSM samples are useful for proving the file-backed path, but sparse source-family diversity and tiny geographic scope dampen final UTS scores and confidence.
+- Complete. RADR/fusion is additionally dampened when cross-source corroboration is sparse.
+- Remaining work: future sources should add reviewed source-family diversity before confidence or final scores can rise.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.
