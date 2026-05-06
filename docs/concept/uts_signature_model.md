@@ -75,7 +75,7 @@ Phase 10 adds H3 cell assignment and cell-level feature summaries for governed f
 
 The spatial indexing path assigns coordinate-bearing public-source observations to H3 cells at a configured resolution. Point observations use provided latitude/longitude directly. Polygon and line observations use centroid approximation for now. Observations without usable geometry are retained as non-spatial observations and data gaps rather than inferred or scored as zero.
 
-Cell summaries report feature names, feature counts, source families present, provenance references, data gaps, and limitations. They do not claim surveillance coverage, operational status, capability, feed access, or complete observability. City-level public-sample scoring remains the active scoring path. Point-radius scoring, cell-level UTS scoring, dynamic map UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.
+Cell summaries report feature names, feature counts, source families present, provenance references, data gaps, and limitations. They do not claim surveillance coverage, operational status, capability, feed access, or complete observability.
 
 ## Phase 11 Point-Radius Public-Sample Scoring
 
@@ -84,3 +84,11 @@ Phase 11 adds point-radius scoring against already-imported, manifest-governed p
 Non-spatial source-level aggregates and missing-geometry observations are preserved as context only. They do not inflate local point-radius scores. Missing nearby observations, missing source families, and missing feature families remain data gaps and confidence limits, not evidence of low exposure.
 
 Point-radius outputs include raw observed scores, coverage-adjusted final scores, VANGUARD factor breakdowns, confidence, local observation counts, source-family coverage, feature-family coverage, spatial coverage summary, provenance, limitations, and an explicit no-coverage-claim marker. The result estimates local public-source feature exposure only. It does not perform live lookup or geocoding and does not claim surveillance coverage, operational status, complete observability, or cell-level UTS scoring.
+
+## Phase 12 H3 Cell-Level Public-Sample Scoring
+
+Phase 12 adds UTS/VANGUARD scoring for H3 cells from already-indexed, manifest-governed public samples. Each cell score is computed only from coordinate-bearing observations assigned to that H3 cell. Non-spatial source-level aggregates and missing-geometry observations are retained as context and data gaps, but they do not increase local cell scores.
+
+Cell scoring preserves `raw_observed_score` for observed local feature intensity and reports `coverage_adjusted_score` / `final_score` after dampening for sparse observations, single-source evidence, missing source families, missing feature families, and other data gaps. RADR/fusion receives additional dampening when a cell lacks multiple source families.
+
+H3 cell-level scoring is local public-source feature scoring only. It is not a map UI, not evidence of actual surveillance coverage, not operational status, and not complete observability. Missing data means uncertainty, not low exposure. Future map rendering, knowledge graph explanations, Bayesian modeling, and factor graph logic remain deferred.

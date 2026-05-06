@@ -228,6 +228,75 @@ class PointRadiusSignatureResult(BaseModel):
     not_live_fetched: bool = True
 
 
+class H3CellCoverageSummary(BaseModel):
+    h3_resolution: int = Field(ge=0, le=15)
+    h3_cell: str
+    observation_count: int = Field(ge=0)
+    source_families_present: list[str]
+    source_families_missing: list[str]
+    feature_families_present: list[str]
+    feature_families_missing: list[str]
+    coverage_ratio: float = Field(ge=0, le=1)
+    dampening_factor: float = Field(ge=0, le=1)
+    dampening_reason: str
+    sparse_cell: bool
+    single_source_cell: bool
+    non_spatial_context_count: int = Field(ge=0)
+    non_spatial_used_for_scoring: bool = False
+
+
+class H3CellSignatureResult(BaseModel):
+    h3_resolution: int = Field(ge=0, le=15)
+    h3_cell: str
+    observation_count: int = Field(ge=0)
+    source_families_present: list[str]
+    feature_families_present: list[str]
+    feature_counts: dict[str, int]
+    raw_observed_scores: dict[str, float]
+    final_scores: dict[str, float]
+    vectors: dict[str, Any]
+    confidence: str
+    confidence_assessment: dict[str, Any]
+    coverage_summary: H3CellCoverageSummary
+    coverage_assessment: CoverageAssessment
+    source_family_coverage: SourceFamilyCoverage
+    feature_family_coverage: FeatureFamilyCoverage
+    vanguard_factor_breakdown: dict[str, Any]
+    data_gaps: list[DataGap]
+    limitations: list[str]
+    provenance_refs: list[str]
+    provenance: dict[str, Any]
+    no_coverage_claim: bool = True
+    not_live_fetched: bool = True
+
+
+class H3CellScoringRun(BaseModel):
+    sample_path: str
+    sample_layout_type: str
+    h3_resolution: int = Field(ge=0, le=15)
+    requested_h3_cell: str | None = None
+    scored_cell_count: int = Field(ge=0)
+    indexed_observation_count: int = Field(ge=0)
+    non_spatial_context_count: int = Field(ge=0)
+    source_families_present: list[str]
+    no_coverage_claim: bool = True
+    not_live_fetched: bool = True
+
+
+class H3CellScoreCollection(BaseModel):
+    sample_path: str
+    sample_layout_type: str
+    h3_resolution: int = Field(ge=0, le=15)
+    scored_cell_count: int = Field(ge=0)
+    cell_signatures: list[H3CellSignatureResult]
+    run_metadata: H3CellScoringRun
+    data_gaps: list[DataGap]
+    limitations: list[str]
+    provenance: dict[str, Any]
+    no_coverage_claim: bool = True
+    not_live_fetched: bool = True
+
+
 class VectorSignatureScore(BaseModel):
     vector: str
     score: float = Field(ge=0, le=100)

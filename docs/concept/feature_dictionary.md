@@ -105,6 +105,19 @@ Phase 11 uses coordinate-bearing H3-indexed observations as local feature eviden
 
 The selected feature summary is a public-source local observation summary only. It is not proof of complete local observability, operational status, or surveillance coverage.
 
+## Phase 12 H3 Cell-Level Feature Scoring
+
+Phase 12 converts each H3 cell's coordinate-bearing public-source observations into bounded local feature summaries for UTS/VANGUARD scoring.
+
+- Cell feature values are normalized counts from observations assigned to that H3 cell.
+- Source-level aggregates and missing-geometry records remain non-spatial context only.
+- Missing expected source families create source-coverage data gaps.
+- Missing expected feature families create feature-coverage data gaps.
+- Sparse cells and single-source cells are dampened.
+- RADR/fusion remains strongly dampened unless multiple source families are present in the cell.
+
+H3 cell-level feature scoring is not map rendering and is not evidence of actual surveillance coverage. Missing data means uncertainty, not low exposure.
+
 ## Contextual Features
 
 - `public_news_event_volume`: Aggregated public news-event volume by area.

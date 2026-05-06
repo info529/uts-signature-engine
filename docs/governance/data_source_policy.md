@@ -23,6 +23,8 @@ Multi-source composition may combine reviewed OSM/Overture, GTFS, and city open 
 
 Point-radius scoring may run only against already-imported, manifest-governed public samples. It must not geocode, fetch, scrape, infer missing observations as low exposure, use non-spatial aggregates as local spatial evidence, or claim surveillance coverage.
 
+H3 cell-level scoring may run only against already-imported, manifest-governed public samples. It must use only coordinate-bearing observations assigned to the selected H3 cell as local scoring evidence. It must preserve non-spatial observations as context only, dampen sparse and single-source cells, report missing source and feature families as data gaps, and avoid surveillance coverage claims.
+
 Real city open data files must be obtained outside this repository and reviewed per dataset. A committed municipal dataset requires known license or terms status, attribution when required, public-repo safety status `yes`, low or reviewed medium personal-data risk, raw-file declarations, checksum coverage, redistribution notes, and documentation that records describe public asset metadata only. Public camera metadata must not include feed URLs, credentials, access instructions, private cameras, recognition capability claims, operational status claims, retention claims, or surveillance-tasking logic. Personal-data-like fields must be rejected or stripped before feature observation.
 
 If `include_in_public_repo` is true, `license_or_terms_status` must be `known`. If `attribution_required` is true, `attribution_text` must be present. No manifest may claim real surveillance coverage.

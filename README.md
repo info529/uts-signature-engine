@@ -44,11 +44,12 @@ UTS vectors are exposure domains and final score outputs. VANGUARD factors are s
 - Phase 09: file-backed city open data source-family adapter
 - Phase 10: H3 geospatial indexing scaffold
 - Phase 11: point-radius signature
-- Phase 12: knowledge graph explanations
-- Phase 13: Bayesian / factor graph uncertainty
-- Phase 14: UI dashboard
+- Phase 12: H3 cell-level scoring
+- Phase 13: knowledge graph explanations
+- Phase 14: Bayesian / factor graph uncertainty
+- Phase 15: UI dashboard
 
-Current status: `phase_11_point_radius_signature` is complete on the Phase 11 branch.
+Current status: `phase_12_h3_cell_level_scoring` is complete on the Phase 12 branch.
 
 ## Quickstart
 
@@ -69,6 +70,8 @@ uts-signature sources validate-gtfs --sample-path <manifest-controlled-gtfs-samp
 uts-signature sources validate-city-open-data --sample-path <manifest-controlled-city-open-data-sample> --pretty
 uts-signature public-sample inspect --sample-path <single-or-multi-source-sample> --pretty
 uts-signature public-sample spatial-index --sample-path <single-or-multi-source-sample> --h3-resolution 9 --pretty
+uts-signature public-sample cell-score --sample-path <single-or-multi-source-sample> --h3-resolution 9 --pretty
+uts-signature public-sample cell-score --sample-path <single-or-multi-source-sample> --h3-cell <cell_id> --pretty
 uts-signature public-sample point-radius --sample-path <single-or-multi-source-sample> --lat 43.0 --lon -70.0 --radius-m 50 --h3-resolution 9 --pretty
 ```
 
@@ -124,6 +127,8 @@ Optional metadata can be included with `public-sample extract-features --include
 
 Phase 11 adds point-radius public-sample queries. The command filters coordinate-bearing observations from an already-imported, manifest-governed public sample by a user-provided latitude, longitude, and radius. It uses a transparent haversine distance calculation, builds a local feature set only from observations inside the radius, and runs the existing coverage-aware UTS/VANGUARD scoring path. Non-spatial aggregate observations are preserved as context but do not inflate local point-radius scores. Missing observations, source families, or feature families remain uncertainty and data gaps, not evidence of low exposure. No live data lookup, live geocoding, map UI, cell-level UTS scoring, Bayesian modeling, factor graphs, or knowledge graph logic is performed.
 
+Phase 12 adds H3 cell-level scoring for file-backed public samples. The command groups coordinate-bearing observations by H3 cell, converts each cell into bounded local feature summaries, and reports all six UTS vectors with VANGUARD factor breakdowns, raw observed scores, coverage-adjusted final scores, confidence, source-family coverage, feature-family coverage, data gaps, provenance, limitations, and `no_coverage_claim`. Single-source and sparse cells are dampened. RADR/fusion remains strongly dampened unless multiple source families are present in the cell. Non-spatial observations are preserved as context only and do not inflate cell scores. This is not a map UI and not evidence of actual surveillance coverage.
+
 ## Codex-Only Workflow
 
 `AGENTS.md` is the main Codex project instruction file. This repository is designed for Codex CLI and Codex app workflows only. Do not add Claude-specific files, agent configs, commands, or references.
@@ -146,4 +151,4 @@ Multi-source corroboration improves coverage accounting because independent gove
 
 Real municipal open datasets require per-dataset license, redistribution, privacy, and field review before raw data can be committed. Test city-open-data fixtures remain under `tests/fixtures/` and are not model evidence.
 
-H3 cell summaries and point-radius signatures reflect only public-source feature observations that include coordinates in governed local files. Missing geometry is a data gap, not a zero. Centroid-based polygon handling is approximate. Point-radius scoring estimates local public-source feature exposure only; it is not surveillance coverage, complete observability, or a claim about actual system operation. Map layers, dynamic UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.
+H3 cell summaries, H3 cell scores, and point-radius signatures reflect only public-source feature observations that include coordinates in governed local files. Missing geometry is a data gap, not a zero. Centroid-based polygon handling is approximate. Cell and point-radius scores estimate local public-source feature exposure only; they are not surveillance coverage, complete observability, or claims about actual system operation. Missing data means uncertainty, not low exposure. Map layers, dynamic UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.

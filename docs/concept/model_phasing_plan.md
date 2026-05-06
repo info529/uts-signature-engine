@@ -44,14 +44,18 @@ Add H3 grid assignment and cell-level feature summaries for governed file-backed
 
 Add coordinate and radius inputs to estimate local public-source feature exposure around an analysis area using already-imported, manifest-governed public samples. Keep live geocoding, live API calls, map UI, and cell-level UTS scoring out until data source policies and scope are approved.
 
-## Phase 12: Knowledge Graph Explanations
+## Phase 12: H3 Cell-Level Scoring
+
+Score H3 cells from already-imported, manifest-governed public samples. Preserve raw observed scores and coverage-adjusted final scores, dampen sparse and single-source cells, report missing source and feature families as data gaps, and keep non-spatial observations as context only. Do not add map UI, live fetching, Bayesian modeling, factor graphs, knowledge graph logic, or surveillance coverage claims.
+
+## Phase 13: Knowledge Graph Explanations
 
 Represent relationships among features, vectors, factors, evidence sources, and explanations in a graph structure.
 
-## Phase 13: Bayesian / Factor Graph Uncertainty
+## Phase 14: Bayesian / Factor Graph Uncertainty
 
 Introduce probabilistic uncertainty only after weighted scoring is stable and documented.
 
-## Phase 14: UI Dashboard
+## Phase 15: UI Dashboard
 
 Build a dashboard for signature cards, radar charts, vector-by-factor matrices, top drivers, confidence, and data gaps.

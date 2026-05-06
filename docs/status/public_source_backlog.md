@@ -80,6 +80,15 @@
 - Missing observations, source families, and feature families become data gaps.
 - Output remains JSON with provenance, limitations, no live fetching, and no coverage claim.
 
+## Phase 12 H3 Cell-Level Public-Sample Scoring
+
+- Complete. Added H3 cell-level scoring for already-imported public samples.
+- Coordinate-bearing observations assigned to an H3 cell become local cell evidence.
+- Non-spatial aggregates and missing-geometry records remain context only and do not increase cell scores.
+- Missing observations, source families, and feature families become data gaps.
+- Sparse and single-source cells are dampened, and RADR/fusion remains strongly dampened without multiple cell-local source families.
+- Output remains JSON with provenance, limitations, no live fetching, and no coverage claim.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.

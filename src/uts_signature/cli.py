@@ -8,6 +8,7 @@ from typing import Annotated
 
 import typer
 
+from uts_signature.cell_scoring import H3CellScoringError, h3_cell_score_payload
 from uts_signature.h3_grid import H3GridError
 from uts_signature.point_radius import PointRadiusError, point_radius_payload
 from uts_signature.public_city_signature import (
@@ -314,6 +315,33 @@ def public_sample_spatial_index(
     except (ManifestValidationError, H3GridError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     typer.echo(json.dumps(result.model_dump(), indent=2 if pretty else None))
+
+
+@public_sample_app.command("cell-score")
+def public_sample_cell_score(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    h3_resolution: Annotated[int, typer.Option(help="H3 resolution for cell assignment.")] = 9,
+    h3_cell: Annotated[
+        str | None,
+        typer.Option(help="Optional selected H3 cell id to score."),
+    ] = None,
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Score file-backed public-sample observations grouped by H3 cell."""
+    try:
+        payload = h3_cell_score_payload(
+            sample_path,
+            h3_resolution=h3_resolution,
+            h3_cell=h3_cell,
+        )
+    except (
+        ManifestValidationError,
+        H3GridError,
+        H3CellScoringError,
+        ValueError,
+    ) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
 
 
 @public_sample_app.command("point-radius")

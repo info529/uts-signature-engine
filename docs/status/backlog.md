@@ -87,6 +87,17 @@
 - Report source-family coverage, feature-family coverage, data gaps, limitations, provenance, and no coverage claim.
 - Do not add live geocoding, live fetching, protected scraping, map UI, cell-level UTS scoring, Bayesian models, factor graphs, or knowledge graph logic.
 
+## Phase 12
+
+- Complete. Added H3 cell-level scoring over governed file-backed public sample observations.
+- Score all H3 cells or one selected H3 cell from an existing spatial indexing result.
+- Preserve raw observed scores while reporting coverage-adjusted final UTS vector scores.
+- Include VANGUARD factor breakdowns, confidence, data gaps, limitations, provenance refs, source-family coverage, feature-family coverage, and `no_coverage_claim` per cell.
+- Keep non-spatial observations as context only; do not use source-level aggregates or missing-geometry records to inflate local cell scores.
+- Damp sparse cells and single-source cells.
+- Keep RADR/fusion strongly dampened unless multiple source families are present in the cell.
+- Do not add live fetching, protected scraping, map UI, Bayesian models, factor graphs, knowledge graph logic, personal data, or surveillance coverage claims.
+
 ## Later Phases
 
 - Add map/reporting layers only after explicit scope approval and with public-safe examples.

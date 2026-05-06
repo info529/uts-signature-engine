@@ -73,3 +73,10 @@
 - distance_m: Haversine distance in meters between the query point and a coordinate-bearing observation.
 - selected_features: Feature-name counts from observations inside the point-radius query. Non-spatial aggregate observations are not included.
 - no_coverage_claim: Output marker stating that point-radius scoring does not claim surveillance coverage or complete observability.
+- H3CellCoverageSummary: Cell-level coverage record with H3 resolution, H3 cell id, local observation count, present and missing source families, present and missing feature families, dampening metadata, sparse-cell status, single-source status, and non-spatial context handling.
+- H3CellSignatureResult: Coverage-aware UTS/VANGUARD scoring result for one H3 cell, including all six vectors, raw observed scores, final scores, confidence, VANGUARD factor breakdown, data gaps, limitations, provenance refs, and no-coverage-claim marker.
+- H3CellScoringRun: Metadata for an H3 cell scoring run, including sample layout type, H3 resolution, selected cell when provided, scored cell count, indexed observation count, non-spatial context count, source families present, and no-live-fetch marker.
+- H3CellScoreCollection: Full H3 cell scoring output for all cells or one selected cell from a file-backed public sample.
+- raw_observed_scores: Per-vector raw observed H3 cell scores before coverage dampening.
+- final_scores: Per-vector H3 cell scores after sparse-cell, single-source, feature-family, and source-family coverage dampening.
+- provenance_refs: File-backed observation references used as local cell evidence.

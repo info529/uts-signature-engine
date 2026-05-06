@@ -293,11 +293,39 @@ phases:
     dependencies:
       - phase_10_h3_geospatial_indexing
     public_repo_review_required: true
-  phase_12_knowledge_graph_explanations:
-    status: pending
-    objective: Add graph-backed explanation structures for vector and factor drivers or explicitly scoped map/reporting work if approved first.
+  phase_12_h3_cell_level_scoring:
+    status: complete
+    objective: Add H3 cell-level UTS/VANGUARD scoring for governed file-backed public sample observations.
+    completion_note: Phase 12 is closed as local public-source H3 cell scoring. It does not implement map UI, live fetching, Bayesian modeling, factor graphs, or knowledge graph logic.
     entry_criteria:
       - Phase 11 complete.
+    exit_criteria:
+      - H3 cells from spatial indexing can be scored individually or as a collection.
+      - Cell output includes all six UTS vectors and VANGUARD factor breakdowns.
+      - Raw observed scores are preserved separately from coverage-adjusted final scores.
+      - Sparse cells and single-source cells are dampened.
+      - Missing source families and missing feature families create data gaps.
+      - Non-spatial observations are preserved as context only and excluded from local cell scoring.
+      - RADR/fusion remains strongly dampened without multiple source families in the cell.
+      - CLI reports sample layout type, H3 resolution, scored cells, coverage summaries, data gaps, provenance, and no coverage claim.
+      - No live fetching, personal data, protected scraping, map UI, Bayesian modeling, factor graphs, knowledge graph logic, or surveillance coverage claims are added.
+    key_outputs:
+      - H3 cell scoring module
+      - H3 cell scoring schemas
+      - Public-sample cell-score CLI command
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_11_point_radius_signature
+    public_repo_review_required: true
+  phase_13_knowledge_graph_explanations:
+    status: pending
+    objective: Add graph-backed explanation structures for vector and factor drivers after cell-level scoring is stable.
+    entry_criteria:
+      - Phase 12 complete.
     exit_criteria:
       - Graph explanations use governed public-source samples or test fixtures.
       - Driver provenance is documented.
@@ -309,13 +337,13 @@ phases:
       - ruff check .
     owner_agent: graph_engineer
     dependencies:
-      - phase_11_point_radius_signature
+      - phase_12_h3_cell_level_scoring
     public_repo_review_required: true
-  phase_13_probabilistic_modeling:
+  phase_14_probabilistic_modeling:
     status: pending
     objective: Add Bayesian or factor graph uncertainty modeling after transparent weighted scoring is validated.
     entry_criteria:
-      - Phase 12 complete.
+      - Phase 13 complete.
       - Uncertainty assumptions documented.
     exit_criteria:
       - Probabilistic outputs are explainable and tested.
@@ -328,13 +356,13 @@ phases:
       - ruff check .
     owner_agent: model_engineer
     dependencies:
-      - phase_12_knowledge_graph_explanations
+      - phase_13_knowledge_graph_explanations
     public_repo_review_required: true
-  phase_14_ui_dashboard:
+  phase_15_ui_dashboard:
     status: pending
     objective: Build a dashboard for signatures, vector-factor matrices, drivers, confidence, and data gaps.
     entry_criteria:
-      - Phase 13 complete or dashboard scope explicitly narrowed.
+      - Phase 14 complete or dashboard scope explicitly narrowed.
     exit_criteria:
       - UI communicates limitations and avoids misuse guidance.
       - UI tests or screenshots are documented.
@@ -346,5 +374,5 @@ phases:
       - UI checks when UI framework is introduced
     owner_agent: ui_engineer
     dependencies:
-      - phase_13_probabilistic_modeling
+      - phase_14_probabilistic_modeling
     public_repo_review_required: true
