@@ -44,5 +44,6 @@ artifacts/
 *.feather
 *.gpkg
 *.geojson
+!data/public_samples/osm_portland_me_monument_square/raw/monument_square_public_osm.geojson
 *.sqlite
 *.db

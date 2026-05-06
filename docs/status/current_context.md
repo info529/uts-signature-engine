@@ -1,12 +1,28 @@
 # Current Context
 
-Active phase: `phase_04_real_public_source_import_workflow`
+Latest completed phase: `phase_11_point_radius_signature`
 
-Current branch: `phase/04-real-public-source-import-workflow`
+Current branch: `phase/11-point-radius-public-sample-query`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
-Next recommended phase after Phase 04: add a real public-source sample through the offline import workflow or implement a city open data adapter with the same manifest, attribution, and checksum controls.
+Phase 05 adds the first license-reviewed real public geospatial sample through the Phase 04 offline import workflow. The included sample is a tiny OpenStreetMap-derived GeoJSON extract for a neutral public area around Monument Square in Portland, Maine. It is public-sample file-backed, attribution-preserving, checksum-validated, and not representative of Portland or any broader city area.
+
+Phase 06 adds coverage-aware scoring and confidence dampening for file-backed public geospatial samples. Public-sample scoring now preserves raw observed local intensity while reporting coverage-adjusted final vector scores. Tiny single-source OSM samples cannot produce saturated final UTS vector scores, and RADR/fusion is dampened further when cross-source coverage is sparse.
+
+Phase 07 adds file-backed GTFS static feed support as the `public_transit` source family. GTFS can improve source-family coverage when a manifest-controlled local feed is present, but it remains schedule and stop structure only and does not imply complete UTS observability.
+
+Phase 08 adds explicit multi-source public sample composition. A governed public sample can now contain a top-level `sample_manifest.yaml` plus separate `sources/<source_family>/source_manifest.yaml`, `raw/`, and `processed/` directories. Composition validates each source manifest, routes OSM/Overture and GTFS inputs to the correct file-backed adapter, preserves per-source provenance and import reports, aggregates duplicate feature observations with documented warnings, and reports source-family coverage, feature-family coverage, data gaps, and RADR/fusion dampening.
+
+Phase 09 adds a file-backed `city_open_data` source family for local municipal GeoJSON, CSV, and JSON files. It supports traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, civic infrastructure, and unknown public assets as public metadata coverage proxies only.
+
+Current phase: `phase_11_point_radius_signature` is complete as a file-backed point-radius public-sample query scaffold.
+
+Phase 10 adds H3 cell assignment and cell-level feature summaries for file-backed public sample observations. It is spatial aggregation only. It does not implement point-radius scoring, map UI, Bayesian modeling, factor graphs, knowledge graph logic, live fetching, or real surveillance coverage claims.
+
+Phase 11 adds point-radius queries over H3-indexed file-backed public sample observations. It filters coordinate-bearing local observations by latitude, longitude, and radius using haversine distance, aggregates selected observations into local scoring features, and reuses coverage-aware UTS/VANGUARD scoring. Non-spatial observations are preserved as context and do not inflate local scores.
+
+Next recommended phase after Phase 11: plan map layer or reporting work only after explicit scope approval. Do not add live lookups, cell-level UTS scoring, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic without updated scope.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -83,3 +99,65 @@ The example sample under `data/public_samples/osm_overture_example/` is a public
 Started Phase 04 to support real externally downloaded public OSM/Overture-style files without live fetching. Scope is limited to sample-directory initialization, mandatory source-manifest governance fields, attribution and license metadata, raw-file declaration checks, checksum computation and verification, and import reports.
 
 The workflow does not download, scrape, geocode, or fetch live data. It does not add real city data in this phase. The existing OSM/Overture example remains a public-sample format fixture, not model evidence.
+
+## 2026-05-05 Phase 05 First Real Public Geospatial Sample
+
+Phase 05 validates the full offline real-data path using `data/public_samples/osm_portland_me_monument_square/`.
+
+Source: OpenStreetMap data retrieved through a small manual Overpass API query outside application code, then transformed to GeoJSON with only coarse public tag keys retained.
+
+Governance status: license and terms are documented as known ODbL, attribution is required and included, personal-data risk is low, public-repo inclusion is allowed, raw file checksum is declared, and redistribution notes are present.
+
+Validation status: import-report and checksum commands pass; feature extraction runs; public-sample scoring returns `data_status: public_sample_file_backed`, source manifest metadata, checksum status, extracted features, UTS vector scores, VANGUARD factor breakdown, data gaps, low confidence, limitations, and provenance. Missing feature families remain data gaps, not zero exposure.
+
+## 2026-05-05 Phase 06 Coverage-Aware Scoring
+
+Phase 06 separates observed feature intensity from coverage-adjusted final UTS scoring for public samples.
+
+The Portland OSM sample still exposes raw observed scores for transparency, but final vector scores are dampened by feature-family completeness, source-family diversity, geographic scope, and data gaps. A valid manifest and checksum now improve data integrity confidence without overriding analytic coverage limits.
+
+Coverage metadata now includes observed and missing feature families, present and missing source families, geographic scope notes, coverage ratio, confidence cap, dampening factor, and dampening reason. Explanations state that high raw local density does not equal complete exposure, and missing data is uncertainty rather than low exposure evidence.
+
+## 2026-05-05 Phase 07 GTFS Source Family Adapter
+
+Phase 07 adds a file-backed GTFS static feed adapter for local directories and `.zip` files. The adapter validates required GTFS files, reads aggregate stop, route, trip, stop-time, and service-calendar structure, and emits public-safe feature observations.
+
+No real GTFS raw feed was committed because feed license and redistribution terms vary by agency and require feed-specific review. A template directory exists under `data/public_samples/_TEMPLATE_gtfs_public_transit_sample/`, and tests use clearly labeled fixture-only GTFS data under `tests/fixtures/gtfs_minimal/`.
+
+Public-sample extraction and scoring now detect GTFS source-family presence, report GTFS validation status, include GTFS-derived features, update source-family coverage, and preserve provenance. GTFS supports public transit schedule/context coverage only; it does not provide rider data, personal data, payment data, realtime movement, or surveillance coverage.
+
+## 2026-05-06 Phase 08 Multi-Source Public Sample Composition
+
+Phase 08 makes multi-source composition explicit and auditable before additional adapters, point-radius scoring, H3, or UI work. The new composition layer supports both legacy `single_source` public samples and a `multi_source` layout with per-source-family manifests under `sources/`.
+
+The composition path validates raw-file declarations per source, builds per-source import reports, calls OSM/Overture or GTFS adapters by `source_family`, preserves source-specific observations, and emits aggregated scoring features with transparent rules. Missing source families remain data gaps. Duplicate or conflicting feature names are preserved in `source_feature_observations` and represented in scoring through documented aggregation warnings.
+
+The new `uts-signature public-sample inspect --sample-path <path> --pretty` command reports layout type, detected source families, source manifests, import-report summaries, undeclared and missing raw files, public-repo/license safety status, and score readiness. Test-only multi-source fixtures live under `tests/fixtures/public_samples/` and are marked not for model validation.
+
+## 2026-05-06 Phase 09 City Open Data Adapter
+
+Phase 09 adds a local-only municipal open data adapter for manifest-governed GeoJSON, CSV, and JSON files. The adapter rejects personal-data-like fields, strips nonessential text fields from feature observations, preserves dataset type and provenance, and emits warnings that published municipal metadata does not imply operational status, access, telemetry, retention, recognition capability, or surveillance coverage.
+
+Supported dataset types are `traffic_sensors`, `public_camera_metadata`, `public_wifi_assets`, `parking_or_toll_assets`, `public_facilities`, `civic_infrastructure`, and `unknown_public_assets`.
+
+Multi-source public samples can now combine `geospatial_basemap`, `public_transit`, and `city_open_data`. The new `uts-signature sources validate-city-open-data --sample-path <path> --pretty` command reports local municipal dataset validation status without live fetching. Test-only municipal fixtures live under `tests/fixtures/` and are not model evidence. Real city datasets remain blocked until dataset-specific license, redistribution, privacy, field, and public-repo safety review is complete.
+
+## 2026-05-06 Phase 10 H3 Geospatial Indexing
+
+Phase 10 started and completed on `phase/10-h3-geospatial-indexing`.
+
+Scope: assign coordinate-bearing file-backed public sample observations to H3 cells, preserve non-spatial observations when geometry is unavailable, and aggregate cell-level feature names, counts, source families, provenance references, data gaps, and limitations.
+
+H3 indexing supports OSM/Overture-style GeoJSON features, GTFS stops with stop coordinates, and city open data GeoJSON/CSV/JSON records with coordinates. Polygon and line geometry use centroid approximation. H3 resolution is configurable and validated from 0 through 15.
+
+Out of scope: point-radius scoring, map file generation, dynamic map UI, cell-level UTS scoring, Bayesian modeling, factor graphs, knowledge graph logic, live fetching, protected scraping, personal data, sensitive locations, and surveillance coverage claims.
+
+## 2026-05-06 Phase 11 Point-Radius Public-Sample Query
+
+Phase 11 started and completed on `phase/11-point-radius-public-sample-query`.
+
+Scope: query already-imported, manifest-governed public samples by latitude, longitude, radius, and H3 resolution; select coordinate-bearing observations within radius; preserve non-spatial observations as context; aggregate selected local observations into scoring inputs; and run coverage-aware UTS/VANGUARD scoring.
+
+Point-radius output includes query point, radius, sample layout type, source families present, nearby observation count, non-spatial context count, selected feature summary, all six UTS vectors, VANGUARD factor breakdowns, confidence, coverage assessment, source-family coverage, feature-family coverage, data gaps, limitations, provenance, and no coverage claim.
+
+Out of scope: live data lookup, live geocoding, API fetching, protected scraping, personal data, non-public data, map UI, cell-level UTS scoring, Bayesian modeling, factor graphs, knowledge graph logic, surveillance coverage claims, operational status claims, and targeting workflows.

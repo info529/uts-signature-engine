@@ -1,0 +1,4 @@
+stop_id,stop_name,stop_lat,stop_lon,parent_station
+S1,Central Station,43.6570,-70.2580,PARENT
+S2,Central Station,43.6571,-70.2581,PARENT
+S3,Market Stop,43.6575,-70.2575,

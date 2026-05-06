@@ -1,0 +1,32 @@
+source_id: replace_with_gtfs_source_id
+source_name: Replace with GTFS feed source name
+source_family: public_transit
+public_url: https://example.invalid/gtfs-feed
+license_or_terms: Replace with reviewed feed license or terms summary before use.
+license_or_terms_status: requires_review
+source_license_name: Replace with reviewed license name before use.
+source_license_url: null
+source_terms_url: null
+attribution_required: true
+attribution_text: Replace with required attribution text before use.
+retrieval_method: External manual download outside this repository.
+retrieval_date: YYYY-MM-DD
+downloaded_by: Replace with person or team name.
+retrieval_tool: Replace with external download tool or portal.
+retrieval_query_or_area: Replace with non-sensitive feed name or service area summary.
+geographic_scope: Replace with public transit service area summary.
+source_type: public_static_feed
+public_repo_safe: requires_review
+personal_data_risk: low
+transformation_notes:
+  - Describe retained GTFS static files and any field reduction.
+limitations:
+  - GTFS schedules are planned service, not ridership or individual movement.
+  - Feed license and freshness vary by agency.
+  - Missing GTFS files produce validation errors or data gaps.
+raw_files: []
+raw_file_checksums: {}
+processed_outputs_allowed: false
+include_in_public_repo: false
+redistribution_notes: Review feed-specific terms before committing raw GTFS data.
+derived_outputs_license_notes: Preserve feed attribution and avoid complete observability claims.
