@@ -101,6 +101,16 @@ FEATURE_TO_SCORE_INPUT: dict[str, tuple[str, str, str]] = {
         "devices_artifacts",
         "Public parking or toll indicators suggest travel artifact infrastructure.",
     ),
+    "public_facility_density": (
+        "visual_physical",
+        "networks_infrastructure",
+        "Public facility metadata indicators suggest civic infrastructure context.",
+    ),
+    "civic_infrastructure_indicator_density": (
+        "visual_physical",
+        "geospatial_context",
+        "Public civic infrastructure metadata indicates documented public assets.",
+    ),
     "gtfs_stop_count": (
         "travel",
         "geospatial_context",
@@ -136,8 +146,8 @@ FEATURE_TO_SCORE_INPUT: dict[str, tuple[str, str, str]] = {
 EXPECTED_PUBLIC_SOURCE_FAMILIES: tuple[str, ...] = (
     "geospatial_basemap",
     "public_transit",
+    "city_open_data",
     "telecommunications_public_data",
-    "civic_open_data",
     "contextual_public_data",
 )
 
@@ -249,6 +259,22 @@ def _gtfs_validation_payload(composed: ComposedPublicSample) -> list[dict[str, A
             "not_live_fetched": True,
         }
         for summary in composed.gtfs_summaries
+    ]
+
+
+def _city_open_data_validation_payload(composed: ComposedPublicSample) -> list[dict[str, Any]]:
+    return [
+        {
+            "valid": True,
+            "source_files": list(summary.source_files),
+            "source_family": summary.source_family,
+            "source_type": summary.source_type,
+            "dataset_type": summary.dataset_type,
+            "record_count": summary.record_count,
+            "warnings": list(summary.warnings),
+            "not_live_fetched": True,
+        }
+        for summary in composed.city_open_data_summaries
     ]
 
 
@@ -365,6 +391,7 @@ def extract_public_sample_features(sample_path: Path) -> dict[str, Any]:
         "source_families_present": list(composed.source_families_present),
         "source_families_missing": list(composed.source_families_missing),
         "gtfs_validation": _gtfs_validation_payload(composed),
+        "city_open_data_validation": _city_open_data_validation_payload(composed),
         "data_gaps": [gap.model_dump() for gap in composed.data_gaps],
         "not_live_fetched": True,
     }
@@ -466,6 +493,7 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
     payload["source_families_present"] = list(composed.source_families_present)
     payload["source_families_missing"] = list(composed.source_families_missing)
     payload["gtfs_validation"] = _gtfs_validation_payload(composed)
+    payload["city_open_data_validation"] = _city_open_data_validation_payload(composed)
     payload["coverage_assessment"] = coverage.model_dump()
     payload["source_family_coverage"] = source_coverage.model_dump()
     payload["feature_family_coverage"] = feature_coverage.model_dump()

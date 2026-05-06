@@ -1,8 +1,8 @@
 # Current Context
 
-Latest completed phase: `phase_08_multi_source_public_sample_composition`
+Latest completed phase: `phase_09_city_open_data_adapter`
 
-Current branch: `phase/08-multi-source-public-sample-composition`
+Current branch: `phase/09-city-open-data-adapter`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
@@ -14,7 +14,9 @@ Phase 07 adds file-backed GTFS static feed support as the `public_transit` sourc
 
 Phase 08 adds explicit multi-source public sample composition. A governed public sample can now contain a top-level `sample_manifest.yaml` plus separate `sources/<source_family>/source_manifest.yaml`, `raw/`, and `processed/` directories. Composition validates each source manifest, routes OSM/Overture and GTFS inputs to the correct file-backed adapter, preserves per-source provenance and import reports, aggregates duplicate feature observations with documented warnings, and reports source-family coverage, feature-family coverage, data gaps, and RADR/fusion dampening.
 
-Next recommended phase after Phase 08: plan point-radius analysis only after explicit scope approval. Do not start point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic as part of multi-source composition work.
+Phase 09 adds a file-backed `city_open_data` source family for local municipal GeoJSON, CSV, and JSON files. It supports traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, civic infrastructure, and unknown public assets as public metadata coverage proxies only.
+
+Next recommended phase after Phase 09: plan point-radius analysis only after explicit scope approval. Do not start point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic as part of city open data adapter work.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -125,3 +127,11 @@ Phase 08 makes multi-source composition explicit and auditable before additional
 The composition path validates raw-file declarations per source, builds per-source import reports, calls OSM/Overture or GTFS adapters by `source_family`, preserves source-specific observations, and emits aggregated scoring features with transparent rules. Missing source families remain data gaps. Duplicate or conflicting feature names are preserved in `source_feature_observations` and represented in scoring through documented aggregation warnings.
 
 The new `uts-signature public-sample inspect --sample-path <path> --pretty` command reports layout type, detected source families, source manifests, import-report summaries, undeclared and missing raw files, public-repo/license safety status, and score readiness. Test-only multi-source fixtures live under `tests/fixtures/public_samples/` and are marked not for model validation.
+
+## 2026-05-06 Phase 09 City Open Data Adapter
+
+Phase 09 adds a local-only municipal open data adapter for manifest-governed GeoJSON, CSV, and JSON files. The adapter rejects personal-data-like fields, strips nonessential text fields from feature observations, preserves dataset type and provenance, and emits warnings that published municipal metadata does not imply operational status, access, telemetry, retention, recognition capability, or surveillance coverage.
+
+Supported dataset types are `traffic_sensors`, `public_camera_metadata`, `public_wifi_assets`, `parking_or_toll_assets`, `public_facilities`, `civic_infrastructure`, and `unknown_public_assets`.
+
+Multi-source public samples can now combine `geospatial_basemap`, `public_transit`, and `city_open_data`. The new `uts-signature sources validate-city-open-data --sample-path <path> --pretty` command reports local municipal dataset validation status without live fetching. Test-only municipal fixtures live under `tests/fixtures/` and are not model evidence. Real city datasets remain blocked until dataset-specific license, redistribution, privacy, field, and public-repo safety review is complete.

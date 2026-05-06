@@ -49,3 +49,9 @@ These factors explain public transit structure only. They do not claim rider tra
 Phase 08 uses source-family diversity as coverage context for VANGUARD factor scoring. OSM/Overture and GTFS can support overlapping travel and geospatial-context factors, but corroboration remains bounded by manifest validity, feature-family coverage, source-family coverage, and documented limitations.
 
 RADR/fusion requires source-family diversity before final scores or confidence can rise. A single source family can still contribute raw observed factor evidence, but it is not enough to imply mature fusion, complete observability, or real coverage.
+
+## City Open Data Factor Mapping
+
+Municipal open data can support visibility, networks/infrastructure, geospatial context, activity pattern, retention/resolution, and architecture/fusion maturity factors when datasets are reviewed and file-backed. These factors describe published public asset metadata and dataset coverage only.
+
+Public camera metadata contributes to visibility as a documented asset proxy, not as camera access or capability. Traffic sensors, public Wi-Fi, parking/toll assets, facilities, and civic infrastructure records contribute infrastructure and geospatial context with explicit limitations. They do not prove active telemetry, retention, recognition, or surveillance coverage.

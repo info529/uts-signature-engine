@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from uts_signature.schemas import DataGap
+from uts_signature.sources.city_open_data_adapter import CityOpenDataObservation
 from uts_signature.sources.gtfs_adapter import GTFSFeatureObservation
 from uts_signature.sources.osm_overture_adapter import SourceFeature
 
@@ -35,6 +36,8 @@ EXPECTED_PUBLIC_SAMPLE_FEATURES: tuple[str, ...] = (
     "government_facility_proximity",
     "public_event_venue_density",
     "parking_or_toll_infrastructure_density",
+    "public_facility_density",
+    "civic_infrastructure_indicator_density",
     "gtfs_stop_count",
     "gtfs_route_count",
     "gtfs_trip_count",
@@ -226,6 +229,44 @@ def extract_gtfs_city_features(
                 impact=(
                     "Schedule structure is unknown; travel activity-pattern evidence "
                     "is incomplete."
+                ),
+            )
+        )
+    return extracted, gaps
+
+
+def extract_city_open_data_features(
+    observations: list[CityOpenDataObservation],
+    source_id: str,
+) -> tuple[list[ExtractedFeature], list[DataGap]]:
+    """Convert municipal open data adapter observations into public-sample features."""
+    extracted: list[ExtractedFeature] = []
+    for observation in observations:
+        if observation.value <= 0:
+            continue
+        extracted.append(
+            ExtractedFeature(
+                feature_name=observation.feature_name,
+                value=observation.value,
+                units=observation.units,
+                source_provenance=observation.source_provenance or source_id,
+                coverage_notes=(
+                    f"{observation.coverage_notes} "
+                    "No camera/feed/system access or telemetry is implied."
+                ),
+            )
+        )
+
+    gaps: list[DataGap] = []
+    if not extracted:
+        gaps.append(
+            DataGap(
+                vector="public_sample",
+                factor="source_coverage",
+                gap="No supported city_open_data records were available in the local sample.",
+                impact=(
+                    "Missing municipal datasets are treated as data gaps and coverage "
+                    "limits, not zero exposure."
                 ),
             )
         )

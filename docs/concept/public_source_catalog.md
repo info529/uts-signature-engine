@@ -90,6 +90,14 @@ The initial supported multi-source families are OSM/Overture-style `geospatial_b
 
 Multi-source corroboration improves source-family coverage accounting, but it does not imply complete observability or real surveillance coverage. Missing source families remain data gaps. Real GTFS feeds remain deferred until feed-specific license, attribution, checksum, redistribution, and public-repo safety review are complete.
 
+## Phase 09 City Open Data Adapter
+
+Phase 09 adds a file-backed `city_open_data` source family for municipal open datasets such as public traffic sensor inventories, legally published public camera metadata, public Wi-Fi asset lists, parking or toll assets, public facilities, and civic infrastructure. The adapter reads only local manifest-governed GeoJSON, CSV, or JSON files and does not call municipal APIs or scrape portals.
+
+City open data is a coverage proxy, not proof of active surveillance. Public camera metadata means published asset metadata only; it does not imply camera access, feed access, recognition capability, operational status, retention, telemetry, or surveillance coverage. Personal-data-like fields are rejected, and nonessential text fields are stripped from feature observations.
+
+Real municipal datasets remain blocked from repository inclusion until dataset-specific license, attribution, redistribution, privacy, field, and public-repo safety review is complete.
+
 ## Source Governance Notes
 
 Sources marked `requires_legal_or_license_review` or `public_repo_safe: requires_review` are not approved for repository data inclusion. They are only candidates for future review.

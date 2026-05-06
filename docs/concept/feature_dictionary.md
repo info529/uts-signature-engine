@@ -68,10 +68,18 @@ Likely factors: `networks_infrastructure`, `geospatial_context`, `architecture_f
 - `permitted_public_camera_metadata_if_non_sensitive`: Non-sensitive public camera metadata only if license and safety review permit.
 - `curb_and_traffic_asset_counts`: Public traffic assets, sensors, signals, or curb assets after review.
 - `public_facility_counts`: Public facilities from city open data or public basemaps.
+- `traffic_sensor_indicator_density`: Count or density proxy for published municipal traffic sensor metadata.
+- `camera_indicator_density`: Count or density proxy for legally published public camera metadata only; no access or capability implied.
+- `public_wifi_proxy_density`: Count or density proxy for published public Wi-Fi asset metadata.
+- `parking_or_toll_infrastructure_density`: Count or density proxy for published parking or toll asset metadata.
+- `public_facility_density`: Count or density proxy for public facility records from reviewed municipal datasets.
+- `civic_infrastructure_indicator_density`: Count or density proxy for reviewed civic infrastructure metadata.
 
-Likely vectors: `visual_physical`, `travel`, `electronic_signals`.
+Likely vectors: `visual_physical`, `travel`, `electronic_signals`, `online_activity_services`, `radr_fusion`.
 
-Likely factors: `visibility`, `networks_infrastructure`, `geospatial_context`, `retention_resolution`, `devices_artifacts`.
+Likely factors: `visibility`, `networks_infrastructure`, `geospatial_context`, `activity_pattern`, `retention_resolution`, `architecture_fusion_maturity`.
+
+Phase 09 municipal features describe published public asset metadata only. They do not imply operational status, access, telemetry, retention, recognition capability, or real surveillance coverage.
 
 ## Contextual Features
 

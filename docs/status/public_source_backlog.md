@@ -54,6 +54,15 @@
 - Complete. OSM/Overture and GTFS can be combined from file-backed manifests without live fetching.
 - Remaining work: add real GTFS only after feed-specific license and redistribution review; add future source families only after source-specific governance review.
 
+## Phase 09 City Open Data Adapter
+
+- Complete. Added a file-backed `city_open_data` adapter for local GeoJSON, CSV, and JSON files.
+- Complete. Added dataset-type mapping for traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, civic infrastructure, and unknown public assets.
+- Complete. Integrated city open data with multi-source composition, coverage-aware scoring, provenance, and validation CLI output.
+- Complete. Added fixture-only camera metadata and traffic sensor samples under `tests/fixtures/`.
+- Real-dataset status: deferred. No real municipal datasets were committed because licenses, redistribution terms, privacy, and field safety require dataset-specific review.
+- Safety blocker: public camera metadata must mean published public asset metadata only; do not add feeds, credentials, access logic, private CCTV, recognition capability claims, operational status claims, or surveillance tasking.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.

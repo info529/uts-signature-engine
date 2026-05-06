@@ -52,3 +52,9 @@
 - aggregation_warnings: Explicit notes for duplicate or conflicting feature names and the aggregation rule used.
 - sample_layout_type: Public-sample layout marker, either `single_source` or `multi_source`.
 - multi_source: Public-sample layout where each source family has its own manifest and raw directory under `sources/`.
+- city_open_data: Source family for reviewed, file-backed municipal open datasets.
+- public_municipal_dataset: Source type for local GeoJSON, CSV, or JSON municipal datasets loaded without network calls.
+- dataset_type: City open data manifest field controlling feature mapping, such as `traffic_sensors`, `public_camera_metadata`, `public_wifi_assets`, `parking_or_toll_assets`, `public_facilities`, `civic_infrastructure`, or `unknown_public_assets`.
+- CityOpenDataSummary: Public-safe local municipal open data summary with dataset type, record count, warnings, and feature observations.
+- CityOpenDataObservation: Municipal open data feature observation with provenance, dataset type, retained field names, dropped field names, and warnings.
+- city_open_data_validation: Public-sample output block describing local municipal dataset validation status and warnings.

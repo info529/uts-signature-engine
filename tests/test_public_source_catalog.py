@@ -88,3 +88,32 @@ def test_gtfs_catalog_entry_is_file_backed_public_transit() -> None:
     assert {"travel", "visual_physical", "radr_fusion"} <= set(
         gtfs["likely_uts_vectors_supported"]
     )
+
+
+def test_city_open_data_catalog_entry_is_file_backed_municipal_dataset() -> None:
+    city_open_data = next(
+        source
+        for source in _catalog()["sources"]
+        if source["source_id"] == "city_open_data_portals"
+    )
+
+    assert city_open_data["source_family"] == "city_open_data"
+    assert city_open_data["source_type"] == "public_municipal_dataset"
+    assert city_open_data["license_or_terms_status"] == "requires_review"
+    assert city_open_data["public_repo_safe"] == "requires_review"
+    assert city_open_data["personal_data_risk"] == "medium"
+    assert {
+        "visual_physical",
+        "electronic_signals",
+        "travel",
+        "online_activity_services",
+        "radr_fusion",
+    } <= set(city_open_data["likely_uts_vectors_supported"])
+    assert {
+        "visibility",
+        "networks_infrastructure",
+        "geospatial_context",
+        "activity_pattern",
+        "retention_resolution",
+        "architecture_fusion_maturity",
+    } <= set(city_open_data["likely_vanguard_factors_supported"])

@@ -1,0 +1,14 @@
+sample_id: test_fixture_multi_source_osm_gtfs_city_open_data
+sample_name: Test fixture multi-source OSM, GTFS, and city open data sample
+layout_type: multi_source
+geographic_scope: Small test fixture area; not representative.
+source_families_included:
+  - geospatial_basemap
+  - public_transit
+  - city_open_data
+limitations:
+  - Fixture-only sample assembled for parser, composition, and scoring tests.
+  - City open data records are test-only public metadata proxies and are not model evidence.
+  - Public camera metadata records do not imply feed access or capability.
+not_for_model_validation: true
+not_live_fetched: true

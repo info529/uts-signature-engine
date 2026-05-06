@@ -11,10 +11,15 @@ import yaml
 
 from uts_signature.feature_engineering import (
     ExtractedFeature,
+    extract_city_open_data_features,
     extract_gtfs_city_features,
     extract_osm_overture_city_features,
 )
 from uts_signature.schemas import DataGap
+from uts_signature.sources.city_open_data_adapter import (
+    CityOpenDataSummary,
+    load_city_open_data_files,
+)
 from uts_signature.sources.gtfs_adapter import GTFSFeedSummary, is_gtfs_path, load_gtfs_feed
 from uts_signature.sources.import_workflow import ImportReport, build_import_report
 from uts_signature.sources.manifest import (
@@ -29,6 +34,7 @@ from uts_signature.sources.provenance import provenance_summary
 SUPPORTED_SOURCE_FAMILIES: tuple[str, ...] = (
     "geospatial_basemap",
     "public_transit",
+    "city_open_data",
 )
 
 COMPOSITE_SOURCE_FAMILY_ALIASES: tuple[str, ...] = (
@@ -46,6 +52,7 @@ class ComposedSource:
     data_gaps: tuple[DataGap, ...]
     detected_source_families: tuple[str, ...]
     gtfs_summaries: tuple[GTFSFeedSummary, ...] = ()
+    city_open_data_summaries: tuple[CityOpenDataSummary, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -61,6 +68,7 @@ class ComposedPublicSample:
     source_families_present: tuple[str, ...]
     source_families_missing: tuple[str, ...]
     gtfs_summaries: tuple[GTFSFeedSummary, ...]
+    city_open_data_summaries: tuple[CityOpenDataSummary, ...]
 
 
 def detect_sample_layout(sample_path: Path) -> str:
@@ -148,18 +156,28 @@ def _gtfs_input_paths(raw_files: tuple[Path, ...]) -> tuple[Path, ...]:
     return tuple(sorted(input_paths))
 
 
+def _manifest_extra(source_path: Path) -> dict[str, Any]:
+    manifest_path = source_path / "source_manifest.yaml"
+    return yaml.safe_load(manifest_path.read_text()) or {}
+
+
 def _extract_source_features(
     source_path: Path,
     manifest: SourceManifest,
     raw_files: tuple[Path, ...],
-) -> tuple[tuple[ExtractedFeature, ...], tuple[DataGap, ...], tuple[GTFSFeedSummary, ...]]:
+) -> tuple[
+    tuple[ExtractedFeature, ...],
+    tuple[DataGap, ...],
+    tuple[GTFSFeedSummary, ...],
+    tuple[CityOpenDataSummary, ...],
+]:
     if manifest.source_family == "geospatial_basemap":
         source_features = load_osm_overture_features(raw_files)
         extracted, gaps = extract_osm_overture_city_features(
             source_features,
             source_id=manifest.source_id,
         )
-        return tuple(extracted), tuple(gaps), ()
+        return tuple(extracted), tuple(gaps), (), ()
 
     if manifest.source_family == "public_transit":
         summaries = tuple(
@@ -179,7 +197,22 @@ def _extract_source_features(
             observations,
             source_id=manifest.source_id,
         )
-        return tuple(extracted), tuple(gaps), summaries
+        return tuple(extracted), tuple(gaps), summaries, ()
+
+    if manifest.source_family == "city_open_data":
+        dataset_type = str(
+            _manifest_extra(source_path).get("dataset_type", "unknown_public_assets")
+        )
+        summary = load_city_open_data_files(
+            raw_files,
+            source_id=manifest.source_id,
+            dataset_type=dataset_type,
+        )
+        extracted, gaps = extract_city_open_data_features(
+            list(summary.feature_observations),
+            source_id=manifest.source_id,
+        )
+        return tuple(extracted), tuple(gaps), (), (summary,)
 
     if manifest.source_family in COMPOSITE_SOURCE_FAMILY_ALIASES:
         gtfs_inputs = set(_gtfs_input_paths(raw_files))
@@ -220,7 +253,7 @@ def _extract_source_features(
             )
             extracted.extend(gtfs_extracted)
             gaps.extend(gtfs_gaps)
-        return tuple(extracted), tuple(gaps), summaries
+        return tuple(extracted), tuple(gaps), summaries, ()
 
     raise ManifestValidationError(
         f"Unsupported source_family for composition: {manifest.source_family}"
@@ -231,7 +264,7 @@ def _load_composed_source(source_path: Path) -> ComposedSource:
     manifest = load_manifest(source_path / "source_manifest.yaml")
     raw_files = _validate_source_raw_files(source_path, manifest)
     import_report = build_import_report(source_path)
-    extracted, gaps, gtfs_summaries = _extract_source_features(
+    extracted, gaps, gtfs_summaries, city_open_data_summaries = _extract_source_features(
         source_path,
         manifest,
         raw_files,
@@ -249,6 +282,8 @@ def _load_composed_source(source_path: Path) -> ComposedSource:
             detected_families.append("geospatial_basemap")
         if gtfs_summaries:
             detected_families.append("public_transit")
+    if city_open_data_summaries:
+        detected_families.append("city_open_data")
     return ComposedSource(
         source_path=source_path,
         manifest=manifest,
@@ -258,6 +293,7 @@ def _load_composed_source(source_path: Path) -> ComposedSource:
         data_gaps=gaps,
         detected_source_families=tuple(sorted(set(detected_families))),
         gtfs_summaries=gtfs_summaries,
+        city_open_data_summaries=city_open_data_summaries,
     )
 
 
@@ -381,6 +417,11 @@ def compose_public_sample(sample_path: Path) -> ComposedPublicSample:
         for source in sources
         for summary in source.gtfs_summaries
     )
+    city_open_data_summaries = tuple(
+        summary
+        for source in sources
+        for summary in source.city_open_data_summaries
+    )
     return ComposedPublicSample(
         sample_path=sample_path,
         layout_type=layout_type,
@@ -393,6 +434,7 @@ def compose_public_sample(sample_path: Path) -> ComposedPublicSample:
         source_families_present=source_families,
         source_families_missing=missing_families,
         gtfs_summaries=gtfs_summaries,
+        city_open_data_summaries=city_open_data_summaries,
     )
 
 
@@ -474,7 +516,7 @@ def inspect_public_sample(sample_path: Path) -> dict[str, Any]:
 def composed_source_provenance(composed: ComposedPublicSample) -> dict[str, Any]:
     """Return provenance grouped by source family for composed outputs."""
     return {
-        source.manifest.source_family: {
+        f"{source.manifest.source_family}:{source.manifest.source_id}": {
             "source_path": source.source_path.as_posix(),
             "source_manifest": manifest_metadata(source.manifest),
             "source_status": provenance_summary(source.manifest),

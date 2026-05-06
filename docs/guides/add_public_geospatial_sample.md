@@ -63,10 +63,16 @@ data/public_samples/my_public_multi_source_sample/
       source_manifest.yaml
       raw/
       processed/
+    city_open_data/
+      source_manifest.yaml
+      raw/
+      processed/
   processed/
 ```
 
 The top-level `sample_manifest.yaml` describes the combined sample, geographic scope, included source families, and limitations. Each source family still requires its own complete `source_manifest.yaml`. Raw files must be declared by the source-family manifest that owns them.
+
+For `city_open_data`, add `dataset_type` to the source-family manifest. Supported values are `traffic_sensors`, `public_camera_metadata`, `public_wifi_assets`, `parking_or_toll_assets`, `public_facilities`, `civic_infrastructure`, and `unknown_public_assets`.
 
 ## Complete the Manifest
 
@@ -95,6 +101,7 @@ Run:
 uts-signature sources import-report --sample-path data/public_samples/my_public_city_sample --pretty
 uts-signature sources checksum --sample-path data/public_samples/my_public_city_sample --pretty
 uts-signature public-sample inspect --sample-path data/public_samples/my_public_city_sample --pretty
+uts-signature sources validate-city-open-data --sample-path data/public_samples/my_public_city_sample --pretty
 ```
 
 Copy the SHA-256 values into `raw_file_checksums`, then re-run the import report. Checksum mismatches are rejected.
@@ -127,3 +134,7 @@ Live fetching is not enabled because source terms, rate limits, retention assump
 ## GTFS Review
 
 Do not add a real GTFS feed until feed-specific license or terms, attribution, redistribution, checksums, and public-repo safety status are reviewed. GTFS fixtures under `tests/fixtures/` are test-only and must not be used as model evidence.
+
+## City Open Data Review
+
+Do not add real municipal datasets until dataset-specific license, redistribution, privacy, field, and public-repo safety review is complete. Public camera metadata means published asset metadata only, not camera/feed access or capability. Traffic sensors, public Wi-Fi, parking/toll assets, facilities, and civic infrastructure datasets are coverage proxies with source-specific limitations. Records with personal-data-like fields must be rejected or stripped before feature observation.

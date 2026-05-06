@@ -59,9 +59,18 @@
 - Source-family coverage improves when OSM/Overture and GTFS are both present, but missing families remain data gaps and RADR/fusion remains dampened without sufficient corroboration.
 - Test-only multi-source fixtures live under `tests/fixtures/` and are not model evidence.
 
+## Phase 09
+
+- Complete. Added file-backed `city_open_data` adapter support for local municipal GeoJSON, CSV, and JSON files.
+- Supported dataset types: traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, civic infrastructure, and unknown public assets.
+- City open data features are published metadata proxies only and do not imply active surveillance, feed access, operational status, telemetry, retention, or capability.
+- Composition now supports `geospatial_basemap`, `public_transit`, and `city_open_data` source families.
+- Personal-data-like fields are rejected and nonessential text fields are stripped from feature observations.
+- Real municipal datasets remain blocked until license, redistribution, privacy, field, and public-repo safety review is complete.
+
 ## Later Phases
 
-- Add point-radius analysis areas after multi-source composition is tested, and point-radius scope is approved.
+- Add point-radius analysis areas after city open data adapter support is tested, and point-radius scope is approved.
 - Add H3 spatial aggregation.
 - Add knowledge graph explanations.
 - Add Bayesian or factor graph uncertainty after weighted scoring is validated.

@@ -1,0 +1,3 @@
+stop_id,stop_name,stop_lat,stop_lon,parent_station
+S1,Fixture Central,43.0,-70.0,P1
+S2,Fixture Central,43.001,-70.001,P1

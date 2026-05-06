@@ -12,7 +12,7 @@ def test_project_memory_files_exist() -> None:
     assert (ROOT / "docs/status/phase_registry.yaml").exists()
 
 
-def test_phase_08_multi_source_public_sample_composition_is_complete() -> None:
+def test_phase_09_city_open_data_adapter_is_complete() -> None:
     registry = yaml.safe_load((ROOT / "docs/status/phase_registry.yaml").read_text())
 
     assert registry["phases"]["phase_00_repo_operating_system"]["status"] == "complete"
@@ -28,7 +28,9 @@ def test_phase_08_multi_source_public_sample_composition_is_complete() -> None:
     assert phase_07["status"] == "complete"
     phase_08 = registry["phases"]["phase_08_multi_source_public_sample_composition"]
     assert phase_08["status"] == "complete"
-    assert registry["phases"]["phase_09_point_radius_signature"]["status"] == "pending"
+    phase_09 = registry["phases"]["phase_09_city_open_data_adapter"]
+    assert phase_09["status"] == "complete"
+    assert registry["phases"]["phase_10_point_radius_signature"]["status"] == "pending"
 
 
 def test_repo_skills_have_codex_frontmatter() -> None:

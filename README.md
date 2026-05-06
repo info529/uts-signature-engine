@@ -41,13 +41,14 @@ UTS vectors are exposure domains and final score outputs. VANGUARD factors are s
 - Phase 06: coverage-aware scoring and confidence dampening
 - Phase 07: file-backed GTFS public transit source-family adapter
 - Phase 08: multi-source public sample composition
-- Phase 09: point-radius signature
-- Phase 10: H3 map layer
-- Phase 11: knowledge graph explanations
-- Phase 12: Bayesian / factor graph uncertainty
-- Phase 13: UI dashboard
+- Phase 09: file-backed city open data source-family adapter
+- Phase 10: point-radius signature
+- Phase 11: H3 map layer
+- Phase 12: knowledge graph explanations
+- Phase 13: Bayesian / factor graph uncertainty
+- Phase 14: UI dashboard
 
-Current status: `phase_08_multi_source_public_sample_composition` is complete on the Phase 08 branch.
+Current status: `phase_09_city_open_data_adapter` is complete on the Phase 09 branch.
 
 ## Quickstart
 
@@ -65,6 +66,7 @@ uts-signature public-sample score --sample-path data/public_samples/osm_overture
 uts-signature sources import-report --sample-path data/public_samples/osm_portland_me_monument_square --pretty
 uts-signature public-sample score --sample-path data/public_samples/osm_portland_me_monument_square --pretty
 uts-signature sources validate-gtfs --sample-path <manifest-controlled-gtfs-sample> --pretty
+uts-signature sources validate-city-open-data --sample-path <manifest-controlled-city-open-data-sample> --pretty
 uts-signature public-sample inspect --sample-path <single-or-multi-source-sample> --pretty
 ```
 
@@ -103,12 +105,18 @@ data/public_samples/<sample_id>/
       source_manifest.yaml
       raw/
       processed/
+    city_open_data/
+      source_manifest.yaml
+      raw/
+      processed/
   processed/
 ```
 
 Composition validates each source-family manifest, rejects undeclared raw files per source, routes OSM/Overture and GTFS files to the matching adapter, preserves per-source provenance and import reports, and emits source-specific observations alongside aggregated scoring features. Counts are summed only for compatible count-like observations, indicators use max, densities remain source-specific unless a compatible area denominator is available, and conflicts produce aggregation warnings. Missing source families are data gaps, not zero exposure. RADR/fusion remains dampened unless multiple source families provide corroborating evidence.
 
-Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 08 does not implement point-radius scoring, H3, or dynamic map UI.
+Phase 09 adds a file-backed `city_open_data` adapter for local municipal GeoJSON, CSV, and JSON files governed by manifests. Supported dataset types include `traffic_sensors`, `public_camera_metadata`, `public_wifi_assets`, `parking_or_toll_assets`, `public_facilities`, `civic_infrastructure`, and `unknown_public_assets`. These records are public metadata coverage proxies only. Public camera metadata does not mean camera access, feed access, operational status, recognition capability, telemetry, retention, or surveillance coverage. Personal-data-like fields are rejected, and nonessential text fields are stripped from feature observations.
+
+Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 09 does not implement point-radius scoring, H3, or dynamic map UI.
 
 ## Codex-Only Workflow
 
@@ -129,3 +137,5 @@ Observed feature intensity is not the same as final exposure. Missing public-sou
 GTFS improves source-family coverage when combined with OSM or Overture-style data, but it still does not imply complete observability. Any committed real GTFS feed requires feed-specific license or terms review, attribution, manifest declarations, checksums, and redistribution notes.
 
 Multi-source corroboration improves coverage accounting because independent governed source families can support different feature families. It does not imply complete observability, real surveillance coverage, or high confidence by itself.
+
+Real municipal open datasets require per-dataset license, redistribution, privacy, and field review before raw data can be committed. Test city-open-data fixtures remain under `tests/fixtures/` and are not model evidence.

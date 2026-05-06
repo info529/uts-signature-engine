@@ -1,0 +1,3 @@
+id,asset_type,dataset_type,latitude,longitude,description
+traffic-fixture-1,published_traffic_sensor,traffic_sensors,43.0,-70.0,fixture-only traffic metadata
+traffic-fixture-2,published_traffic_sensor,traffic_sensors,43.001,-70.001,fixture-only traffic metadata

@@ -149,9 +149,9 @@ sources:
   - source_id: city_open_data_portals
     source_name: City Open Data Portals
     tier: 1
-    source_family: civic_open_data
+    source_family: city_open_data
     public_url: unknown
-    source_type: public_city_data_portal
+    source_type: public_municipal_dataset
     requires_api_key: unknown
     default_enabled: false
     license_or_terms_status: requires_review
@@ -161,22 +161,25 @@ sources:
     update_cadence: varies_by_city_and_dataset
     likely_uts_vectors_supported:
       - visual_physical
-      - travel
       - electronic_signals
-      - cyber_financial
+      - travel
+      - online_activity_services
+      - radr_fusion
     likely_vanguard_factors_supported:
       - visibility
       - activity_pattern
       - networks_infrastructure
       - geospatial_context
       - retention_resolution
-      - devices_artifacts
+      - architecture_fusion_maturity
     candidate_features:
       - public_facility_counts
       - transit_facility_locations
       - permitted_public_camera_metadata_if_non_sensitive
       - public_wifi_locations_if_available
       - curb_and_traffic_asset_counts
+      - parking_or_toll_infrastructure_density
+      - civic_infrastructure_indicator_density
     limitations:
       - Licenses, fields, and personal-data risk vary by portal.
       - Datasets must be reviewed individually before public repo use.

@@ -32,22 +32,26 @@ Add file-backed GTFS static feed support as a second public source family. Read 
 
 Compose multiple governed file-backed source families, starting with OSM/Overture and GTFS, into one auditable public-sample scoring input. Preserve per-source manifests, import reports, raw-file checks, feature observations, aggregation warnings, source-family coverage, feature-family coverage, and data gaps. Do not add live fetching, H3, point-radius scoring, probabilistic modeling, factor graphs, knowledge graphs, or map UI.
 
-## Phase 9: Point-Radius Model
+## Phase 9: City Open Data Source Family Adapter
+
+Add a file-backed municipal open data adapter for local GeoJSON, CSV, and JSON files. Support reviewed public metadata dataset types such as traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, and civic infrastructure. Reject personal-data-like fields, strip nonessential text fields, preserve provenance, and avoid claims of active surveillance, access, telemetry, retention, or capability.
+
+## Phase 10: Point-Radius Model
 
 Add coordinate and radius inputs to estimate local exposure around an analysis area. Keep live geocoding and live API calls out until data source policies are approved.
 
-## Phase 10: H3 Map Layer
+## Phase 11: H3 Map Layer
 
 Add H3-ready spatial aggregation for public-safe map outputs and test-only fixtures or governed public-source samples.
 
-## Phase 11: Knowledge Graph Explanations
+## Phase 12: Knowledge Graph Explanations
 
 Represent relationships among features, vectors, factors, evidence sources, and explanations in a graph structure.
 
-## Phase 12: Bayesian / Factor Graph Uncertainty
+## Phase 13: Bayesian / Factor Graph Uncertainty
 
 Introduce probabilistic uncertainty only after weighted scoring is stable and documented.
 
-## Phase 13: UI Dashboard
+## Phase 14: UI Dashboard
 
 Build a dashboard for signature cards, radar charts, vector-by-factor matrices, top drivers, confidence, and data gaps.

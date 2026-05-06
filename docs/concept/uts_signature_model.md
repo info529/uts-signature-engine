@@ -60,3 +60,11 @@ Phase 08 composes multiple governed file-backed source families into one public-
 Composition improves coverage when independent source families are present, but final scores remain coverage-adjusted. RADR/fusion is still dampened unless source-family diversity provides corroborating evidence across the public sample. A multi-source sample is not a claim of complete observability, citywide coverage, or real surveillance coverage.
 
 Duplicate feature names are handled with documented aggregation rules and warnings. Source-specific observations remain available in output provenance so aggregation does not hide conflicts or source limitations.
+
+## Phase 09 City Open Data Source Family
+
+Phase 09 adds municipal open data as a third file-backed source family. City open data can add public metadata proxies for traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, and civic infrastructure.
+
+These inputs are bounded coverage signals only. Published public camera metadata does not mean camera/feed access, recognition capability, operational status, telemetry, retention, or surveillance coverage. Personal-data-like fields are rejected and nonessential text fields are stripped before feature observations are scored.
+
+Adding `city_open_data` can improve source-family coverage when combined with OSM/Overture and GTFS, but final scores and RADR/fusion remain coverage-adjusted and uncertainty-aware.

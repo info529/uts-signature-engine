@@ -1,0 +1,31 @@
+source_id: test_fixture_osm_overture_phase09
+source_name: Test fixture OSM/Overture-style local GeoJSON
+source_family: geospatial_basemap
+public_url: https://example.invalid/test-fixture-osm-overture
+license_or_terms: Test fixture only; not public-source evidence.
+license_or_terms_status: known
+source_license_name: Test fixture license marker
+source_license_url: null
+source_terms_url: null
+attribution_required: false
+attribution_text: null
+retrieval_method: Test fixture committed with repository tests; no network access.
+retrieval_date: '2026-05-06'
+downloaded_by: Codex test fixture
+retrieval_tool: Local fixture authoring
+retrieval_query_or_area: Minimal non-sensitive test fixture area.
+geographic_scope: Small test fixture area; not representative.
+source_type: public_sample_format_fixture
+public_repo_safe: 'yes'
+personal_data_risk: low
+transformation_notes:
+  - Minimal OSM/Overture-style tags retained only for adapter contract tests.
+limitations:
+  - Test-only fixture; not representative and not model evidence.
+raw_files:
+  - raw/sample.geojson
+raw_file_checksums: {}
+processed_outputs_allowed: false
+include_in_public_repo: false
+redistribution_notes: Fixture-only parser contract data.
+derived_outputs_license_notes: Do not use derived fixture outputs as evidence.
