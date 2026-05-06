@@ -1,0 +1,13 @@
+sample_id: test_fixture_multi_source_osm_gtfs
+sample_name: Test fixture multi-source OSM and GTFS sample
+layout_type: multi_source
+geographic_scope: Small test fixture area; not representative.
+source_families_included:
+  - geospatial_basemap
+  - public_transit
+limitations:
+  - Fixture-only sample assembled for parser, composition, and scoring tests.
+  - GTFS fixture records are synthetic test inputs and are not model evidence.
+  - OSM/Overture-style records are minimal public-safe parser fixtures.
+not_for_model_validation: true
+not_live_fetched: true

@@ -8,11 +8,19 @@ from typing import Annotated
 
 import typer
 
-from uts_signature.public_city_signature import extract_public_sample_features, score_public_sample
+from uts_signature.public_city_signature import (
+    extract_public_sample_features,
+    inspect_public_sample_layout,
+    score_public_sample,
+)
 from uts_signature.scoring import DEPRECATED_PROFILE_ALIASES, score_city_signature, score_signature
 from uts_signature.sources.checksums import compute_raw_file_checksums
+from uts_signature.sources.city_open_data_adapter import CityOpenDataValidationError
+from uts_signature.sources.composition import compose_public_sample
+from uts_signature.sources.gtfs_adapter import GTFSValidationError, is_gtfs_path, validate_gtfs_feed
 from uts_signature.sources.import_workflow import build_import_report, prepare_sample_directory
 from uts_signature.sources.manifest import ManifestValidationError, load_manifest, manifest_metadata
+from uts_signature.sources.public_sample_loader import load_public_sample
 
 app = typer.Typer(help="UTS Signature Engine CLI.")
 sources_app = typer.Typer(help="Public source manifest tools.")
@@ -134,6 +142,69 @@ def checksum(
     typer.echo(json.dumps(payload, indent=2 if pretty else None))
 
 
+@sources_app.command("validate-gtfs")
+def validate_gtfs(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Validate local GTFS static feed files declared by a public sample manifest."""
+    try:
+        sample = load_public_sample(sample_path)
+        gtfs_files = [path for path in sample.raw_files if is_gtfs_path(path)]
+        payload = {
+            "sample_path": sample_path.as_posix(),
+            "gtfs_feeds": [
+                validate_gtfs_feed(path, source_id=sample.manifest.source_id)
+                for path in gtfs_files
+            ],
+            "gtfs_source_family_detected": bool(gtfs_files),
+            "not_live_fetched": True,
+        }
+    except (ManifestValidationError, GTFSValidationError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@sources_app.command("validate-city-open-data")
+def validate_city_open_data(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Validate local city open data files declared by public sample manifests."""
+    try:
+        composed = compose_public_sample(sample_path)
+        summaries = [
+            summary
+            for source in composed.sources
+            for summary in source.city_open_data_summaries
+        ]
+        payload = {
+            "sample_path": sample_path.as_posix(),
+            "city_open_data": [
+                {
+                    "valid": True,
+                    "source_files": list(summary.source_files),
+                    "source_family": summary.source_family,
+                    "source_type": summary.source_type,
+                    "dataset_type": summary.dataset_type,
+                    "record_count": summary.record_count,
+                    "warnings": list(summary.warnings),
+                    "not_live_fetched": True,
+                }
+                for summary in summaries
+            ],
+            "city_open_data_source_family_detected": bool(summaries),
+            "not_live_fetched": True,
+        }
+    except (
+        ManifestValidationError,
+        CityOpenDataValidationError,
+        ValueError,
+    ) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
 @public_sample_app.command("extract-features")
 def public_sample_extract_features(
     sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
@@ -142,6 +213,19 @@ def public_sample_extract_features(
     """Extract features from a local public sample without network access."""
     try:
         payload = extract_public_sample_features(sample_path)
+    except (ManifestValidationError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@public_sample_app.command("inspect")
+def public_sample_inspect(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Inspect a single-source or multi-source public sample without network access."""
+    try:
+        payload = inspect_public_sample_layout(sample_path)
     except (ManifestValidationError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     typer.echo(json.dumps(payload, indent=2 if pretty else None))

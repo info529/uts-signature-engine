@@ -1,0 +1,33 @@
+source_id: test_fixture_city_open_data_cameras
+source_name: Test fixture city open data public camera metadata
+source_family: city_open_data
+dataset_type: public_camera_metadata
+public_url: https://example.invalid/test-fixture-city-open-data-cameras
+license_or_terms: Test fixture only; not public-source evidence.
+license_or_terms_status: known
+source_license_name: Test fixture license marker
+source_license_url: null
+source_terms_url: null
+attribution_required: false
+attribution_text: null
+retrieval_method: Test fixture committed with repository tests; no network access.
+retrieval_date: '2026-05-06'
+downloaded_by: Codex test fixture
+retrieval_tool: Local fixture authoring
+retrieval_query_or_area: Minimal non-sensitive municipal metadata fixture.
+geographic_scope: Small test fixture area; not representative.
+source_type: public_municipal_dataset
+public_repo_safe: 'yes'
+personal_data_risk: low
+transformation_notes:
+  - Minimal public camera metadata fixture; no feed URLs, credentials, access fields, or capabilities.
+limitations:
+  - Fixture-only municipal metadata is not representative of any city.
+  - Published camera metadata does not imply camera access, recognition capability, operational status, telemetry, retention, or surveillance coverage.
+raw_files:
+  - raw/public_camera_metadata.geojson
+raw_file_checksums: {}
+processed_outputs_allowed: false
+include_in_public_repo: false
+redistribution_notes: Fixture-only parser contract data.
+derived_outputs_license_notes: Do not use derived fixture outputs as evidence.
