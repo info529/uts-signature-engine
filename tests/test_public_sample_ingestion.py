@@ -124,10 +124,14 @@ def test_public_sample_scoring_returns_vectors_factors_and_provenance() -> None:
     assert tuple(payload["vectors"]) == UTS_VECTORS
     for vector_score in payload["vectors"].values():
         assert tuple(vector_score["factors"]) == VANGUARD_FACTORS
+        assert "raw_observed_score" in vector_score
+        assert "coverage_adjusted_score" in vector_score
+        assert "final_score" in vector_score
     assert payload["data_status"] == "public_sample_file_backed"
     assert payload["not_live_fetched"] is True
     assert payload["source_manifest"]["source_id"] == "openstreetmap"
     assert payload["provenance"]["raw_files"] == ["raw/sample_osm_pois.geojson"]
+    assert payload["coverage_assessment"]["dampening_factor"] < 1.0
     assert payload["data_gaps"]
 
 
@@ -153,6 +157,8 @@ def test_cli_public_sample_score_works() -> None:
 
     assert result.exit_code == 0
     assert "public_sample_file_backed" in result.stdout
+    assert "coverage_assessment" in result.stdout
+    assert "raw_observed_score" in result.stdout
 
 
 def test_synthetic_fixtures_remain_quarantined() -> None:

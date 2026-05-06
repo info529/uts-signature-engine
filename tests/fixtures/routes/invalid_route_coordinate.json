@@ -1,0 +1,8 @@
+{
+  "route_id": "test_route_invalid_coordinate",
+  "route_name": "Invalid coordinate fixture",
+  "points": [
+    {"lat": 95.0, "lon": -70.0},
+    {"lat": 43.001, "lon": -70.001}
+  ]
+}

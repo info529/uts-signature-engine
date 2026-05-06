@@ -12,14 +12,32 @@ def test_project_memory_files_exist() -> None:
     assert (ROOT / "docs/status/phase_registry.yaml").exists()
 
 
-def test_phase_01_is_complete_after_fixture_quarantine() -> None:
+def test_phase_13_route_exposure_scoring_is_complete() -> None:
     registry = yaml.safe_load((ROOT / "docs/status/phase_registry.yaml").read_text())
 
     assert registry["phases"]["phase_00_repo_operating_system"]["status"] == "complete"
     assert registry["phases"]["phase_01_city_baseline_signature"]["status"] == "complete"
     assert registry["phases"]["phase_02_public_source_city_ingestion"]["status"] == "complete"
     assert registry["phases"]["phase_03_file_backed_osm_overture_adapter"]["status"] == "complete"
-    assert registry["phases"]["phase_04_real_public_source_import_workflow"]["status"] == "active"
+    assert registry["phases"]["phase_04_real_public_source_import_workflow"]["status"] == "complete"
+    phase_05 = registry["phases"]["phase_05_first_real_public_geospatial_sample"]
+    assert phase_05["status"] == "complete"
+    phase_06 = registry["phases"]["phase_06_coverage_aware_scoring"]
+    assert phase_06["status"] == "complete"
+    phase_07 = registry["phases"]["phase_07_gtfs_source_family_adapter"]
+    assert phase_07["status"] == "complete"
+    phase_08 = registry["phases"]["phase_08_multi_source_public_sample_composition"]
+    assert phase_08["status"] == "complete"
+    phase_09 = registry["phases"]["phase_09_city_open_data_adapter"]
+    assert phase_09["status"] == "complete"
+    phase_10 = registry["phases"]["phase_10_h3_geospatial_indexing"]
+    assert phase_10["status"] == "complete"
+    phase_11 = registry["phases"]["phase_11_point_radius_signature"]
+    assert phase_11["status"] == "complete"
+    phase_12 = registry["phases"]["phase_12_h3_cell_level_scoring"]
+    assert phase_12["status"] == "complete"
+    phase_13 = registry["phases"]["phase_13_route_exposure_scoring"]
+    assert phase_13["status"] == "complete"
 
 
 def test_repo_skills_have_codex_frontmatter() -> None:
