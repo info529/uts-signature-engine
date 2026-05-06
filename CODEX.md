@@ -113,3 +113,91 @@ Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 51 te
 Decisions made: Kept Phase 04 offline and file-backed only; added required manifest fields for attribution, license, retrieval, redistribution, checksums, and public-repo inclusion; rejected high personal-data risk, non-public-safe manifests, synthetic test fixture source types, unknown license status, undeclared raw files, and checksum mismatches; added a copyable public geospatial sample template without real city data.
 Risks / gaps: The included OSM/Overture example remains a public-sample format fixture, not model evidence or a real city extract. No live fetching, point-radius scoring, H3, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic is implemented.
 Next step: Add a first license-reviewed real public sample through the Phase 04 import workflow or implement a city open data adapter with equivalent manifest, attribution, and checksum controls.
+
+## 2026-05-05 Phase 05 First Real Public Geospatial Sample
+
+Date: 2026-05-05
+Agent / subagent: Codex
+Task: Started and completed Phase 05 by adding the first license-reviewed real public geospatial sample through the Phase 04 offline import workflow.
+Files changed: `.gitignore`, `data/public_samples/osm_portland_me_monument_square/*`, `src/uts_signature/public_city_signature.py`, `tests/test_real_public_sample.py`, `tests/test_repo_contract.py`, `README.md`, `docs/concept/model_phasing_plan.md`, `docs/governance/data_limitations.md`, `docs/status/backlog.md`, `docs/status/current_context.md`, `docs/status/phase_registry.yaml`, `docs/status/public_source_backlog.md`, and `CODEX.md`.
+Tests run: `uts-signature sources import-report --sample-path data/public_samples/osm_portland_me_monument_square --pretty` passed; `uts-signature sources checksum --sample-path data/public_samples/osm_portland_me_monument_square --pretty` passed; `uts-signature public-sample extract-features --sample-path data/public_samples/osm_portland_me_monument_square --pretty` passed; `uts-signature public-sample score --sample-path data/public_samples/osm_portland_me_monument_square --pretty` passed; `python -m ruff check .` passed; `python -m pytest` passed with 56 tests.
+Decisions made: Selected a tiny OpenStreetMap-derived Monument Square, Portland, Maine sample because OSM licensing and attribution are clear, the area is neutral and public, and a manual Overpass query outside application code can produce a small non-sensitive GeoJSON extract. Retained only coarse public tag keys needed by the adapter; dropped names, addresses, contact fields, contributor metadata, timestamps, versions, user IDs, and changeset metadata. Added checksum status and a top-level VANGUARD factor breakdown to public-sample scoring output.
+Risks / gaps: The sample is intentionally small, incomplete, low-confidence, and not representative of Portland or any broader city area. OSM coverage and tags may be stale or uneven. Missing feature families remain data gaps. No live fetching, point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, knowledge graph logic, personal data ingestion, or real-world system coverage claims were added.
+Next step: Plan Phase 06 point-radius scope only after explicit approval and with the same public-source governance constraints.
+
+## 2026-05-05 Phase 06 Coverage-Aware Scoring
+
+Date: 2026-05-05
+Agent / subagent: Codex
+Task: Started and completed Phase 06 by adding coverage-aware score dampening and confidence caps for file-backed public geospatial samples.
+Files changed: `src/uts_signature/schemas.py`, `src/uts_signature/scoring.py`, `src/uts_signature/confidence.py`, `src/uts_signature/public_city_signature.py`, `tests/test_real_public_sample.py`, `tests/test_public_sample_ingestion.py`, `tests/test_repo_contract.py`, `README.md`, concept docs, governance docs, status docs, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 60 tests; `uts-signature public-sample score --sample-path data/public_samples/osm_portland_me_monument_square --pretty` returned raw observed scores, coverage-adjusted final scores, coverage metadata, source-family coverage, feature-family coverage, confidence assessment, provenance, and data gaps.
+Decisions made: Preserved raw observed weighted scores for transparency while using coverage-adjusted scores as final public-sample vector scores. Added coverage schemas for source families, feature families, coverage assessment, dampening metadata, and coverage-adjusted vector scores. Capped public-sample confidence by coverage rather than allowing manifest/checksum validity to imply analytic completeness. Added extra RADR/fusion dampening for sparse cross-source evidence.
+Risks / gaps: Coverage factors are transparent engineering defaults, not calibrated empirical weights. The Portland OSM sample remains tiny, single-source, and low-confidence. No live fetching, point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, knowledge graph logic, personal data ingestion, or real-world system coverage claims were added.
+Next step: Plan Phase 07 point-radius scope only after explicit approval, using coverage-aware scoring semantics from Phase 06.
+
+## 2026-05-05 Phase 07 GTFS Source Family Adapter
+
+Date: 2026-05-05
+Agent / subagent: Codex
+Task: Started and completed Phase 07 by adding a file-backed GTFS public transit source-family adapter and integrating it with public-sample extraction, scoring, coverage, CLI validation, and provenance.
+Files changed: `src/uts_signature/sources/gtfs_adapter.py`, `src/uts_signature/feature_engineering.py`, `src/uts_signature/public_city_signature.py`, `src/uts_signature/cli.py`, GTFS test fixtures, `tests/test_gtfs_adapter.py`, public-source catalog tests, GTFS template sample directory, README, concept docs, governance docs, status docs, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 68 tests; a local multi-source fixture smoke check returned GTFS features, `source_families_present` of `geospatial_basemap` and `public_transit`, source-family coverage ratio `0.4`, and valid local GTFS status without network calls.
+Decisions made: Deferred committing a real GTFS feed because feed licenses and redistribution terms vary by agency and require feed-specific review. Added only a GTFS public-sample template under `data/public_samples/` and fixture-only GTFS data under `tests/fixtures/`. GTFS extraction is aggregate-only and maps stops, routes, trips, service calendars, transfer proxies, and feed completeness to public transit coverage features.
+Risks / gaps: GTFS fixture data is synthetic test-only and not model evidence. No real GTFS source-family sample is included until license, attribution, redistribution, checksum, and public-repo safety review are complete. No live fetching, scraping, rider data, payment data, device data, personal data, point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, knowledge graph logic, or real-world system coverage claims were added.
+Next step: Review a real GTFS feed license and attribution terms before adding a public GTFS sample, or plan Phase 08 point-radius scope only after explicit approval.
+
+## 2026-05-06 Phase 08 Multi-Source Public Sample Composition
+
+Date: 2026-05-06
+Agent / subagent: Codex
+Task: Started and completed Phase 08 by adding explicit governed multi-source public sample composition for OSM/Overture and GTFS source-family manifests.
+Files changed: `src/uts_signature/sources/composition.py`, public-sample scoring and CLI integration, recursive raw-file validation, multi-source test fixtures, tests, README, concept docs, governance docs, guide docs, status docs, phase registry, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; focused pytest for composition, public-sample ingestion, GTFS, and real public sample tests passed; full `python -m pytest` passed with 78 tests.
+Decisions made: Kept legacy single-source public samples backward compatible while adding a top-level `sample_manifest.yaml` and per-source-family `sources/<family>/source_manifest.yaml` layout for multi-source samples. Preserved source-specific observations and per-source import reports before creating bounded aggregated scoring features. Used transparent aggregation rules only: compatible count-like values sum with caps, indicators use max, densities remain source-specific unless denominators are compatible, and conflicts produce warnings. Kept RADR/fusion coverage-dampened unless source-family diversity is sufficient.
+Risks / gaps: Multi-source composition improves auditability and source-family coverage but does not imply complete observability, representative city coverage, high confidence, or real surveillance coverage. The multi-source fixture is test-only under `tests/fixtures/` and is not model evidence. Real GTFS raw feeds remain blocked until feed-specific license, attribution, checksum, redistribution, and public-repo safety review are complete. No live fetching, personal data, point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic was added.
+Next step: Plan Phase 09 point-radius scope only after explicit approval, using the Phase 08 composition and coverage semantics.
+
+## 2026-05-06 Phase 09 City Open Data Source Family Adapter
+
+Date: 2026-05-06
+Agent / subagent: Codex
+Task: Started and completed Phase 09 by adding a file-backed municipal open data source-family adapter skeleton integrated with multi-source public sample composition.
+Files changed: `src/uts_signature/sources/city_open_data_adapter.py`, composition routing, feature extraction, public-sample scoring output, CLI validation, public source catalog config, city-open-data test fixtures, tests, README, concept docs, governance docs, guide docs, status docs, phase registry, and `CODEX.md`.
+Tests run: `python -m ruff check .` passed; `python -m pytest` passed with 95 tests.
+Decisions made: Added `city_open_data` as a third composed source family alongside `geospatial_basemap` and `public_transit`. Supported local GeoJSON, CSV, and JSON only, with manifest-controlled `dataset_type` values for traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, civic infrastructure, and unknown public assets. Rejected personal-data-like fields and stripped nonessential text fields before feature observation. Preserved provenance, dataset type, validation warnings, source-family coverage, and data gaps.
+Risks / gaps: City open data observations are public metadata coverage proxies only and do not imply camera/feed access, operational status, telemetry, retention, recognition capability, complete observability, or real surveillance coverage. No real municipal datasets were committed; fixtures remain test-only under `tests/fixtures/` and are not model evidence. Real city datasets still require dataset-specific license, redistribution, privacy, field, checksum, attribution, and public-repo safety review. No live fetching, scraping, secrets, personal data, point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic was added.
+Next step: Plan Phase 10 point-radius scope only after explicit approval, using governed file-backed source-family coverage semantics.
+
+## 2026-05-06 Phase 10 H3 Geospatial Indexing
+
+Date: 2026-05-06
+Agent / subagent: Codex
+Task: Started and completed Phase 10 by adding H3 geospatial indexing scaffolding for file-backed public sample feature observations.
+Files changed: `src/uts_signature/h3_grid.py`, `src/uts_signature/spatial_indexing.py`, `src/uts_signature/schemas.py`, `src/uts_signature/cli.py`, `tests/test_spatial_indexing.py`, `tests/test_repo_contract.py`, README, concept docs, governance docs, status docs, phase registry, and `CODEX.md`.
+Tests run: `python -m pytest tests/test_spatial_indexing.py` passed with 7 tests; `python -m ruff check .` passed; `python -m pytest` passed with 102 tests; `python -m uts_signature.cli public-sample spatial-index --sample-path tests/fixtures/public_samples/multi_source_osm_gtfs_city_open_data_fixture --h3-resolution 9 --pretty` returned 10 indexed observations, 12 non-spatial observations, and 2 H3 cells.
+Decisions made: Implemented H3 as spatial aggregation only, with resolution validation from 0 through 15. Assigned coordinate-bearing OSM/Overture, GTFS stop, and city_open_data observations to cells. Preserved source-level aggregates and missing-geometry records as non-spatial observations. Used centroid approximation for polygon and line geometry. Added optional spatial metadata to extract-features and score output without replacing city-level scoring.
+Risks / gaps: Cell summaries are public-source feature aggregation only and do not claim surveillance coverage, operational status, complete observability, or cell-level UTS scores. Point-radius scoring, map file generation, dynamic map UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.
+Next step: Plan Phase 11 point-radius analysis only after explicit scope approval, using H3 outputs as optional spatial context and preserving public-source governance constraints.
+
+## 2026-05-06 Phase 11 Point-Radius Public-Sample Query
+
+Date: 2026-05-06
+Agent / subagent: Codex
+Task: Started and completed Phase 11 by adding file-backed point-radius query and coverage-aware UTS scoring over H3-indexed public sample observations.
+Files changed: `src/uts_signature/point_radius.py`, `src/uts_signature/schemas.py`, `src/uts_signature/cli.py`, `tests/test_point_radius.py`, `tests/test_repo_contract.py`, README, concept docs, governance docs, status docs, phase registry, and `CODEX.md`.
+Tests run: `python -m pytest tests/test_point_radius.py` passed with 8 tests; `python -m ruff check .` passed; `python -m pytest` passed with 110 tests; `python -m uts_signature.cli public-sample point-radius --sample-path tests/fixtures/public_samples/multi_source_osm_gtfs_city_open_data_fixture --lat 43.0 --lon -70.0 --radius-m 50 --h3-resolution 9 --pretty` returned 5 nearby observations, 12 non-spatial context observations, selected features across 3 source families, all six UTS vectors, coverage adjustment, data gaps, provenance, and no coverage claim.
+Decisions made: Point-radius scoring runs only against already-imported, manifest-governed local public samples. Coordinate-bearing observations are selected with transparent haversine distance. Non-spatial aggregates are preserved as context but excluded from local scoring. Selected observations are aggregated into bounded local scoring features and passed through the existing coverage-aware UTS/VANGUARD scoring path.
+Risks / gaps: Point-radius outputs estimate local public-source feature exposure only. Missing observations, source families, and feature families are uncertainty, not low exposure evidence. No live geocoding, live fetching, protected scraping, map UI, cell-level UTS scoring, Bayesian modeling, factor graphs, knowledge graph logic, personal data, or surveillance coverage claims were added.
+Next step: Plan any map/reporting or graph work only after explicit scope approval and with the same public-source governance constraints.
+
+## 2026-05-06 Phase 12 H3 Cell-Level Public-Sample Scoring
+
+Date: 2026-05-06
+Agent / subagent: Codex
+Task: Started and completed Phase 12 by adding H3 cell-level coverage-aware UTS/VANGUARD scoring over file-backed public sample observations.
+Files changed: `src/uts_signature/cell_scoring.py`, `src/uts_signature/schemas.py`, `src/uts_signature/cli.py`, `tests/test_cell_scoring.py`, `tests/test_repo_contract.py`, README, concept docs, governance docs, status docs, phase registry, public source backlog, model phasing plan, and `CODEX.md`.
+Tests run: `python -m pytest tests/test_cell_scoring.py` passed with 10 tests; `python -m ruff check .` passed; `python -m pytest` passed with 120 tests; `python -m uts_signature.cli public-sample cell-score --sample-path tests/fixtures/public_samples/multi_source_osm_gtfs_city_open_data_fixture --h3-resolution 9 --pretty` returned 2 scored H3 cells, cell-local source and feature coverage, raw observed scores, final scores, data gaps, provenance, and no coverage claim.
+Decisions made: Reused the existing H3 spatial indexing and coverage-aware scoring semantics. Scored only coordinate-bearing observations assigned to each H3 cell. Preserved non-spatial aggregates and missing-geometry records as context only. Added explicit sparse-cell and single-source dampening, and kept RADR/fusion additionally dampened without multiple source families in the cell. Updated Phase 12 scope from knowledge graph planning to approved H3 cell-level scoring and deferred graph, Bayesian, map UI, and reporting work.
+Risks / gaps: Cell scores are local public-source feature summaries only. They do not imply surveillance coverage, operational status, feed access, complete observability, or representative city coverage. Missing source families, feature families, and observations remain uncertainty and data gaps, not low exposure evidence. No live fetching, scraping, personal data, map UI, Bayesian modeling, factor graphs, knowledge graph logic, or misuse-enabling operational guidance was added.
+Next step: Plan knowledge graph explanations, map/reporting layers, or uncertainty modeling only after explicit scope approval and with the same public-source governance constraints.

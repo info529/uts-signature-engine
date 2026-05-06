@@ -1,0 +1,37 @@
+source_id: test_fixture_gtfs_static
+source_name: Test fixture GTFS static feed
+source_family: public_transit
+public_url: https://example.invalid/test-fixture-gtfs
+license_or_terms: Test fixture only; not public-source evidence.
+license_or_terms_status: known
+source_license_name: Test fixture license marker
+source_license_url: null
+source_terms_url: null
+attribution_required: false
+attribution_text: null
+retrieval_method: Test fixture committed with repository tests; no network access.
+retrieval_date: '2026-05-06'
+downloaded_by: Codex test fixture
+retrieval_tool: Local fixture authoring
+retrieval_query_or_area: Minimal non-sensitive GTFS static feed fixture.
+geographic_scope: Small test fixture area; not representative.
+source_type: public_static_feed
+public_repo_safe: 'yes'
+personal_data_risk: low
+transformation_notes:
+  - Minimal GTFS static files retained only for adapter contract tests.
+limitations:
+  - Fixture-only GTFS data is not representative of any transit agency.
+  - Static schedule structure only; no rider, payment, account, device, or realtime data.
+raw_files:
+  - raw/gtfs/agency.txt
+  - raw/gtfs/calendar.txt
+  - raw/gtfs/routes.txt
+  - raw/gtfs/stop_times.txt
+  - raw/gtfs/stops.txt
+  - raw/gtfs/trips.txt
+raw_file_checksums: {}
+processed_outputs_allowed: false
+include_in_public_repo: false
+redistribution_notes: Fixture-only parser contract data.
+derived_outputs_license_notes: Do not use derived fixture outputs as evidence.

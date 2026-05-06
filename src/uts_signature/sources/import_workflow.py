@@ -134,7 +134,7 @@ def _raw_files(sample_path: Path) -> list[Path]:
         return []
     return [
         path
-        for path in raw_dir.iterdir()
+        for path in raw_dir.rglob("*")
         if path.is_file() and path.name != ".gitkeep"
     ]
 
