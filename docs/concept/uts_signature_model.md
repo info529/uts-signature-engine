@@ -76,3 +76,11 @@ Phase 10 adds H3 cell assignment and cell-level feature summaries for governed f
 The spatial indexing path assigns coordinate-bearing public-source observations to H3 cells at a configured resolution. Point observations use provided latitude/longitude directly. Polygon and line observations use centroid approximation for now. Observations without usable geometry are retained as non-spatial observations and data gaps rather than inferred or scored as zero.
 
 Cell summaries report feature names, feature counts, source families present, provenance references, data gaps, and limitations. They do not claim surveillance coverage, operational status, capability, feed access, or complete observability. City-level public-sample scoring remains the active scoring path. Point-radius scoring, cell-level UTS scoring, dynamic map UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.
+
+## Phase 11 Point-Radius Public-Sample Scoring
+
+Phase 11 adds point-radius scoring against already-imported, manifest-governed public samples. A query supplies latitude, longitude, radius in meters, and an H3 resolution. The model indexes the local sample, filters coordinate-bearing observations using a transparent haversine distance calculation, aggregates selected observations into a local feature set, and reuses the existing coverage-aware UTS/VANGUARD scoring path.
+
+Non-spatial source-level aggregates and missing-geometry observations are preserved as context only. They do not inflate local point-radius scores. Missing nearby observations, missing source families, and missing feature families remain data gaps and confidence limits, not evidence of low exposure.
+
+Point-radius outputs include raw observed scores, coverage-adjusted final scores, VANGUARD factor breakdowns, confidence, local observation counts, source-family coverage, feature-family coverage, spatial coverage summary, provenance, limitations, and an explicit no-coverage-claim marker. The result estimates local public-source feature exposure only. It does not perform live lookup or geocoding and does not claim surveillance coverage, operational status, complete observability, or cell-level UTS scoring.

@@ -42,7 +42,7 @@ Add H3 grid assignment and cell-level feature summaries for governed file-backed
 
 ## Phase 11: Point-Radius Model
 
-Add coordinate and radius inputs to estimate local exposure around an analysis area. Keep live geocoding and live API calls out until data source policies are approved.
+Add coordinate and radius inputs to estimate local public-source feature exposure around an analysis area using already-imported, manifest-governed public samples. Keep live geocoding, live API calls, map UI, and cell-level UTS scoring out until data source policies and scope are approved.
 
 ## Phase 12: Knowledge Graph Explanations
 

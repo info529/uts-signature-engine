@@ -12,7 +12,7 @@ def test_project_memory_files_exist() -> None:
     assert (ROOT / "docs/status/phase_registry.yaml").exists()
 
 
-def test_phase_10_h3_geospatial_indexing_is_active() -> None:
+def test_phase_11_point_radius_signature_is_complete() -> None:
     registry = yaml.safe_load((ROOT / "docs/status/phase_registry.yaml").read_text())
 
     assert registry["phases"]["phase_00_repo_operating_system"]["status"] == "complete"
@@ -32,7 +32,8 @@ def test_phase_10_h3_geospatial_indexing_is_active() -> None:
     assert phase_09["status"] == "complete"
     phase_10 = registry["phases"]["phase_10_h3_geospatial_indexing"]
     assert phase_10["status"] == "complete"
-    assert registry["phases"]["phase_11_point_radius_signature"]["status"] == "pending"
+    phase_11 = registry["phases"]["phase_11_point_radius_signature"]
+    assert phase_11["status"] == "complete"
 
 
 def test_repo_skills_have_codex_frontmatter() -> None:

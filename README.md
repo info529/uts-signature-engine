@@ -48,7 +48,7 @@ UTS vectors are exposure domains and final score outputs. VANGUARD factors are s
 - Phase 13: Bayesian / factor graph uncertainty
 - Phase 14: UI dashboard
 
-Current status: `phase_10_h3_geospatial_indexing` is complete on the Phase 10 branch.
+Current status: `phase_11_point_radius_signature` is complete on the Phase 11 branch.
 
 ## Quickstart
 
@@ -69,6 +69,7 @@ uts-signature sources validate-gtfs --sample-path <manifest-controlled-gtfs-samp
 uts-signature sources validate-city-open-data --sample-path <manifest-controlled-city-open-data-sample> --pretty
 uts-signature public-sample inspect --sample-path <single-or-multi-source-sample> --pretty
 uts-signature public-sample spatial-index --sample-path <single-or-multi-source-sample> --h3-resolution 9 --pretty
+uts-signature public-sample point-radius --sample-path <single-or-multi-source-sample> --lat 43.0 --lon -70.0 --radius-m 50 --h3-resolution 9 --pretty
 ```
 
 The `city-score --fixture-profile` command is fixture mode only. It must not be used as a real city score, model calibration run, weight-tuning run, evidence claim, screenshot, validation result, or city comparison. Fixture outputs include `data_status: test_fixture_only` and `not_for_model_validation: true`.
@@ -121,6 +122,8 @@ Phase 10 adds H3 spatial indexing for file-backed public samples. Coordinate-bea
 
 Optional metadata can be included with `public-sample extract-features --include-spatial-index --h3-resolution 9` and `public-sample score --include-spatial-summary --h3-resolution 9`. These outputs do not replace city-level scoring.
 
+Phase 11 adds point-radius public-sample queries. The command filters coordinate-bearing observations from an already-imported, manifest-governed public sample by a user-provided latitude, longitude, and radius. It uses a transparent haversine distance calculation, builds a local feature set only from observations inside the radius, and runs the existing coverage-aware UTS/VANGUARD scoring path. Non-spatial aggregate observations are preserved as context but do not inflate local point-radius scores. Missing observations, source families, or feature families remain uncertainty and data gaps, not evidence of low exposure. No live data lookup, live geocoding, map UI, cell-level UTS scoring, Bayesian modeling, factor graphs, or knowledge graph logic is performed.
+
 ## Codex-Only Workflow
 
 `AGENTS.md` is the main Codex project instruction file. This repository is designed for Codex CLI and Codex app workflows only. Do not add Claude-specific files, agent configs, commands, or references.
@@ -143,4 +146,4 @@ Multi-source corroboration improves coverage accounting because independent gove
 
 Real municipal open datasets require per-dataset license, redistribution, privacy, and field review before raw data can be committed. Test city-open-data fixtures remain under `tests/fixtures/` and are not model evidence.
 
-H3 cell summaries reflect only public-source feature observations that include coordinates in governed local files. Missing geometry is a data gap, not a zero. Centroid-based polygon handling is approximate, and point-radius scoring, map layers, dynamic UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.
+H3 cell summaries and point-radius signatures reflect only public-source feature observations that include coordinates in governed local files. Missing geometry is a data gap, not a zero. Centroid-based polygon handling is approximate. Point-radius scoring estimates local public-source feature exposure only; it is not surveillance coverage, complete observability, or a claim about actual system operation. Map layers, dynamic UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.

@@ -66,3 +66,10 @@
 - h3_cell: H3 cell id assigned from an observed coordinate or centroid approximation.
 - non_spatial_observations: Feature observations retained outside H3 cells because geometry or precise coordinates are unavailable or because the feature is a source-level aggregate.
 - centroid_approximation: Phase 10 handling for polygon or line geometry; useful for coarse aggregation but not precise feature geometry.
+- PointRadiusInput: User-provided point-radius query parameters with latitude, longitude, radius in meters, and H3 resolution.
+- NearbyFeatureObservation: Coordinate-bearing public-source observation selected within a point-radius query, including distance in meters, source family, feature name, H3 cell, and provenance reference.
+- PointRadiusQueryResult: Local query output with query point, radius, sample layout, source families present, nearby observation count, non-spatial context count, selected source families, selected features, data gaps, limitations, and provenance references.
+- PointRadiusSignatureResult: Coverage-aware UTS/VANGUARD scoring result for selected point-radius observations, including vectors, confidence, coverage assessment, source-family coverage, feature-family coverage, spatial coverage summary, data gaps, limitations, provenance, and no-coverage-claim marker.
+- distance_m: Haversine distance in meters between the query point and a coordinate-bearing observation.
+- selected_features: Feature-name counts from observations inside the point-radius query. Non-spatial aggregate observations are not included.
+- no_coverage_claim: Output marker stating that point-radius scoring does not claim surveillance coverage or complete observability.

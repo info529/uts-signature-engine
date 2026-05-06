@@ -71,6 +71,15 @@
 - Document centroid approximation for polygon or line geometry.
 - Keep outputs to JSON summaries with provenance and limitations; do not generate map files or compute cell-level UTS scores.
 
+## Phase 11 Point-Radius Public-Sample Query
+
+- Complete. Added point-radius filtering and scoring for already-imported public samples.
+- Query inputs are latitude, longitude, radius in meters, and optional H3 resolution.
+- Coordinate-bearing observations inside the radius become local feature evidence.
+- Non-spatial observations remain context only and do not increase local scores.
+- Missing observations, source families, and feature families become data gaps.
+- Output remains JSON with provenance, limitations, no live fetching, and no coverage claim.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.

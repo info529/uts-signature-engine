@@ -93,6 +93,18 @@ Phase 10 adds spatial aggregation for feature observations that include usable c
 
 H3 cell summaries contain feature names, feature counts, source families present, provenance references, data gaps, and limitations. These summaries are public-source spatial aggregation only. They are not surveillance coverage claims and are not cell-level UTS scores.
 
+## Phase 11 Point-Radius Feature Query
+
+Phase 11 uses coordinate-bearing H3-indexed observations as local feature evidence for a point-radius query.
+
+- Observations inside the query radius become selected local feature observations.
+- Observations outside the query radius are excluded from local scoring.
+- Non-spatial source-level aggregates and missing-geometry records are retained as context only.
+- Selected local observations are aggregated by feature name into bounded scoring inputs.
+- Missing feature families and missing selected source families become data gaps.
+
+The selected feature summary is a public-source local observation summary only. It is not proof of complete local observability, operational status, or surveillance coverage.
+
 ## Contextual Features
 
 - `public_news_event_volume`: Aggregated public news-event volume by area.

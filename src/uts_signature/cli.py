@@ -9,6 +9,7 @@ from typing import Annotated
 import typer
 
 from uts_signature.h3_grid import H3GridError
+from uts_signature.point_radius import PointRadiusError, point_radius_payload
 from uts_signature.public_city_signature import (
     extract_public_sample_features,
     inspect_public_sample_layout,
@@ -313,6 +314,29 @@ def public_sample_spatial_index(
     except (ManifestValidationError, H3GridError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     typer.echo(json.dumps(result.model_dump(), indent=2 if pretty else None))
+
+
+@public_sample_app.command("point-radius")
+def public_sample_point_radius(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    lat: Annotated[float, typer.Option(help="Query latitude.")],
+    lon: Annotated[float, typer.Option(help="Query longitude.")],
+    radius_m: Annotated[float, typer.Option(help="Query radius in meters.")],
+    h3_resolution: Annotated[int, typer.Option(help="H3 resolution for spatial indexing.")] = 9,
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Score file-backed public-sample observations within a point-radius query."""
+    try:
+        payload = point_radius_payload(
+            sample_path,
+            query_lat=lat,
+            query_lon=lon,
+            radius_m=radius_m,
+            h3_resolution=h3_resolution,
+        )
+    except (ManifestValidationError, H3GridError, PointRadiusError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
 
 
 if __name__ == "__main__":

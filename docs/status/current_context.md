@@ -1,8 +1,8 @@
 # Current Context
 
-Latest completed phase: `phase_10_h3_geospatial_indexing`
+Latest completed phase: `phase_11_point_radius_signature`
 
-Current branch: `phase/10-h3-geospatial-indexing`
+Current branch: `phase/11-point-radius-public-sample-query`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
@@ -16,11 +16,13 @@ Phase 08 adds explicit multi-source public sample composition. A governed public
 
 Phase 09 adds a file-backed `city_open_data` source family for local municipal GeoJSON, CSV, and JSON files. It supports traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, civic infrastructure, and unknown public assets as public metadata coverage proxies only.
 
-Current phase: `phase_10_h3_geospatial_indexing` is complete as a spatial indexing scaffold.
+Current phase: `phase_11_point_radius_signature` is complete as a file-backed point-radius public-sample query scaffold.
 
 Phase 10 adds H3 cell assignment and cell-level feature summaries for file-backed public sample observations. It is spatial aggregation only. It does not implement point-radius scoring, map UI, Bayesian modeling, factor graphs, knowledge graph logic, live fetching, or real surveillance coverage claims.
 
-Next recommended phase after Phase 10: plan point-radius analysis only after explicit scope approval, using H3 cell summaries as optional spatial context rather than cell-level UTS scores.
+Phase 11 adds point-radius queries over H3-indexed file-backed public sample observations. It filters coordinate-bearing local observations by latitude, longitude, and radius using haversine distance, aggregates selected observations into local scoring features, and reuses coverage-aware UTS/VANGUARD scoring. Non-spatial observations are preserved as context and do not inflate local scores.
+
+Next recommended phase after Phase 11: plan map layer or reporting work only after explicit scope approval. Do not add live lookups, cell-level UTS scoring, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic without updated scope.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -149,3 +151,13 @@ Scope: assign coordinate-bearing file-backed public sample observations to H3 ce
 H3 indexing supports OSM/Overture-style GeoJSON features, GTFS stops with stop coordinates, and city open data GeoJSON/CSV/JSON records with coordinates. Polygon and line geometry use centroid approximation. H3 resolution is configurable and validated from 0 through 15.
 
 Out of scope: point-radius scoring, map file generation, dynamic map UI, cell-level UTS scoring, Bayesian modeling, factor graphs, knowledge graph logic, live fetching, protected scraping, personal data, sensitive locations, and surveillance coverage claims.
+
+## 2026-05-06 Phase 11 Point-Radius Public-Sample Query
+
+Phase 11 started and completed on `phase/11-point-radius-public-sample-query`.
+
+Scope: query already-imported, manifest-governed public samples by latitude, longitude, radius, and H3 resolution; select coordinate-bearing observations within radius; preserve non-spatial observations as context; aggregate selected local observations into scoring inputs; and run coverage-aware UTS/VANGUARD scoring.
+
+Point-radius output includes query point, radius, sample layout type, source families present, nearby observation count, non-spatial context count, selected feature summary, all six UTS vectors, VANGUARD factor breakdowns, confidence, coverage assessment, source-family coverage, feature-family coverage, data gaps, limitations, provenance, and no coverage claim.
+
+Out of scope: live data lookup, live geocoding, API fetching, protected scraping, personal data, non-public data, map UI, cell-level UTS scoring, Bayesian modeling, factor graphs, knowledge graph logic, surveillance coverage claims, operational status claims, and targeting workflows.

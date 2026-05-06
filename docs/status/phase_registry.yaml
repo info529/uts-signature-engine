@@ -269,16 +269,22 @@ phases:
       - phase_09_city_open_data_adapter
     public_repo_review_required: true
   phase_11_point_radius_signature:
-    status: pending
+    status: complete
     objective: Add point-radius input handling and exposure scoring for local analysis areas after H3 spatial aggregation is available.
+    completion_note: Phase 11 is closed as a file-backed point-radius public-sample query path. It does not implement live lookup, map UI, or cell-level UTS scoring.
     entry_criteria:
       - Phase 10 complete.
     exit_criteria:
       - Point-radius scoring implemented with governed public-source or test-fixture inputs.
-      - No live geocoding or protected scraping required.
+      - Query validates latitude, longitude, radius, and H3 resolution.
+      - Coordinate-bearing observations within radius are selected by transparent distance calculation.
+      - Non-spatial observations are preserved as context and excluded from local scoring.
+      - Output includes all six UTS vectors, VANGUARD factor breakdown, confidence, coverage summaries, data gaps, limitations, provenance, and no coverage claim.
+      - No live geocoding, live fetching, protected scraping, map UI, cell-level UTS scoring, or surveillance coverage claims are added.
     key_outputs:
-      - Point-radius scorer
-      - Analysis area schema
+      - Point-radius query module
+      - Point-radius schemas
+      - Public-sample point-radius CLI command
       - Tests
     tests_required:
       - pytest
@@ -289,7 +295,7 @@ phases:
     public_repo_review_required: true
   phase_12_knowledge_graph_explanations:
     status: pending
-    objective: Add graph-backed explanation structures for vector and factor drivers.
+    objective: Add graph-backed explanation structures for vector and factor drivers or explicitly scoped map/reporting work if approved first.
     entry_criteria:
       - Phase 11 complete.
     exit_criteria:

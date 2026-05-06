@@ -77,9 +77,19 @@
 - Produce cell summaries with feature names, counts, source families, provenance references, data gaps, and limitations.
 - Do not compute point-radius scores, cell-level UTS scores, map artifacts, dynamic UI, Bayesian models, factor graphs, or knowledge graph logic in this phase.
 
+## Phase 11
+
+- Complete. Added point-radius query and scoring over governed file-backed public sample observations.
+- Select coordinate-bearing observations within a user-provided latitude, longitude, and radius.
+- Use transparent haversine distance calculation.
+- Preserve non-spatial observations as context only; do not use them to inflate local scores.
+- Reuse coverage-aware UTS/VANGUARD scoring for selected local observations.
+- Report source-family coverage, feature-family coverage, data gaps, limitations, provenance, and no coverage claim.
+- Do not add live geocoding, live fetching, protected scraping, map UI, cell-level UTS scoring, Bayesian models, factor graphs, or knowledge graph logic.
+
 ## Later Phases
 
-- Add point-radius analysis areas after city open data adapter support is tested, and point-radius scope is approved.
+- Add map/reporting layers only after explicit scope approval and with public-safe examples.
 - Add knowledge graph explanations.
 - Add Bayesian or factor graph uncertainty after weighted scoring is validated.
 - Add UI dashboard only after backend outputs stabilize.
