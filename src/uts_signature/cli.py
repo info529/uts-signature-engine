@@ -8,7 +8,11 @@ from typing import Annotated
 
 import typer
 
-from uts_signature.public_city_signature import extract_public_sample_features, score_public_sample
+from uts_signature.public_city_signature import (
+    extract_public_sample_features,
+    inspect_public_sample_layout,
+    score_public_sample,
+)
 from uts_signature.scoring import DEPRECATED_PROFILE_ALIASES, score_city_signature, score_signature
 from uts_signature.sources.checksums import compute_raw_file_checksums
 from uts_signature.sources.gtfs_adapter import GTFSValidationError, is_gtfs_path, validate_gtfs_feed
@@ -167,6 +171,19 @@ def public_sample_extract_features(
     """Extract features from a local public sample without network access."""
     try:
         payload = extract_public_sample_features(sample_path)
+    except (ManifestValidationError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@public_sample_app.command("inspect")
+def public_sample_inspect(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Inspect a single-source or multi-source public sample without network access."""
+    try:
+        payload = inspect_public_sample_layout(sample_path)
     except (ManifestValidationError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     typer.echo(json.dumps(payload, indent=2 if pretty else None))

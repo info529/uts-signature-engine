@@ -6,12 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from uts_signature.confidence import confidence_for_public_sample
-from uts_signature.feature_engineering import (
-    EXPECTED_PUBLIC_SAMPLE_FEATURES,
-    ExtractedFeature,
-    extract_gtfs_city_features,
-    extract_osm_overture_city_features,
-)
+from uts_signature.feature_engineering import ExtractedFeature
 from uts_signature.schemas import (
     CityFeature,
     CityFeatureSet,
@@ -22,16 +17,13 @@ from uts_signature.schemas import (
     SourceFamilyCoverage,
 )
 from uts_signature.scoring import score_city_feature_set
-from uts_signature.sources.gtfs_adapter import (
-    GTFSFeedSummary,
-    is_gtfs_path,
-    load_gtfs_feed,
+from uts_signature.sources.composition import (
+    ComposedPublicSample,
+    compose_public_sample,
+    composed_source_provenance,
+    inspect_public_sample,
 )
-from uts_signature.sources.import_workflow import build_import_report
-from uts_signature.sources.manifest import manifest_metadata
-from uts_signature.sources.osm_overture_adapter import load_osm_overture_features
 from uts_signature.sources.provenance import provenance_summary
-from uts_signature.sources.public_sample_loader import load_public_sample
 
 FEATURE_TO_SCORE_INPUT: dict[str, tuple[str, str, str]] = {
     "building_density": (
@@ -185,6 +177,8 @@ def _assess_public_sample_coverage(
     source_families: list[str],
     geographic_scope: str,
 ) -> tuple[CoverageAssessment, SourceFamilyCoverage, FeatureFamilyCoverage]:
+    from uts_signature.feature_engineering import EXPECTED_PUBLIC_SAMPLE_FEATURES
+
     observed_families = sorted({feature.feature_name for feature in extracted})
     expected_families = list(EXPECTED_PUBLIC_SAMPLE_FEATURES)
     missing_families = sorted(set(expected_families) - set(observed_families))
@@ -238,36 +232,7 @@ def _assess_public_sample_coverage(
     return assessment, source_coverage, feature_coverage
 
 
-def _split_raw_files(raw_files: tuple[Path, ...]) -> tuple[tuple[Path, ...], tuple[Path, ...]]:
-    osm_files: list[Path] = []
-    gtfs_files: list[Path] = []
-    for raw_file in raw_files:
-        if is_gtfs_path(raw_file):
-            gtfs_files.append(raw_file)
-        else:
-            osm_files.append(raw_file)
-    return tuple(osm_files), tuple(gtfs_files)
-
-
-def _load_source_features(
-    raw_files: tuple[Path, ...],
-    source_id: str,
-) -> tuple[list[Any], list[GTFSFeedSummary], list[str]]:
-    osm_files, gtfs_files = _split_raw_files(raw_files)
-    source_features = load_osm_overture_features(osm_files) if osm_files else []
-    gtfs_summaries = [
-        load_gtfs_feed(gtfs_file, source_id=source_id)
-        for gtfs_file in gtfs_files
-    ]
-    source_families: list[str] = []
-    if source_features:
-        source_families.append("geospatial_basemap")
-    if gtfs_summaries:
-        source_families.append("public_transit")
-    return source_features, gtfs_summaries, source_families
-
-
-def _gtfs_validation_payload(summaries: list[GTFSFeedSummary]) -> list[dict[str, Any]]:
+def _gtfs_validation_payload(composed: ComposedPublicSample) -> list[dict[str, Any]]:
     return [
         {
             "valid": True,
@@ -283,7 +248,7 @@ def _gtfs_validation_payload(summaries: list[GTFSFeedSummary]) -> list[dict[str,
             "transfer_proxy_count": summary.transfer_proxy_count,
             "not_live_fetched": True,
         }
-        for summary in summaries
+        for summary in composed.gtfs_summaries
     ]
 
 
@@ -382,72 +347,49 @@ def _city_features_from_extracted(features: list[ExtractedFeature]) -> list[City
 
 def extract_public_sample_features(sample_path: Path) -> dict[str, Any]:
     """Validate and extract local public-sample features."""
-    sample = load_public_sample(sample_path)
-    source_features, gtfs_summaries, source_families = _load_source_features(
-        sample.raw_files,
-        source_id=sample.manifest.source_id,
-    )
-    extracted, data_gaps = extract_osm_overture_city_features(
-        source_features,
-        source_id=sample.manifest.source_id,
-    ) if source_features else ([], [])
-    gtfs_observations = [
-        observation
-        for summary in gtfs_summaries
-        for observation in summary.feature_observations
-    ]
-    gtfs_extracted, gtfs_gaps = extract_gtfs_city_features(
-        gtfs_observations,
-        source_id=sample.manifest.source_id,
-    )
-    extracted.extend(gtfs_extracted)
-    data_gaps.extend(gtfs_gaps)
+    composed = compose_public_sample(sample_path)
     return {
-        "source_manifest": manifest_metadata(sample.manifest),
-        "extracted_features": [feature.__dict__ for feature in extracted],
-        "source_families_present": source_families,
-        "gtfs_validation": _gtfs_validation_payload(gtfs_summaries),
-        "data_gaps": [gap.model_dump() for gap in data_gaps],
+        "sample_layout_type": composed.layout_type,
+        "sample_manifest": composed.sample_manifest,
+        "source_manifests": [
+            source.manifest.model_dump() for source in composed.sources
+        ],
+        "source_manifest": composed.sources[0].manifest.model_dump(),
+        "source_feature_observations": [
+            feature.__dict__ for feature in composed.extracted_features
+        ],
+        "extracted_features": [
+            feature.__dict__ for feature in composed.aggregated_features
+        ],
+        "aggregation_warnings": list(composed.aggregation_warnings),
+        "source_families_present": list(composed.source_families_present),
+        "source_families_missing": list(composed.source_families_missing),
+        "gtfs_validation": _gtfs_validation_payload(composed),
+        "data_gaps": [gap.model_dump() for gap in composed.data_gaps],
         "not_live_fetched": True,
     }
 
 
 def score_public_sample(sample_path: Path) -> dict[str, Any]:
     """Score a validated local public sample with provenance and data gaps."""
-    sample = load_public_sample(sample_path)
-    import_report = build_import_report(sample_path)
-    source_features, gtfs_summaries, source_families = _load_source_features(
-        sample.raw_files,
-        source_id=sample.manifest.source_id,
-    )
-    extracted, feature_gaps = extract_osm_overture_city_features(
-        source_features,
-        source_id=sample.manifest.source_id,
-    ) if source_features else ([], [])
-    gtfs_observations = [
-        observation
-        for summary in gtfs_summaries
-        for observation in summary.feature_observations
-    ]
-    gtfs_extracted, gtfs_gaps = extract_gtfs_city_features(
-        gtfs_observations,
-        source_id=sample.manifest.source_id,
-    )
-    extracted.extend(gtfs_extracted)
-    feature_gaps.extend(gtfs_gaps)
+    composed = compose_public_sample(sample_path)
+    primary_manifest = composed.sources[0].manifest
+    manifest_valid = all(source.import_report.manifest_valid for source in composed.sources)
+    checksum_valid = all(not source.import_report.checksum_errors for source in composed.sources)
     city_feature_set = CityFeatureSet(
         profile_id=sample_path.name,
-        display_name=f"Public sample: {sample.manifest.source_name}",
+        display_name=(
+            f"Public sample: "
+            f"{composed.sample_manifest.get('sample_id', sample_path.name)}"
+        ),
         source_type="public_sample_file_backed",
         fixture_only=False,
         not_representative=True,
         provenance=(
-            f"{sample.manifest.source_id}; retrieval_method="
-            f"{sample.manifest.retrieval_method}; retrieval_date="
-            f"{sample.manifest.retrieval_date}; source_families="
-            f"{','.join(source_families)}"
+            f"{sample_path.name}; layout={composed.layout_type}; source_families="
+            f"{','.join(composed.source_families_present)}"
         ),
-        features=_city_features_from_extracted(extracted),
+        features=_city_features_from_extracted(list(composed.aggregated_features)),
     )
     signature = score_city_feature_set(
         feature_set=city_feature_set,
@@ -455,22 +397,24 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
         data_status="public_sample_file_backed",
         not_for_model_validation=True,
     )
-    combined_gaps: list[DataGap] = [*feature_gaps, *signature.data_gaps]
+    combined_gaps: list[DataGap] = [*composed.data_gaps, *signature.data_gaps]
     coverage, source_coverage, feature_coverage = _assess_public_sample_coverage(
-        extracted=extracted,
-        feature_gaps=feature_gaps,
-        source_families=source_families or [sample.manifest.source_family],
-        geographic_scope=sample.manifest.geographic_scope,
+        extracted=list(composed.aggregated_features),
+        feature_gaps=list(composed.data_gaps),
+        source_families=list(composed.source_families_present),
+        geographic_scope=str(
+            composed.sample_manifest.get("geographic_scope")
+            or primary_manifest.geographic_scope
+        ),
     )
     adjusted_vectors = _coverage_adjusted_vectors(
         signature.vectors,
         coverage=coverage,
         data_gaps=combined_gaps,
     )
-    checksum_valid = not import_report.checksum_errors
     public_confidence = confidence_for_public_sample(
         base_confidence=signature.confidence,
-        manifest_valid=import_report.manifest_valid,
+        manifest_valid=manifest_valid,
         checksum_valid=checksum_valid,
         coverage_confidence_cap=coverage.coverage_confidence_cap,
         feature_coverage_ratio=feature_coverage.coverage_ratio,
@@ -484,7 +428,7 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
         "base_confidence": signature.confidence,
         "final_confidence": public_confidence,
         "coverage_confidence_cap": coverage.coverage_confidence_cap,
-        "manifest_valid": import_report.manifest_valid,
+        "manifest_valid": manifest_valid,
         "checksum_valid": checksum_valid,
         "reason": (
             "Manifest and checksum validity improve data integrity confidence, but "
@@ -494,15 +438,34 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
     }
     payload["fixture_only"] = city_feature_set.fixture_only
     payload["not_representative"] = city_feature_set.not_representative
-    payload["source_manifest"] = manifest_metadata(sample.manifest)
+    payload["sample_layout_type"] = composed.layout_type
+    payload["sample_manifest"] = composed.sample_manifest
+    payload["source_manifests"] = [
+        source.manifest.model_dump() for source in composed.sources
+    ]
+    payload["source_manifest"] = primary_manifest.model_dump()
     payload["checksum_status"] = {
-        "manifest_valid": import_report.manifest_valid,
-        "checksum_errors": list(import_report.checksum_errors),
-        "raw_file_checksums": import_report.raw_file_checksums,
+        "manifest_valid": manifest_valid,
+        "checksum_errors": [
+            error
+            for source in composed.sources
+            for error in source.import_report.checksum_errors
+        ],
+        "raw_file_checksums_by_source": {
+            source.manifest.source_family: source.import_report.raw_file_checksums
+            for source in composed.sources
+        },
     }
-    payload["extracted_features"] = [feature.__dict__ for feature in extracted]
-    payload["source_families_present"] = source_families
-    payload["gtfs_validation"] = _gtfs_validation_payload(gtfs_summaries)
+    payload["source_feature_observations"] = [
+        feature.__dict__ for feature in composed.extracted_features
+    ]
+    payload["extracted_features"] = [
+        feature.__dict__ for feature in composed.aggregated_features
+    ]
+    payload["aggregation_warnings"] = list(composed.aggregation_warnings)
+    payload["source_families_present"] = list(composed.source_families_present)
+    payload["source_families_missing"] = list(composed.source_families_missing)
+    payload["gtfs_validation"] = _gtfs_validation_payload(composed)
     payload["coverage_assessment"] = coverage.model_dump()
     payload["source_family_coverage"] = source_coverage.model_dump()
     payload["feature_family_coverage"] = feature_coverage.model_dump()
@@ -516,17 +479,30 @@ def score_public_sample(sample_path: Path) -> dict[str, Any]:
         for vector, vector_payload in adjusted_vectors.items()
     }
     payload["data_gaps"] = [gap.model_dump() for gap in combined_gaps]
+    source_provenance_by_family = composed_source_provenance(composed)
     payload["provenance"] = {
         "sample_path": sample_path.as_posix(),
-        "raw_files": [path.relative_to(sample_path).as_posix() for path in sample.raw_files],
-        "source": provenance_summary(sample.manifest),
+        "layout_type": composed.layout_type,
+        "sample_manifest": composed.sample_manifest,
+        "sources": source_provenance_by_family,
+        "raw_files": [
+            path.relative_to(source.source_path).as_posix()
+            for source in composed.sources
+            for path in source.raw_files
+        ],
+        "source": provenance_summary(primary_manifest),
         "not_live_fetched": True,
         "coverage_note": (
             "Local public-sample file-backed run. Missing source feature families are "
             "reported as data gaps and are not treated as zero exposure."
         ),
-        "source_families_present": source_families,
+        "source_families_present": list(composed.source_families_present),
         "coverage_claim": "none",
     }
     payload["not_live_fetched"] = True
     return payload
+
+
+def inspect_public_sample_layout(sample_path: Path) -> dict[str, Any]:
+    """Inspect local public-sample layout and source governance readiness."""
+    return inspect_public_sample(sample_path)

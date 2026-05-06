@@ -46,3 +46,9 @@
 - public_transit: Source family for reviewed file-backed GTFS static feeds.
 - public_static_feed: Source type for local GTFS static feeds loaded from a directory or `.zip` without network calls.
 - gtfs_validation: Public-sample output block describing local GTFS validation status and aggregate counts.
+- SampleManifest: Top-level multi-source public-sample manifest that describes the combined sample, source families included, geographic scope, and limitations.
+- ComposedPublicSample: Validated single-source or multi-source public sample with per-source manifests, import reports, raw files, feature observations, aggregated scoring features, source-family coverage, and data gaps.
+- source_feature_observations: Source-specific extracted observations preserved before aggregation.
+- aggregation_warnings: Explicit notes for duplicate or conflicting feature names and the aggregation rule used.
+- sample_layout_type: Public-sample layout marker, either `single_source` or `multi_source`.
+- multi_source: Public-sample layout where each source family has its own manifest and raw directory under `sources/`.

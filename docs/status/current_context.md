@@ -1,8 +1,8 @@
 # Current Context
 
-Latest completed phase: `phase_07_gtfs_source_family_adapter`
+Latest completed phase: `phase_08_multi_source_public_sample_composition`
 
-Current branch: `phase/07-gtfs-source-family-adapter`
+Current branch: `phase/08-multi-source-public-sample-composition`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
@@ -12,7 +12,9 @@ Phase 06 adds coverage-aware scoring and confidence dampening for file-backed pu
 
 Phase 07 adds file-backed GTFS static feed support as the `public_transit` source family. GTFS can improve source-family coverage when a manifest-controlled local feed is present, but it remains schedule and stop structure only and does not imply complete UTS observability.
 
-Next recommended phase after Phase 07: plan point-radius analysis only after explicit scope approval. Do not start point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic as part of GTFS source-family work.
+Phase 08 adds explicit multi-source public sample composition. A governed public sample can now contain a top-level `sample_manifest.yaml` plus separate `sources/<source_family>/source_manifest.yaml`, `raw/`, and `processed/` directories. Composition validates each source manifest, routes OSM/Overture and GTFS inputs to the correct file-backed adapter, preserves per-source provenance and import reports, aggregates duplicate feature observations with documented warnings, and reports source-family coverage, feature-family coverage, data gaps, and RADR/fusion dampening.
+
+Next recommended phase after Phase 08: plan point-radius analysis only after explicit scope approval. Do not start point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic as part of multi-source composition work.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -115,3 +117,11 @@ Phase 07 adds a file-backed GTFS static feed adapter for local directories and `
 No real GTFS raw feed was committed because feed license and redistribution terms vary by agency and require feed-specific review. A template directory exists under `data/public_samples/_TEMPLATE_gtfs_public_transit_sample/`, and tests use clearly labeled fixture-only GTFS data under `tests/fixtures/gtfs_minimal/`.
 
 Public-sample extraction and scoring now detect GTFS source-family presence, report GTFS validation status, include GTFS-derived features, update source-family coverage, and preserve provenance. GTFS supports public transit schedule/context coverage only; it does not provide rider data, personal data, payment data, realtime movement, or surveillance coverage.
+
+## 2026-05-06 Phase 08 Multi-Source Public Sample Composition
+
+Phase 08 makes multi-source composition explicit and auditable before additional adapters, point-radius scoring, H3, or UI work. The new composition layer supports both legacy `single_source` public samples and a `multi_source` layout with per-source-family manifests under `sources/`.
+
+The composition path validates raw-file declarations per source, builds per-source import reports, calls OSM/Overture or GTFS adapters by `source_family`, preserves source-specific observations, and emits aggregated scoring features with transparent rules. Missing source families remain data gaps. Duplicate or conflicting feature names are preserved in `source_feature_observations` and represented in scoring through documented aggregation warnings.
+
+The new `uts-signature public-sample inspect --sample-path <path> --pretty` command reports layout type, detected source families, source manifests, import-report summaries, undeclared and missing raw files, public-repo/license safety status, and score readiness. Test-only multi-source fixtures live under `tests/fixtures/public_samples/` and are marked not for model validation.

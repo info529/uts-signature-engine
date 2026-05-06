@@ -52,3 +52,11 @@ Missing public-source families and missing feature families are treated as unkno
 Phase 07 adds file-backed GTFS static feeds as a second public source family. GTFS contributes aggregate public transit schedule and stop-structure observations to travel, visual/physical context, and RADR/fusion coverage.
 
 GTFS improves source-family coverage when combined with OSM or Overture-style geospatial basemap data, but it still does not imply complete UTS observability. It does not contain rider identity, payment, account, device, or realtime movement records in this project. Missing GTFS files produce validation errors or data gaps.
+
+## Phase 08 Multi-Source Public Sample Composition
+
+Phase 08 composes multiple governed file-backed source families into one public-sample scoring input. The scoring engine still receives transparent bounded feature values; the composition layer adds auditable source-family provenance before scoring.
+
+Composition improves coverage when independent source families are present, but final scores remain coverage-adjusted. RADR/fusion is still dampened unless source-family diversity provides corroborating evidence across the public sample. A multi-source sample is not a claim of complete observability, citywide coverage, or real surveillance coverage.
+
+Duplicate feature names are handled with documented aggregation rules and warnings. Source-specific observations remain available in output provenance so aggregation does not hide conflicts or source limitations.

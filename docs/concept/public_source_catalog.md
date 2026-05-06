@@ -82,6 +82,14 @@ GTFS supports travel, visual/physical context, and RADR/fusion coverage through 
 
 Any committed real GTFS sample must have feed-specific license or terms review, attribution text, retrieval metadata, manifest declaration, checksum coverage, public-repo safety status, and redistribution notes. Until a feed license is reviewed, GTFS raw data should remain outside the repository.
 
+## Phase 08 Multi-Source Composition
+
+Phase 08 adds a composition layer for governed public samples that contain multiple source families. A top-level `sample_manifest.yaml` describes the combined sample, geographic scope, included source families, and limitations. Each source family still has its own `source_manifest.yaml`, `raw/`, and `processed/` directory under `sources/<source_family>/`.
+
+The initial supported multi-source families are OSM/Overture-style `geospatial_basemap` and file-backed GTFS `public_transit`. Composition is local-only: it validates manifests and raw-file declarations, calls the matching adapter for each source family, preserves per-source import reports and provenance, and merges observations into one scoring input.
+
+Multi-source corroboration improves source-family coverage accounting, but it does not imply complete observability or real surveillance coverage. Missing source families remain data gaps. Real GTFS feeds remain deferred until feed-specific license, attribution, checksum, redistribution, and public-repo safety review are complete.
+
 ## Source Governance Notes
 
 Sources marked `requires_legal_or_license_review` or `public_repo_safe: requires_review` are not approved for repository data inclusion. They are only candidates for future review.

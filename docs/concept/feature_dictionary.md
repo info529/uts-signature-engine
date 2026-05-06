@@ -87,6 +87,18 @@ Likely factors: `activity_pattern`, `geospatial_context`, `architecture_fusion_m
 
 ## Exclusions
 
+## Phase 08 Aggregation Rules
+
+Multi-source composition preserves every source-specific feature observation in output provenance before creating the bounded scoring input.
+
+- Count-like observations are summed only when units are compatible and the source families measure distinct things.
+- Indicator observations use max so any reviewed source can indicate presence without hidden weighting.
+- Density observations remain source-specific unless a compatible area denominator is available; current scoring uses a documented bounded max rather than inventing a combined denominator.
+- Conflicting duplicate feature names preserve both observations and emit an aggregation warning.
+- Missing source families create data gaps and coverage dampening, not zero exposure evidence.
+
+No ML, Bayesian weighting, factor graphs, or hidden source weighting are used in Phase 08.
+
 The following are not valid baseline UTS features for this public repository:
 
 - personal records

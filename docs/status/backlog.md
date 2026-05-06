@@ -50,9 +50,18 @@
 - Keep fixture GTFS data under `tests/fixtures/` as test-only, not model evidence.
 - Treat missing GTFS files as validation errors and missing optional GTFS-derived evidence as data gaps.
 
+## Phase 08
+
+- Complete. Added explicit multi-source public sample composition with `sample_manifest.yaml` and per-source-family manifests under `sources/`.
+- Single-source public samples remain backward compatible.
+- Composition validates raw-file declarations per source, preserves import reports and provenance, and routes OSM/Overture and GTFS source families to file-backed adapters.
+- Duplicate or conflicting feature names preserve source-specific observations and emit aggregation warnings.
+- Source-family coverage improves when OSM/Overture and GTFS are both present, but missing families remain data gaps and RADR/fusion remains dampened without sufficient corroboration.
+- Test-only multi-source fixtures live under `tests/fixtures/` and are not model evidence.
+
 ## Later Phases
 
-- Add point-radius analysis areas after real public-source import governance and coverage-aware scoring are tested, and point-radius scope is approved.
+- Add point-radius analysis areas after multi-source composition is tested, and point-radius scope is approved.
 - Add H3 spatial aggregation.
 - Add knowledge graph explanations.
 - Add Bayesian or factor graph uncertainty after weighted scoring is validated.

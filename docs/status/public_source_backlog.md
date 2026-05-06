@@ -46,6 +46,14 @@
 - Template added: `data/public_samples/_TEMPLATE_gtfs_public_transit_sample/`.
 - License/terms blocker: before committing any real GTFS feed, confirm public-repo redistribution, attribution requirements, source URL, retrieval metadata, raw-file checksums, and limitations in `source_manifest.yaml`.
 
+## Phase 08 Multi-Source Composition
+
+- Complete. Added explicit composition for public samples with multiple governed source families.
+- Complete. Added `public-sample inspect` for layout type, detected source families, per-source import reports, undeclared and missing raw files, license/public-repo safety status, and score readiness.
+- Complete. Composition preserves source-specific observations and provenance while creating bounded aggregated scoring features with documented warnings.
+- Complete. OSM/Overture and GTFS can be combined from file-backed manifests without live fetching.
+- Remaining work: add real GTFS only after feed-specific license and redistribution review; add future source families only after source-specific governance review.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.

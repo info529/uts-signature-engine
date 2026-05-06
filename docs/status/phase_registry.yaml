@@ -191,11 +191,37 @@ phases:
     dependencies:
       - phase_06_coverage_aware_scoring
     public_repo_review_required: true
-  phase_08_point_radius_signature:
-    status: pending
-    objective: Add point-radius input handling and exposure scoring for local analysis areas after GTFS source-family support is implemented.
+  phase_08_multi_source_public_sample_composition:
+    status: complete
+    objective: Add explicit governed multi-source public sample composition for OSM/Overture and GTFS source-family manifests before adding more adapters or spatial indexing.
     entry_criteria:
       - Phase 07 complete.
+    exit_criteria:
+      - Single-source public sample layout remains backward compatible.
+      - Multi-source samples can contain per-source manifests and raw subdirectories.
+      - Composition validates each source-family manifest and declared raw files.
+      - OSM/Overture and GTFS adapters are routed by source family without live fetching.
+      - Feature observations are merged with provenance and explicit aggregation warnings.
+      - Source-family coverage, feature-family coverage, data gaps, and RADR/fusion dampening reflect source diversity.
+      - Synthetic/test fixtures remain quarantined under tests/fixtures and are not model evidence.
+    key_outputs:
+      - Multi-source composition module
+      - Public-sample inspect command
+      - Multi-source fixture-only tests
+      - Documentation for source-family manifests and aggregation rules
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_07_gtfs_source_family_adapter
+    public_repo_review_required: true
+  phase_09_point_radius_signature:
+    status: pending
+    objective: Add point-radius input handling and exposure scoring for local analysis areas after multi-source composition is explicit.
+    entry_criteria:
+      - Phase 08 complete.
     exit_criteria:
       - Point-radius scoring implemented with governed public-source or test-fixture inputs.
       - No live geocoding or protected scraping required.
@@ -208,9 +234,9 @@ phases:
       - ruff check .
     owner_agent: geo_data_engineer
     dependencies:
-      - phase_07_gtfs_source_family_adapter
+      - phase_08_multi_source_public_sample_composition
     public_repo_review_required: true
-  phase_09_h3_map_layer:
+  phase_10_h3_map_layer:
     status: pending
     objective: Add H3-ready spatial aggregation layer for public-safe map outputs.
     entry_criteria:
@@ -226,9 +252,9 @@ phases:
       - ruff check .
     owner_agent: geo_data_engineer
     dependencies:
-      - phase_08_point_radius_signature
+      - phase_09_point_radius_signature
     public_repo_review_required: true
-  phase_10_knowledge_graph_explanations:
+  phase_11_knowledge_graph_explanations:
     status: pending
     objective: Add graph-backed explanation structures for vector and factor drivers.
     entry_criteria:
@@ -244,9 +270,9 @@ phases:
       - ruff check .
     owner_agent: graph_engineer
     dependencies:
-      - phase_09_h3_map_layer
+      - phase_10_h3_map_layer
     public_repo_review_required: true
-  phase_11_probabilistic_modeling:
+  phase_12_probabilistic_modeling:
     status: pending
     objective: Add Bayesian or factor graph uncertainty modeling after transparent weighted scoring is validated.
     entry_criteria:
@@ -263,9 +289,9 @@ phases:
       - ruff check .
     owner_agent: model_engineer
     dependencies:
-      - phase_10_knowledge_graph_explanations
+      - phase_11_knowledge_graph_explanations
     public_repo_review_required: true
-  phase_12_ui_dashboard:
+  phase_13_ui_dashboard:
     status: pending
     objective: Build a dashboard for signatures, vector-factor matrices, drivers, confidence, and data gaps.
     entry_criteria:
@@ -281,5 +307,5 @@ phases:
       - UI checks when UI framework is introduced
     owner_agent: ui_engineer
     dependencies:
-      - phase_11_probabilistic_modeling
+      - phase_12_probabilistic_modeling
     public_repo_review_required: true

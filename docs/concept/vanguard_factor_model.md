@@ -43,3 +43,9 @@ RADR/fusion must not be interpreted as strong correlation from a single public g
 GTFS static feeds support a narrow public-transit evidence family. Stop counts and feed completeness inform geospatial context; route counts and transfer proxies inform networks/infrastructure; trip counts inform activity pattern; calendar or calendar-dates presence informs retention/resolution of schedule structure.
 
 These factors explain public transit structure only. They do not claim rider tracking, account linkage, realtime observability, or surveillance coverage.
+
+## Multi-Source Corroboration
+
+Phase 08 uses source-family diversity as coverage context for VANGUARD factor scoring. OSM/Overture and GTFS can support overlapping travel and geospatial-context factors, but corroboration remains bounded by manifest validity, feature-family coverage, source-family coverage, and documented limitations.
+
+RADR/fusion requires source-family diversity before final scores or confidence can rise. A single source family can still contribute raw observed factor evidence, but it is not enough to imply mature fusion, complete observability, or real coverage.
