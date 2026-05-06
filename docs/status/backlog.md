@@ -23,15 +23,45 @@
 
 ## Phase 04
 
-- Implement real public-source import workflow for externally downloaded OSM/Overture-style files.
-- Require source manifest fields for attribution, license, retrieval, redistribution, checksums, public-repo safety, and limitations.
-- Keep live fetching disabled.
-- Do not add real city data until provenance and license review are complete.
-- Next expansion should add a first real public sample through this workflow or a city open data adapter using the same governance controls.
+- Complete. Real public-source import workflow exists for externally downloaded OSM/Overture-style files.
+- Source manifests require attribution, license, retrieval, redistribution, checksums, public-repo safety, and limitations.
+- Live fetching remains disabled.
+
+## Phase 05
+
+- Complete. Added `data/public_samples/osm_portland_me_monument_square/` as the first license-reviewed real public geospatial sample.
+- Preserve OpenStreetMap attribution and ODbL notes in sample manifests and derived outputs.
+- Keep the sample explicitly small, incomplete, low-confidence, and unsuitable for city comparison or model calibration.
+- Keep missing feature families as data gaps, not zero exposure.
+
+## Phase 06
+
+- Complete. Added coverage-aware scoring and confidence dampening for public geospatial samples.
+- Preserve `raw_observed_score` while reporting `coverage_adjusted_score` / `final_score`.
+- Damp final scores using feature-family coverage, source-family diversity, geographic scope limitations, manifest/checksum status, and data gaps.
+- Keep RADR/fusion especially sensitive to sparse cross-source coverage.
+- Keep missing source and feature families as uncertainty and data gaps, not low-exposure evidence.
+
+## Phase 07
+
+- Complete. Added file-backed GTFS static feed adapter for the `public_transit` source family.
+- Keep GTFS loading local-only from directories or `.zip` files declared by a manifest.
+- Defer real GTFS raw feed inclusion until feed-specific license, attribution, and redistribution terms are reviewed.
+- Keep fixture GTFS data under `tests/fixtures/` as test-only, not model evidence.
+- Treat missing GTFS files as validation errors and missing optional GTFS-derived evidence as data gaps.
+
+## Phase 08
+
+- Complete. Added explicit multi-source public sample composition with `sample_manifest.yaml` and per-source-family manifests under `sources/`.
+- Single-source public samples remain backward compatible.
+- Composition validates raw-file declarations per source, preserves import reports and provenance, and routes OSM/Overture and GTFS source families to file-backed adapters.
+- Duplicate or conflicting feature names preserve source-specific observations and emit aggregation warnings.
+- Source-family coverage improves when OSM/Overture and GTFS are both present, but missing families remain data gaps and RADR/fusion remains dampened without sufficient corroboration.
+- Test-only multi-source fixtures live under `tests/fixtures/` and are not model evidence.
 
 ## Later Phases
 
-- Add point-radius analysis areas after real public-source import governance is tested.
+- Add point-radius analysis areas after multi-source composition is tested, and point-radius scope is approved.
 - Add H3 spatial aggregation.
 - Add knowledge graph explanations.
 - Add Bayesian or factor graph uncertainty after weighted scoring is validated.

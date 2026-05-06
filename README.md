@@ -37,13 +37,17 @@ UTS vectors are exposure domains and final score outputs. VANGUARD factors are s
 - Phase 02: public-source catalog
 - Phase 03: file-backed OSM/Overture public sample adapter
 - Phase 04: real public-source import workflow
-- Phase 05: point-radius signature
-- Phase 06: H3 map layer
-- Phase 07: knowledge graph explanations
-- Phase 08: Bayesian / factor graph uncertainty
-- Phase 09: UI dashboard
+- Phase 05: first real public geospatial sample through the offline import workflow
+- Phase 06: coverage-aware scoring and confidence dampening
+- Phase 07: file-backed GTFS public transit source-family adapter
+- Phase 08: multi-source public sample composition
+- Phase 09: point-radius signature
+- Phase 10: H3 map layer
+- Phase 11: knowledge graph explanations
+- Phase 12: Bayesian / factor graph uncertainty
+- Phase 13: UI dashboard
 
-Current status: `phase_04_real_public_source_import_workflow` is active.
+Current status: `phase_08_multi_source_public_sample_composition` is complete on the Phase 08 branch.
 
 ## Quickstart
 
@@ -58,6 +62,10 @@ uts-signature sources validate-manifest --path data/public_samples/osm_overture_
 uts-signature sources import-report --sample-path data/public_samples/osm_overture_example --pretty
 uts-signature sources checksum --sample-path data/public_samples/osm_overture_example --pretty
 uts-signature public-sample score --sample-path data/public_samples/osm_overture_example --pretty
+uts-signature sources import-report --sample-path data/public_samples/osm_portland_me_monument_square --pretty
+uts-signature public-sample score --sample-path data/public_samples/osm_portland_me_monument_square --pretty
+uts-signature sources validate-gtfs --sample-path <manifest-controlled-gtfs-sample> --pretty
+uts-signature public-sample inspect --sample-path <single-or-multi-source-sample> --pretty
 ```
 
 The `city-score --fixture-profile` command is fixture mode only. It must not be used as a real city score, model calibration run, weight-tuning run, evidence claim, screenshot, validation result, or city comparison. Fixture outputs include `data_status: test_fixture_only` and `not_for_model_validation: true`.
@@ -66,7 +74,41 @@ The `public-sample` commands are local file-backed only. They validate a source 
 
 Phase 04 adds import-governance commands for real externally downloaded public OSM/Overture-style files. Use `uts-signature sources init-sample --sample-id <id>` to create a governed sample directory, then complete the manifest, run an import report, compute checksums, and add checksum declarations before feature extraction or scoring. These commands do not fetch live data and do not modify raw files after creation.
 
-Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 04 does not implement point-radius scoring, H3, or dynamic map UI.
+Phase 05 adds `data/public_samples/osm_portland_me_monument_square/`, the first real public geospatial sample. It is a tiny OpenStreetMap-derived GeoJSON extract for a neutral public area around Monument Square in Portland, Maine. The sample includes ODbL attribution, source/terms URLs, retrieval metadata, transformation notes, raw-file checksum coverage, limitations, and redistribution notes. It proves the offline path from public source manifest to checksum validation, feature extraction, scoring, and provenance-preserving output. It is not representative city evidence and does not describe actual observation coverage.
+
+Phase 06 separates observed feature intensity from final UTS scoring. Public-sample outputs now include `raw_observed_score`, `coverage_adjusted_score`, `final_score`, `dampening_factor`, `dampening_reason`, coverage assessment, source-family coverage, and feature-family coverage. A tiny single-source OSM sample can show high local density, but final vector scores are dampened by incomplete source-family coverage, missing feature families, geographic scope limitations, and data gaps. RADR/fusion is dampened further when cross-source corroboration is sparse.
+
+Phase 07 adds a file-backed GTFS static feed adapter for the `public_transit` source family. GTFS samples can be loaded only from local directories or `.zip` files governed by a valid source manifest; the adapter does not fetch feeds. GTFS contributes aggregate stop, route, trip, service-calendar, and transfer-proxy features for travel and public transit coverage. It does not ingest rider data, account data, payment data, device data, realtime vehicle positions, or personal data.
+
+Phase 08 adds explicit multi-source public sample composition. The legacy single-source layout remains supported:
+
+```text
+data/public_samples/<sample_id>/
+  source_manifest.yaml
+  raw/
+  processed/
+```
+
+A multi-source sample uses a top-level `sample_manifest.yaml` plus one governed manifest per source family:
+
+```text
+data/public_samples/<sample_id>/
+  sample_manifest.yaml
+  sources/
+    osm_overture/
+      source_manifest.yaml
+      raw/
+      processed/
+    gtfs/
+      source_manifest.yaml
+      raw/
+      processed/
+  processed/
+```
+
+Composition validates each source-family manifest, rejects undeclared raw files per source, routes OSM/Overture and GTFS files to the matching adapter, preserves per-source provenance and import reports, and emits source-specific observations alongside aggregated scoring features. Counts are summed only for compatible count-like observations, indicators use max, densities remain source-specific unless a compatible area denominator is available, and conflicts produce aggregation warnings. Missing source families are data gaps, not zero exposure. RADR/fusion remains dampened unless multiple source families provide corroborating evidence.
+
+Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 08 does not implement point-radius scoring, H3, or dynamic map UI.
 
 ## Codex-Only Workflow
 
@@ -79,3 +121,11 @@ Before meaningful work, Codex should read the project memory and governance file
 Test fixtures under `data/samples/test_fixtures/` are synthetic, fixture-only, and not representative of any real city or real surveillance environment. Synthetic data must not be used for model calibration, weight tuning, demos, evidence claims, screenshots, validation, or city comparisons. Real examples must come from public-source data with provenance, license, retrieval method, retrieval date, source URL, transformation notes, and limitations.
 
 The example under `data/public_samples/osm_overture_example/` is a public-sample format fixture. It is hand-curated and illustrative, not a real city extract or model evidence.
+
+The real sample under `data/public_samples/osm_portland_me_monument_square/` is also intentionally small and incomplete. Valid provenance and checksums do not make it representative, complete, high-confidence, or suitable for city comparisons. Missing feature families remain explicit data gaps.
+
+Observed feature intensity is not the same as final exposure. Missing public-source families and feature families are treated as uncertainty and data gaps, not evidence of low exposure. Coverage dampening prevents false precision and score saturation from small file-backed public samples.
+
+GTFS improves source-family coverage when combined with OSM or Overture-style data, but it still does not imply complete observability. Any committed real GTFS feed requires feed-specific license or terms review, attribution, manifest declarations, checksums, and redistribution notes.
+
+Multi-source corroboration improves coverage accounting because independent governed source families can support different feature families. It does not imply complete observability, real surveillance coverage, or high confidence by itself.

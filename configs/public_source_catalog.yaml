@@ -220,10 +220,10 @@ sources:
   - source_id: gtfs_public_transit_feeds
     source_name: GTFS Public Transit Feeds
     tier: 1
-    source_family: transportation_public_data
+    source_family: public_transit
     public_url: https://gtfs.org/
-    source_type: open_transit_schedule_standard
-    requires_api_key: unknown
+    source_type: public_static_feed
+    requires_api_key: false
     default_enabled: false
     license_or_terms_status: requires_review
     public_repo_safe: requires_review
@@ -233,20 +233,28 @@ sources:
     likely_uts_vectors_supported:
       - travel
       - visual_physical
+      - radr_fusion
     likely_vanguard_factors_supported:
       - activity_pattern
       - networks_infrastructure
       - geospatial_context
-      - devices_artifacts
+      - retention_resolution
     candidate_features:
+      - gtfs_stop_count
       - stop_density
+      - gtfs_route_count
       - route_density
+      - gtfs_trip_count
       - service_frequency_bins
+      - gtfs_service_days_present
       - transfer_hub_count
+      - gtfs_transfer_proxy_count
+      - gtfs_transit_coverage_indicator
     limitations:
       - Feed license varies by agency.
       - Schedule availability is not ridership or individual movement.
       - Realtime feeds may have additional terms.
+      - File-backed GTFS support must not fetch live data.
     phase_recommendation: phase_02_candidate
 
   - source_id: opensky_network

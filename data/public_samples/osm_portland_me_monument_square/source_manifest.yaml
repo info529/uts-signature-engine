@@ -1,0 +1,43 @@
+source_id: osm_portland_me_monument_square
+source_name: OpenStreetMap Portland ME Monument Square public extract
+source_family: geospatial_basemap
+public_url: https://www.openstreetmap.org/
+license_or_terms: OpenStreetMap data is open data licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation. Use requires OpenStreetMap attribution and clear notice that the data is available under ODbL.
+license_or_terms_status: known
+source_license_name: Open Data Commons Open Database License (ODbL) 1.0
+source_license_url: https://opendatacommons.org/licenses/odbl/1-0/
+source_terms_url: https://www.openstreetmap.org/copyright
+attribution_required: true
+attribution_text: Contains information from OpenStreetMap, which is made available under the Open Database License (ODbL).
+retrieval_method: External manual Overpass API query performed outside application code; transformed to GeoJSON before repository inclusion.
+retrieval_date: "2026-05-05"
+downloaded_by: Codex
+retrieval_tool: curl against https://overpass-api.de/api/interpreter, followed by jq conversion to GeoJSON with a whitelist of retained public tag keys.
+retrieval_query_or_area: >
+  Overpass QL bbox 43.6568,-70.2594,43.6584,-70.2569 around Portland,
+  Maine Monument Square. Queried public OSM elements matching coarse building,
+  crossing, traffic signal, bus stop, public transport platform, parking,
+  shop, office, tourism, and related public geospatial tags. Output used
+  out body geom and retained only adapter-relevant non-contact tag keys.
+geographic_scope: Small public downtown area around Monument Square, Portland, Maine, USA.
+source_type: public_geospatial_export
+public_repo_safe: "yes"
+personal_data_risk: low
+transformation_notes:
+  - Converted Overpass JSON output to GeoJSON FeatureCollection for the existing local file-backed adapter.
+  - Retained only osm_type, osm_id, amenity, public_transport, highway, railway, shop, building, office, tourism, internet_access, barrier, government, aeroway, harbour, and man_made where relevant.
+  - Dropped names, addresses, contact fields, websites, contributor metadata, timestamps, versions, user IDs, and changeset metadata.
+  - Stored the transformed GeoJSON file locally; no application code fetches or refreshes this sample.
+limitations:
+  - This is a tiny public map extract and is not representative of Portland, Maine or any broader city area.
+  - OpenStreetMap coverage and tagging vary by mapper, date, local practice, and source history.
+  - Missing feature families must be reported as data gaps rather than interpreted as absent exposure.
+  - The sample supports import-path validation only and does not describe actual observation systems or complete infrastructure.
+raw_files:
+  - raw/monument_square_public_osm.geojson
+raw_file_checksums:
+  raw/monument_square_public_osm.geojson: 7ea1c5fb0c0795e80480f15db1ebaf4bb85d364b28b18b2c0763211c7482eef0
+processed_outputs_allowed: false
+include_in_public_repo: true
+redistribution_notes: The included transformed GeoJSON is derived from OpenStreetMap data and is redistributed with OpenStreetMap attribution and ODbL notice. Downstream users must preserve required attribution and comply with ODbL obligations.
+derived_outputs_license_notes: Derived reports should preserve source attribution, identify OpenStreetMap as the source, and avoid implying completeness or real-world system coverage.

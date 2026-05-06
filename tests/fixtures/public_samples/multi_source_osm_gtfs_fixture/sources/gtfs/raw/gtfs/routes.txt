@@ -1,0 +1,3 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+R1,T,1,Fixture Route 1,3
+R2,T,2,Fixture Route 2,3

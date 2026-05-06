@@ -70,3 +70,21 @@ def test_sources_requiring_api_keys_are_not_mandatory_defaults() -> None:
         if source["requires_api_key"] is True:
             assert source["default_enabled"] is False
             assert source["source_id"] not in mandatory_sources
+
+
+def test_gtfs_catalog_entry_is_file_backed_public_transit() -> None:
+    gtfs = next(
+        source
+        for source in _catalog()["sources"]
+        if source["source_id"] == "gtfs_public_transit_feeds"
+    )
+
+    assert gtfs["source_family"] == "public_transit"
+    assert gtfs["source_type"] == "public_static_feed"
+    assert gtfs["requires_api_key"] is False
+    assert gtfs["license_or_terms_status"] == "requires_review"
+    assert gtfs["public_repo_safe"] == "requires_review"
+    assert gtfs["personal_data_risk"] == "low"
+    assert {"travel", "visual_physical", "radr_fusion"} <= set(
+        gtfs["likely_uts_vectors_supported"]
+    )

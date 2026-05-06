@@ -16,22 +16,38 @@ Read local OSM/Overture-style files with mandatory manifest validation. Missing 
 
 Support externally downloaded public geospatial files with source manifests, attribution fields, license fields, retrieval provenance, checksum validation, and import reports. Do not implement live fetching.
 
-## Phase 5: Point-Radius Model
+## Phase 5: First Real Public Geospatial Sample
+
+Add one small, license-reviewed real public geospatial sample through the offline import workflow. The sample must include manifest provenance, attribution, license or terms status, retrieval metadata, raw file checksums, limitations, redistribution notes, feature extraction, scoring, and provenance-preserving output.
+
+## Phase 6: Coverage-Aware Scoring
+
+Separate raw observed feature intensity from coverage-adjusted final public-sample scores. Damp final scores and confidence when source-family coverage, feature-family completeness, geographic scope, or data gaps are limited.
+
+## Phase 7: GTFS Source Family Adapter
+
+Add file-backed GTFS static feed support as a second public source family. Read only local manifest-governed GTFS directories or zip files; extract aggregate public transit schedule and stop-structure features without live fetching.
+
+## Phase 8: Multi-Source Public Sample Composition
+
+Compose multiple governed file-backed source families, starting with OSM/Overture and GTFS, into one auditable public-sample scoring input. Preserve per-source manifests, import reports, raw-file checks, feature observations, aggregation warnings, source-family coverage, feature-family coverage, and data gaps. Do not add live fetching, H3, point-radius scoring, probabilistic modeling, factor graphs, knowledge graphs, or map UI.
+
+## Phase 9: Point-Radius Model
 
 Add coordinate and radius inputs to estimate local exposure around an analysis area. Keep live geocoding and live API calls out until data source policies are approved.
 
-## Phase 6: H3 Map Layer
+## Phase 10: H3 Map Layer
 
 Add H3-ready spatial aggregation for public-safe map outputs and test-only fixtures or governed public-source samples.
 
-## Phase 7: Knowledge Graph Explanations
+## Phase 11: Knowledge Graph Explanations
 
 Represent relationships among features, vectors, factors, evidence sources, and explanations in a graph structure.
 
-## Phase 8: Bayesian / Factor Graph Uncertainty
+## Phase 12: Bayesian / Factor Graph Uncertainty
 
 Introduce probabilistic uncertainty only after weighted scoring is stable and documented.
 
-## Phase 9: UI Dashboard
+## Phase 13: UI Dashboard
 
 Build a dashboard for signature cards, radar charts, vector-by-factor matrices, top drivers, confidence, and data gaps.

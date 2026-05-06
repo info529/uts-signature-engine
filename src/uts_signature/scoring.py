@@ -107,10 +107,17 @@ def _primary_vector_score(
             feature_count=len(values),
             source_status=feature_set.source_type,
         )
+    raw_score = _weighted_average(factors)
     return VectorSignatureScore(
         vector=vector,
-        score=_weighted_average(factors),
+        score=raw_score,
+        raw_observed_score=raw_score,
+        coverage_adjusted_score=raw_score,
+        final_score=raw_score,
+        dampening_factor=1.0,
+        dampening_reason="No coverage dampening applied in fixture-weighted scoring.",
         factors=factors,
+        factor_breakdown=factors,
         drivers=vector_drivers(vector, [feature.model_dump() for feature in feature_set.features]),
     )
 
@@ -165,10 +172,17 @@ def _radr_vector_score(
             feature_count=feature_count,
             source_status=feature_set.source_type,
         )
+    raw_score = _weighted_average(factors)
     return VectorSignatureScore(
         vector="radr_fusion",
-        score=_weighted_average(factors),
+        score=raw_score,
+        raw_observed_score=raw_score,
+        coverage_adjusted_score=raw_score,
+        final_score=raw_score,
+        dampening_factor=1.0,
+        dampening_reason="No coverage dampening applied in fixture-weighted scoring.",
         factors=factors,
+        factor_breakdown=factors,
         drivers=vector_drivers(
             "radr_fusion",
             [feature.model_dump() for feature in feature_set.features],

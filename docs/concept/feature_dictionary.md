@@ -6,6 +6,8 @@ Phase 03 implements local file-backed extraction for OSM/Overture-style GeoJSON 
 
 Phase 04 does not add new feature families. It adds import governance for real externally downloaded public OSM/Overture-style files: manifests must declare raw files, source provenance, license and attribution details, and checksums before the Phase 03 feature extraction path is used. Missing imported feature families remain data gaps, not zero exposure.
 
+Phase 06 uses this dictionary as the expected feature-family list for coverage-aware public-sample scoring. Observed feature families contribute raw local intensity. Missing feature families create data gaps and dampen final scores; they are not treated as zero exposure evidence.
+
 ## Geospatial Basemap Features
 
 - `amenity_density_by_category`: Count or density of public OSM or Overture place categories in an analysis area.
@@ -24,6 +26,16 @@ Likely factors: `visibility`, `networks_infrastructure`, `geospatial_context`, `
 - `route_density`: Public transit route count or route length per area.
 - `service_frequency_bins`: Coarse scheduled service frequency categories.
 - `transfer_hub_count`: Count of public transit hubs or high-connectivity transfer nodes.
+- `gtfs_stop_count`: Count of stops in a local GTFS static feed.
+- `gtfs_stop_density`: GTFS stop density when area metadata is available.
+- `gtfs_route_count`: Count of routes in a local GTFS static feed.
+- `gtfs_trip_count`: Count of trips in a local GTFS static feed.
+- `gtfs_service_days_present`: Whether `calendar.txt` or `calendar_dates.txt` schedule structure is present.
+- `gtfs_transfer_proxy_count`: Count of repeated stop names or shared `parent_station` values as a transfer proxy.
+- `gtfs_transit_coverage_indicator`: Indicator that required GTFS route, stop, trip, and stop-time structures are present.
+- `route_network_density`: GTFS route-network intensity proxy.
+- `transit_service_intensity`: GTFS trip and service calendar intensity proxy.
+- `travel_network_observability_proxy`: Public transit schedule structure proxy for travel-network coverage.
 - `public_air_traffic_density`: Aggregated public aviation activity density, if terms permit.
 - `port_facility_presence`: Public port, ferry, cargo, or terminal presence.
 - `rail_station_proximity`: Presence of public rail station features in a local sample.
@@ -74,6 +86,18 @@ Likely vectors: `radr_fusion`, `online_activity_services`, `cyber_financial`, `t
 Likely factors: `activity_pattern`, `geospatial_context`, `architecture_fusion_maturity`.
 
 ## Exclusions
+
+## Phase 08 Aggregation Rules
+
+Multi-source composition preserves every source-specific feature observation in output provenance before creating the bounded scoring input.
+
+- Count-like observations are summed only when units are compatible and the source families measure distinct things.
+- Indicator observations use max so any reviewed source can indicate presence without hidden weighting.
+- Density observations remain source-specific unless a compatible area denominator is available; current scoring uses a documented bounded max rather than inventing a combined denominator.
+- Conflicting duplicate feature names preserve both observations and emit an aggregation warning.
+- Missing source families create data gaps and coverage dampening, not zero exposure evidence.
+
+No ML, Bayesian weighting, factor graphs, or hidden source weighting are used in Phase 08.
 
 The following are not valid baseline UTS features for this public repository:
 
