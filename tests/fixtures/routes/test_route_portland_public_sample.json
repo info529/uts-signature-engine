@@ -1,0 +1,8 @@
+{
+  "route_id": "test_route_portland_public_sample",
+  "route_name": "Test route through Portland public sample observations",
+  "points": [
+    {"lat": 43.6571, "lon": -70.2592},
+    {"lat": 43.6582, "lon": -70.2571}
+  ]
+}

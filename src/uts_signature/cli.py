@@ -16,6 +16,7 @@ from uts_signature.public_city_signature import (
     inspect_public_sample_layout,
     score_public_sample,
 )
+from uts_signature.route_scoring import RouteScoringError, route_score_payload
 from uts_signature.scoring import DEPRECATED_PROFILE_ALIASES, score_city_signature, score_signature
 from uts_signature.sources.checksums import compute_raw_file_checksums
 from uts_signature.sources.city_open_data_adapter import CityOpenDataValidationError
@@ -363,6 +364,35 @@ def public_sample_point_radius(
             h3_resolution=h3_resolution,
         )
     except (ManifestValidationError, H3GridError, PointRadiusError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@public_sample_app.command("route-score")
+def public_sample_route_score(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    route_file: Annotated[Path, typer.Option(help="Path to route JSON file.")],
+    h3_resolution: Annotated[int, typer.Option(help="H3 resolution for route scoring.")] = 9,
+    buffer_radius_m: Annotated[
+        float,
+        typer.Option(help="Buffer radius around route segments in meters."),
+    ] = 75,
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Score file-backed public-sample observations along an ordered route."""
+    try:
+        payload = route_score_payload(
+            sample_path,
+            route_file=route_file,
+            h3_resolution=h3_resolution,
+            buffer_radius_m=buffer_radius_m,
+        )
+    except (
+        ManifestValidationError,
+        H3GridError,
+        RouteScoringError,
+        ValueError,
+    ) as exc:
         raise typer.BadParameter(str(exc)) from exc
     typer.echo(json.dumps(payload, indent=2 if pretty else None))
 

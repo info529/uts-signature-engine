@@ -1,0 +1,8 @@
+{
+  "route_id": "test_route_001",
+  "route_name": "Test route through fixture observations",
+  "points": [
+    {"lat": 43.0, "lon": -70.0},
+    {"lat": 43.001, "lon": -70.001}
+  ]
+}

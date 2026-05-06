@@ -92,3 +92,13 @@ Phase 12 adds UTS/VANGUARD scoring for H3 cells from already-indexed, manifest-g
 Cell scoring preserves `raw_observed_score` for observed local feature intensity and reports `coverage_adjusted_score` / `final_score` after dampening for sparse observations, single-source evidence, missing source families, missing feature families, and other data gaps. RADR/fusion receives additional dampening when a cell lacks multiple source families.
 
 H3 cell-level scoring is local public-source feature scoring only. It is not a map UI, not evidence of actual surveillance coverage, not operational status, and not complete observability. Missing data means uncertainty, not low exposure. Future map rendering, knowledge graph explanations, Bayesian modeling, and factor graph logic remain deferred.
+
+## Phase 13 Route Exposure Scoring
+
+Phase 13 adds route scoring against already-imported, manifest-governed public samples. A route supplies an ordered coordinate sequence and an optional route id/name. The model samples straight segments between supplied points, converts sampled points to H3 cells, identifies coordinate-bearing public-source observations within a configured route buffer, and reuses H3 cell-level scoring for local route exposure.
+
+Route aggregation is explicit: for each UTS vector, the route final score is the maximum coverage-adjusted final score among traversed or nearby scored H3 cells. The route output preserves the peak H3 cell per vector and top contributing cells and drivers. This max rule is intentionally conservative for route summaries because it preserves local peak exposure instead of averaging it away.
+
+Route scoring preserves raw observed scores and coverage-adjusted final scores. Sparse and single-source route segments lower confidence and are reported as data gaps. RADR/fusion remains strongly dampened unless multiple source families are observed along the route. Non-spatial observations remain context only and do not inflate route scores.
+
+Route scoring is approximate. It does not use a routing engine, live routing, geocoding, map matching, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic. Route scores estimate public-source feature exposure only and are not surveillance coverage or operational status. Missing data means uncertainty, not low exposure.

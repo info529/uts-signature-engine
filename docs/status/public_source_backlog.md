@@ -89,6 +89,16 @@
 - Sparse and single-source cells are dampened, and RADR/fusion remains strongly dampened without multiple cell-local source families.
 - Output remains JSON with provenance, limitations, no live fetching, and no coverage claim.
 
+## Phase 13 Route Exposure Public-Sample Scoring
+
+- Complete. Added route scoring for already-imported public samples and local route JSON files.
+- Ordered route coordinates are sampled into H3 cells without live routing, geocoding, or map matching.
+- Coordinate-bearing observations near the route buffer become route-local evidence.
+- Non-spatial aggregates and missing-geometry records remain context only and do not increase route scores.
+- Missing route cells, observations, source families, and feature families become data gaps.
+- Route aggregation uses max-by-vector over traversed or nearby scored H3 cells and preserves peak H3 cells.
+- Output remains JSON with segment summaries, provenance, limitations, no live fetching, and no coverage claim.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.

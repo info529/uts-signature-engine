@@ -48,14 +48,18 @@ Add coordinate and radius inputs to estimate local public-source feature exposur
 
 Score H3 cells from already-imported, manifest-governed public samples. Preserve raw observed scores and coverage-adjusted final scores, dampen sparse and single-source cells, report missing source and feature families as data gaps, and keep non-spatial observations as context only. Do not add map UI, live fetching, Bayesian modeling, factor graphs, knowledge graph logic, or surveillance coverage claims.
 
-## Phase 13: Knowledge Graph Explanations
+## Phase 13: Route Exposure Scoring
+
+Score ordered coordinate routes against already-imported, manifest-governed public samples. Convert sampled route segments to H3 cells, find nearby coordinate-bearing observations with transparent distance calculations, aggregate H3 cell scores with a max-by-vector rule, preserve peak cells and segment summaries, and report confidence, data gaps, limitations, provenance, and no coverage claim. Do not add live routing, geocoding, map matching, map UI, Bayesian modeling, factor graphs, or knowledge graph logic.
+
+## Phase 14: Knowledge Graph Explanations
 
 Represent relationships among features, vectors, factors, evidence sources, and explanations in a graph structure.
 
-## Phase 14: Bayesian / Factor Graph Uncertainty
+## Phase 15: Bayesian / Factor Graph Uncertainty
 
 Introduce probabilistic uncertainty only after weighted scoring is stable and documented.
 
-## Phase 15: UI Dashboard
+## Phase 16: UI Dashboard
 
 Build a dashboard for signature cards, radar charts, vector-by-factor matrices, top drivers, confidence, and data gaps.

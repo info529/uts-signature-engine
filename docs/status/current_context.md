@@ -1,8 +1,8 @@
 # Current Context
 
-Latest completed phase: `phase_12_h3_cell_level_scoring`
+Latest completed phase: `phase_13_route_exposure_scoring`
 
-Current branch: `phase/12-h3-cell-level-scoring`
+Current branch: `phase/13-route-exposure-scoring`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
@@ -16,7 +16,7 @@ Phase 08 adds explicit multi-source public sample composition. A governed public
 
 Phase 09 adds a file-backed `city_open_data` source family for local municipal GeoJSON, CSV, and JSON files. It supports traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, civic infrastructure, and unknown public assets as public metadata coverage proxies only.
 
-Current phase: `phase_12_h3_cell_level_scoring` is complete as a file-backed H3 cell-level public-sample scoring scaffold.
+Current phase: `phase_13_route_exposure_scoring` is complete as a file-backed route public-sample scoring scaffold.
 
 Phase 10 adds H3 cell assignment and cell-level feature summaries for file-backed public sample observations. It is spatial aggregation only. It does not implement point-radius scoring, map UI, Bayesian modeling, factor graphs, knowledge graph logic, live fetching, or real surveillance coverage claims.
 
@@ -24,7 +24,9 @@ Phase 11 adds point-radius queries over H3-indexed file-backed public sample obs
 
 Phase 12 adds H3 cell-level scoring over file-backed public sample observations. It groups coordinate-bearing local observations by H3 cell, computes bounded local feature summaries, and reports coverage-aware UTS/VANGUARD signatures with raw observed scores, final scores, confidence, data gaps, limitations, provenance, and `no_coverage_claim`. Non-spatial observations are context only and do not inflate cell scores. Sparse and single-source cells are dampened, and RADR/fusion remains strongly dampened unless multiple source families are present in the cell.
 
-Next recommended phase after Phase 12: plan knowledge graph explanations, map layer, or reporting work only after explicit scope approval. Do not add live lookups, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic without updated scope.
+Phase 13 adds route exposure scoring over file-backed public sample observations. It loads local route JSON, validates ordered coordinates, samples straight route segments, converts route samples to H3 cells, identifies coordinate-bearing public-source observations within a route buffer, and aggregates traversed or nearby H3 cell scores into a route-level UTS/VANGUARD profile. Non-spatial observations are context only. Route scoring uses max-by-vector aggregation and preserves the peak H3 cell per vector.
+
+Next recommended phase after Phase 13: plan knowledge graph explanations, map layer, or reporting work only after explicit scope approval. Do not add live lookups, live routing, live geocoding, map matching, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic without updated scope.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -173,3 +175,13 @@ Scope: score all H3 cells or one selected H3 cell from an already-imported, mani
 Cell-score output includes sample layout type, H3 resolution, scored cell count, source-family coverage per cell, feature-family coverage per cell, all six UTS vectors, VANGUARD factor breakdowns, raw observed scores, coverage-adjusted final scores, confidence, data gaps, limitations, provenance refs, and `no_coverage_claim`.
 
 Out of scope: live data lookup, live geocoding, API fetching, protected scraping, personal data, non-public data, dynamic map UI, Bayesian modeling, factor graphs, knowledge graph logic, surveillance coverage claims, operational status claims, and targeting workflows.
+
+## 2026-05-06 Phase 13 Route Exposure Public-Sample Scoring
+
+Phase 13 started and completed on `phase/13-route-exposure-scoring`.
+
+Scope: score ordered coordinate routes against already-imported, manifest-governed public samples. Route input is a local JSON file with `route_id`, optional `route_name`, and at least two `lat`/`lon` points. Route segments are sampled as straight lines, converted to H3 cells, and compared with coordinate-bearing observations using transparent distance calculations and a configurable route buffer.
+
+Route-score output includes route metadata, H3 resolution, buffer radius, traversed H3 cells, nearby observation count, non-spatial context count, source and feature families present, all six UTS vectors, VANGUARD factor breakdowns, raw observed scores, coverage-adjusted final scores, segment summaries, peak H3 cells, top contributing cells and drivers, confidence, data gaps, limitations, provenance refs, and `no_coverage_claim`.
+
+Out of scope: live routing, live geocoding, API fetching, map matching, protected scraping, personal data, non-public data, dynamic map UI, Bayesian modeling, factor graphs, knowledge graph logic, surveillance coverage claims, operational status claims, and targeting workflows.

@@ -80,3 +80,13 @@
 - raw_observed_scores: Per-vector raw observed H3 cell scores before coverage dampening.
 - final_scores: Per-vector H3 cell scores after sparse-cell, single-source, feature-family, and source-family coverage dampening.
 - provenance_refs: File-backed observation references used as local cell evidence.
+- RoutePoint: One latitude/longitude coordinate in an ordered route file.
+- RouteInput: Route scoring input with `route_id`, optional `route_name`, and at least two ordered points.
+- RouteSegment: Straight segment between two adjacent route points, with sampled points and traversed H3 cells.
+- RouteCellCoverage: Route-level H3 coverage summary with traversed cells, scored cells, cells without observations, nearby observation count, non-spatial context count, source families, feature families, sparse segment count, single-source segment count, and aggregation rule.
+- RouteSegmentExposure: Segment-level exposure summary with traversed/scored H3 cells, nearby observation count, source and feature families, raw observed scores, final scores, peak H3 cells, data gaps, limitations, and provenance refs.
+- RouteScoringRunMetadata: Route scoring run metadata with sample path, layout, route id/name, H3 resolution, route buffer, point and segment counts, traversed/scored cell counts, nearby observation count, aggregation rule, and no-live-fetch marker.
+- RouteExposureResult: Route-level UTS/VANGUARD exposure profile with route metadata, traversed H3 cells, route-level vectors, VANGUARD factor breakdown, raw observed scores, final scores, confidence, segment summaries, peak H3 cells, top drivers, data gaps, limitations, provenance, and no-coverage-claim marker.
+- buffer_radius_m: Route corridor buffer in meters used to identify nearby coordinate-bearing observations.
+- traversed_h3_cells: H3 cells crossed by sampled route points.
+- peak_h3_cells_by_vector: H3 cell that contributes the route's maximum final score for each UTS vector.

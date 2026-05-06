@@ -321,11 +321,42 @@ phases:
     dependencies:
       - phase_11_point_radius_signature
     public_repo_review_required: true
-  phase_13_knowledge_graph_explanations:
-    status: pending
-    objective: Add graph-backed explanation structures for vector and factor drivers after cell-level scoring is stable.
+  phase_13_route_exposure_scoring:
+    status: complete
+    objective: Add file-backed route exposure scoring over H3-indexed public sample observations.
+    completion_note: Phase 13 is closed as local public-source route exposure scoring. It does not implement live routing, geocoding, map matching, map UI, Bayesian modeling, factor graphs, or knowledge graph logic.
     entry_criteria:
       - Phase 12 complete.
+    exit_criteria:
+      - Route JSON files with ordered coordinates can be loaded and validated.
+      - Invalid coordinates, H3 resolution, and buffer radius fail clearly.
+      - Route points and sampled route segments are converted into traversed H3 cells.
+      - Coordinate-bearing observations near the route are identified by transparent distance methods.
+      - Non-spatial observations are preserved as context only and excluded from route scoring.
+      - Route-level output includes all six UTS vectors and VANGUARD factor breakdowns.
+      - Raw observed scores are preserved separately from coverage-adjusted final scores.
+      - Sparse and single-source route segments are reported and dampened through confidence/data gaps.
+      - RADR/fusion remains strongly dampened without source-family diversity along the route.
+      - CLI reports route metadata, traversed cells, nearby observations, segment summaries, confidence, data gaps, limitations, provenance, and no coverage claim.
+      - No live fetching, geocoding, routing, protected scraping, personal data, map UI, Bayesian modeling, factor graphs, knowledge graph logic, or surveillance coverage claims are added.
+    key_outputs:
+      - Route scoring module
+      - Route scoring schemas
+      - Public-sample route-score CLI command
+      - Route test fixtures
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_12_h3_cell_level_scoring
+    public_repo_review_required: true
+  phase_14_knowledge_graph_explanations:
+    status: pending
+    objective: Add graph-backed explanation structures for vector and factor drivers after route scoring is stable.
+    entry_criteria:
+      - Phase 13 complete.
     exit_criteria:
       - Graph explanations use governed public-source samples or test fixtures.
       - Driver provenance is documented.
@@ -337,13 +368,13 @@ phases:
       - ruff check .
     owner_agent: graph_engineer
     dependencies:
-      - phase_12_h3_cell_level_scoring
+      - phase_13_route_exposure_scoring
     public_repo_review_required: true
-  phase_14_probabilistic_modeling:
+  phase_15_probabilistic_modeling:
     status: pending
     objective: Add Bayesian or factor graph uncertainty modeling after transparent weighted scoring is validated.
     entry_criteria:
-      - Phase 13 complete.
+      - Phase 14 complete.
       - Uncertainty assumptions documented.
     exit_criteria:
       - Probabilistic outputs are explainable and tested.
@@ -356,13 +387,13 @@ phases:
       - ruff check .
     owner_agent: model_engineer
     dependencies:
-      - phase_13_knowledge_graph_explanations
+      - phase_14_knowledge_graph_explanations
     public_repo_review_required: true
-  phase_15_ui_dashboard:
+  phase_16_ui_dashboard:
     status: pending
     objective: Build a dashboard for signatures, vector-factor matrices, drivers, confidence, and data gaps.
     entry_criteria:
-      - Phase 14 complete or dashboard scope explicitly narrowed.
+      - Phase 15 complete or dashboard scope explicitly narrowed.
     exit_criteria:
       - UI communicates limitations and avoids misuse guidance.
       - UI tests or screenshots are documented.
@@ -374,5 +405,5 @@ phases:
       - UI checks when UI framework is introduced
     owner_agent: ui_engineer
     dependencies:
-      - phase_14_probabilistic_modeling
+      - phase_15_probabilistic_modeling
     public_repo_review_required: true

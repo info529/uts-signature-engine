@@ -98,6 +98,19 @@
 - Keep RADR/fusion strongly dampened unless multiple source families are present in the cell.
 - Do not add live fetching, protected scraping, map UI, Bayesian models, factor graphs, knowledge graph logic, personal data, or surveillance coverage claims.
 
+## Phase 13
+
+- Complete. Added route exposure scoring over governed file-backed public sample observations.
+- Load local route JSON with route id/name and ordered coordinates.
+- Validate coordinates, route length, H3 resolution, and route buffer radius.
+- Sample route segments as straight lines; no live routing, geocoding, or map matching.
+- Convert sampled route points to H3 cells and identify coordinate-bearing observations near the route buffer.
+- Aggregate route scores with a max-by-vector rule over traversed or nearby scored H3 cells and preserve peak H3 cells.
+- Include segment-level summaries, top contributing cells, top drivers, raw observed scores, final scores, confidence, data gaps, limitations, provenance refs, and `no_coverage_claim`.
+- Preserve non-spatial observations as context only.
+- Treat missing route observations, source families, and feature families as uncertainty, not low exposure.
+- Do not add live fetching, protected scraping, map UI, Bayesian models, factor graphs, knowledge graph logic, personal data, or surveillance coverage claims.
+
 ## Later Phases
 
 - Add map/reporting layers only after explicit scope approval and with public-safe examples.

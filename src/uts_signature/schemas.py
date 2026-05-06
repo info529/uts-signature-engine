@@ -297,6 +297,110 @@ class H3CellScoreCollection(BaseModel):
     not_live_fetched: bool = True
 
 
+class RoutePoint(BaseModel):
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+
+
+class RouteInput(BaseModel):
+    route_id: str
+    route_name: str | None = None
+    points: list[RoutePoint] = Field(min_length=2)
+
+
+class RouteSegment(BaseModel):
+    segment_index: int = Field(ge=0)
+    start: RoutePoint
+    end: RoutePoint
+    distance_m: float = Field(ge=0)
+    sampled_points: list[RoutePoint]
+    traversed_h3_cells: list[str]
+
+
+class RouteCellCoverage(BaseModel):
+    h3_resolution: int = Field(ge=0, le=15)
+    traversed_h3_cells: list[str]
+    scored_h3_cells: list[str]
+    cells_without_observations: list[str]
+    nearby_observation_count: int = Field(ge=0)
+    non_spatial_context_count: int = Field(ge=0)
+    source_families_present: list[str]
+    feature_families_present: list[str]
+    sparse_segment_count: int = Field(ge=0)
+    single_source_segment_count: int = Field(ge=0)
+    aggregation_rule: str
+    non_spatial_used_for_scoring: bool = False
+
+
+class RouteSegmentExposure(BaseModel):
+    segment_index: int = Field(ge=0)
+    start: RoutePoint
+    end: RoutePoint
+    distance_m: float = Field(ge=0)
+    traversed_h3_cells: list[str]
+    scored_h3_cells: list[str]
+    nearby_observation_count: int = Field(ge=0)
+    source_families_present: list[str]
+    feature_families_present: list[str]
+    raw_observed_scores: dict[str, float]
+    final_scores: dict[str, float]
+    peak_h3_cells_by_vector: dict[str, str | None]
+    sparse_segment: bool
+    single_source_segment: bool
+    data_gaps: list[DataGap]
+    provenance_refs: list[str]
+    limitations: list[str]
+
+
+class RouteScoringRunMetadata(BaseModel):
+    sample_path: str
+    sample_layout_type: str
+    route_id: str
+    route_name: str | None = None
+    h3_resolution: int = Field(ge=0, le=15)
+    buffer_radius_m: float = Field(gt=0)
+    route_point_count: int = Field(ge=2)
+    segment_count: int = Field(ge=1)
+    traversed_h3_cell_count: int = Field(ge=0)
+    scored_h3_cell_count: int = Field(ge=0)
+    nearby_observation_count: int = Field(ge=0)
+    non_spatial_context_count: int = Field(ge=0)
+    aggregation_rule: str
+    no_coverage_claim: bool = True
+    not_live_fetched: bool = True
+
+
+class RouteExposureResult(BaseModel):
+    route_id: str
+    route_name: str | None = None
+    route_points: list[RoutePoint]
+    h3_resolution: int = Field(ge=0, le=15)
+    buffer_radius_m: float = Field(gt=0)
+    traversed_h3_cells: list[str]
+    nearby_observation_count: int = Field(ge=0)
+    non_spatial_context_count: int = Field(ge=0)
+    source_families_present: list[str]
+    feature_families_present: list[str]
+    raw_observed_scores: dict[str, float]
+    final_scores: dict[str, float]
+    vectors: dict[str, Any]
+    vanguard_factor_breakdown: dict[str, Any]
+    confidence: str
+    confidence_assessment: dict[str, Any]
+    route_cell_coverage: RouteCellCoverage
+    segment_exposures: list[RouteSegmentExposure]
+    peak_h3_cells_by_vector: dict[str, str | None]
+    top_contributing_h3_cells: list[dict[str, Any]]
+    top_drivers: list[dict[str, Any]]
+    data_gaps: list[DataGap]
+    limitations: list[str]
+    provenance_refs: list[str]
+    provenance: dict[str, Any]
+    run_metadata: RouteScoringRunMetadata
+    no_coverage_claim: bool = True
+    not_live_fetched: bool = True
+
+
 class VectorSignatureScore(BaseModel):
     vector: str
     score: float = Field(ge=0, le=100)

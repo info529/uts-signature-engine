@@ -45,11 +45,12 @@ UTS vectors are exposure domains and final score outputs. VANGUARD factors are s
 - Phase 10: H3 geospatial indexing scaffold
 - Phase 11: point-radius signature
 - Phase 12: H3 cell-level scoring
-- Phase 13: knowledge graph explanations
-- Phase 14: Bayesian / factor graph uncertainty
-- Phase 15: UI dashboard
+- Phase 13: route exposure scoring
+- Phase 14: knowledge graph explanations
+- Phase 15: Bayesian / factor graph uncertainty
+- Phase 16: UI dashboard
 
-Current status: `phase_12_h3_cell_level_scoring` is complete on the Phase 12 branch.
+Current status: `phase_13_route_exposure_scoring` is complete on the Phase 13 branch.
 
 ## Quickstart
 
@@ -73,6 +74,7 @@ uts-signature public-sample spatial-index --sample-path <single-or-multi-source-
 uts-signature public-sample cell-score --sample-path <single-or-multi-source-sample> --h3-resolution 9 --pretty
 uts-signature public-sample cell-score --sample-path <single-or-multi-source-sample> --h3-cell <cell_id> --pretty
 uts-signature public-sample point-radius --sample-path <single-or-multi-source-sample> --lat 43.0 --lon -70.0 --radius-m 50 --h3-resolution 9 --pretty
+uts-signature public-sample route-score --sample-path <single-or-multi-source-sample> --route-file <route.json> --h3-resolution 9 --buffer-radius-m 75 --pretty
 ```
 
 The `city-score --fixture-profile` command is fixture mode only. It must not be used as a real city score, model calibration run, weight-tuning run, evidence claim, screenshot, validation result, or city comparison. Fixture outputs include `data_status: test_fixture_only` and `not_for_model_validation: true`.
@@ -129,6 +131,21 @@ Phase 11 adds point-radius public-sample queries. The command filters coordinate
 
 Phase 12 adds H3 cell-level scoring for file-backed public samples. The command groups coordinate-bearing observations by H3 cell, converts each cell into bounded local feature summaries, and reports all six UTS vectors with VANGUARD factor breakdowns, raw observed scores, coverage-adjusted final scores, confidence, source-family coverage, feature-family coverage, data gaps, provenance, limitations, and `no_coverage_claim`. Single-source and sparse cells are dampened. RADR/fusion remains strongly dampened unless multiple source families are present in the cell. Non-spatial observations are preserved as context only and do not inflate cell scores. This is not a map UI and not evidence of actual surveillance coverage.
 
+Phase 13 adds route exposure scoring over file-backed public samples. A route is a local JSON file:
+
+```json
+{
+  "route_id": "test_route_001",
+  "route_name": "Example route",
+  "points": [
+    {"lat": 43.0, "lon": -70.0},
+    {"lat": 43.0005, "lon": -70.0005}
+  ]
+}
+```
+
+The route scorer validates ordered coordinates, samples straight route segments, converts samples to H3 cells, identifies coordinate-bearing public-source observations within a configurable route buffer, and reports route-level and segment-level UTS/VANGUARD summaries. Route aggregation uses `max_traversed_cell_score_by_vector`: for each UTS vector, the route final score is the maximum coverage-adjusted final score among traversed or nearby scored H3 cells, and the peak H3 cell is preserved. Non-spatial observations remain context only. No live routing, geocoding, map matching, dynamic map UI, Bayesian modeling, factor graphs, or knowledge graph logic is performed.
+
 ## Codex-Only Workflow
 
 `AGENTS.md` is the main Codex project instruction file. This repository is designed for Codex CLI and Codex app workflows only. Do not add Claude-specific files, agent configs, commands, or references.
@@ -151,4 +168,4 @@ Multi-source corroboration improves coverage accounting because independent gove
 
 Real municipal open datasets require per-dataset license, redistribution, privacy, and field review before raw data can be committed. Test city-open-data fixtures remain under `tests/fixtures/` and are not model evidence.
 
-H3 cell summaries, H3 cell scores, and point-radius signatures reflect only public-source feature observations that include coordinates in governed local files. Missing geometry is a data gap, not a zero. Centroid-based polygon handling is approximate. Cell and point-radius scores estimate local public-source feature exposure only; they are not surveillance coverage, complete observability, or claims about actual system operation. Missing data means uncertainty, not low exposure. Map layers, dynamic UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.
+H3 cell summaries, H3 cell scores, point-radius signatures, and route scores reflect only public-source feature observations that include coordinates in governed local files. Missing geometry is a data gap, not a zero. Centroid-based polygon handling and route segment sampling are approximate. Cell, point-radius, and route scores estimate local public-source feature exposure only; they are not surveillance coverage, complete observability, or claims about actual system operation. Missing data means uncertainty, not low exposure. Map layers, route visualization, dynamic UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.

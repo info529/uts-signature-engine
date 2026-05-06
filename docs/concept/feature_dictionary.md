@@ -118,6 +118,21 @@ Phase 12 converts each H3 cell's coordinate-bearing public-source observations i
 
 H3 cell-level feature scoring is not map rendering and is not evidence of actual surveillance coverage. Missing data means uncertainty, not low exposure.
 
+## Phase 13 Route Feature Scoring
+
+Phase 13 uses coordinate-bearing H3-indexed observations as local evidence for an ordered route.
+
+- Route JSON contains a route id/name and ordered latitude/longitude points.
+- Route segments are sampled as straight lines; no routing engine or map matching is used.
+- Sampled route points are converted to H3 cells.
+- Coordinate-bearing observations within the route buffer are counted as nearby route observations.
+- Non-spatial aggregates and missing-geometry records remain route context only.
+- Missing source families and feature families create data gaps.
+- Sparse and single-source route segments reduce confidence.
+- Route-level scores aggregate H3 cell scores with a max-by-vector rule and preserve peak cells.
+
+Route feature scoring estimates public-source feature exposure along the supplied coordinate sequence. It is not route visualization, surveillance coverage, operational status, or complete observability. Missing data means uncertainty, not low exposure.
+
 ## Contextual Features
 
 - `public_news_event_volume`: Aggregated public news-event volume by area.
