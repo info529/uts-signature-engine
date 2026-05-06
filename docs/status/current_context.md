@@ -1,8 +1,8 @@
 # Current Context
 
-Latest completed phase: `phase_09_city_open_data_adapter`
+Latest completed phase: `phase_10_h3_geospatial_indexing`
 
-Current branch: `phase/09-city-open-data-adapter`
+Current branch: `phase/10-h3-geospatial-indexing`
 
 Phase 01 is complete as a scoring-engine and fixture-validation phase, not a real-data validation phase. Test fixtures are quarantined under `data/samples/test_fixtures/` and must not be treated as representative city data, model calibration data, demos, evidence claims, screenshots, validation, or city comparisons.
 
@@ -16,7 +16,11 @@ Phase 08 adds explicit multi-source public sample composition. A governed public
 
 Phase 09 adds a file-backed `city_open_data` source family for local municipal GeoJSON, CSV, and JSON files. It supports traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, civic infrastructure, and unknown public assets as public metadata coverage proxies only.
 
-Next recommended phase after Phase 09: plan point-radius analysis only after explicit scope approval. Do not start point-radius scoring, H3, map UI, Bayesian modeling, factor graphs, or knowledge graph logic as part of city open data adapter work.
+Current phase: `phase_10_h3_geospatial_indexing` is complete as a spatial indexing scaffold.
+
+Phase 10 adds H3 cell assignment and cell-level feature summaries for file-backed public sample observations. It is spatial aggregation only. It does not implement point-radius scoring, map UI, Bayesian modeling, factor graphs, knowledge graph logic, live fetching, or real surveillance coverage claims.
+
+Next recommended phase after Phase 10: plan point-radius analysis only after explicit scope approval, using H3 cell summaries as optional spatial context rather than cell-level UTS scores.
 
 Do not add live API calls, live geocoding, live data fetching, web app UI, map UI, probabilistic modeling, Bayesian modeling, factor graph modeling, knowledge graph logic, personal data ingestion, or sensitive operational examples until phase scope and data governance are explicitly updated.
 
@@ -135,3 +139,13 @@ Phase 09 adds a local-only municipal open data adapter for manifest-governed Geo
 Supported dataset types are `traffic_sensors`, `public_camera_metadata`, `public_wifi_assets`, `parking_or_toll_assets`, `public_facilities`, `civic_infrastructure`, and `unknown_public_assets`.
 
 Multi-source public samples can now combine `geospatial_basemap`, `public_transit`, and `city_open_data`. The new `uts-signature sources validate-city-open-data --sample-path <path> --pretty` command reports local municipal dataset validation status without live fetching. Test-only municipal fixtures live under `tests/fixtures/` and are not model evidence. Real city datasets remain blocked until dataset-specific license, redistribution, privacy, field, and public-repo safety review is complete.
+
+## 2026-05-06 Phase 10 H3 Geospatial Indexing
+
+Phase 10 started and completed on `phase/10-h3-geospatial-indexing`.
+
+Scope: assign coordinate-bearing file-backed public sample observations to H3 cells, preserve non-spatial observations when geometry is unavailable, and aggregate cell-level feature names, counts, source families, provenance references, data gaps, and limitations.
+
+H3 indexing supports OSM/Overture-style GeoJSON features, GTFS stops with stop coordinates, and city open data GeoJSON/CSV/JSON records with coordinates. Polygon and line geometry use centroid approximation. H3 resolution is configurable and validated from 0 through 15.
+
+Out of scope: point-radius scoring, map file generation, dynamic map UI, cell-level UTS scoring, Bayesian modeling, factor graphs, knowledge graph logic, live fetching, protected scraping, personal data, sensitive locations, and surveillance coverage claims.

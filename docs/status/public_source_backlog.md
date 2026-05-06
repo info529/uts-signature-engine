@@ -63,6 +63,14 @@
 - Real-dataset status: deferred. No real municipal datasets were committed because licenses, redistribution terms, privacy, and field safety require dataset-specific review.
 - Safety blocker: public camera metadata must mean published public asset metadata only; do not add feeds, credentials, access logic, private CCTV, recognition capability claims, operational status claims, or surveillance tasking.
 
+## Phase 10 H3 Geospatial Indexing
+
+- Complete. Added H3 cell assignment for coordinate-bearing observations from file-backed `geospatial_basemap`, `public_transit`, and `city_open_data` samples.
+- Preserve non-spatial observations when coordinates or geometry are unavailable.
+- Treat missing geometry as a data gap, not zero exposure.
+- Document centroid approximation for polygon or line geometry.
+- Keep outputs to JSON summaries with provenance and limitations; do not generate map files or compute cell-level UTS scores.
+
 ## Review Before Use
 
 - City open data portals require per-dataset license, privacy, and field review.

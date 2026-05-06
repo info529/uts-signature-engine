@@ -68,10 +68,18 @@
 - Personal-data-like fields are rejected and nonessential text fields are stripped from feature observations.
 - Real municipal datasets remain blocked until license, redistribution, privacy, field, and public-repo safety review is complete.
 
+## Phase 10
+
+- Complete. Added H3 geospatial indexing for governed file-backed public sample observations.
+- Assign coordinate-bearing OSM/Overture, GTFS stop, and city open data observations to H3 cells.
+- Preserve source-level aggregates and missing-geometry records as non-spatial observations and data gaps.
+- Use centroid approximation for polygon or line geometry until richer geometry handling is approved.
+- Produce cell summaries with feature names, counts, source families, provenance references, data gaps, and limitations.
+- Do not compute point-radius scores, cell-level UTS scores, map artifacts, dynamic UI, Bayesian models, factor graphs, or knowledge graph logic in this phase.
+
 ## Later Phases
 
 - Add point-radius analysis areas after city open data adapter support is tested, and point-radius scope is approved.
-- Add H3 spatial aggregation.
 - Add knowledge graph explanations.
 - Add Bayesian or factor graph uncertainty after weighted scoring is validated.
 - Add UI dashboard only after backend outputs stabilize.

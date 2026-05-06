@@ -42,13 +42,13 @@ UTS vectors are exposure domains and final score outputs. VANGUARD factors are s
 - Phase 07: file-backed GTFS public transit source-family adapter
 - Phase 08: multi-source public sample composition
 - Phase 09: file-backed city open data source-family adapter
-- Phase 10: point-radius signature
-- Phase 11: H3 map layer
+- Phase 10: H3 geospatial indexing scaffold
+- Phase 11: point-radius signature
 - Phase 12: knowledge graph explanations
 - Phase 13: Bayesian / factor graph uncertainty
 - Phase 14: UI dashboard
 
-Current status: `phase_09_city_open_data_adapter` is complete on the Phase 09 branch.
+Current status: `phase_10_h3_geospatial_indexing` is complete on the Phase 10 branch.
 
 ## Quickstart
 
@@ -68,6 +68,7 @@ uts-signature public-sample score --sample-path data/public_samples/osm_portland
 uts-signature sources validate-gtfs --sample-path <manifest-controlled-gtfs-sample> --pretty
 uts-signature sources validate-city-open-data --sample-path <manifest-controlled-city-open-data-sample> --pretty
 uts-signature public-sample inspect --sample-path <single-or-multi-source-sample> --pretty
+uts-signature public-sample spatial-index --sample-path <single-or-multi-source-sample> --h3-resolution 9 --pretty
 ```
 
 The `city-score --fixture-profile` command is fixture mode only. It must not be used as a real city score, model calibration run, weight-tuning run, evidence claim, screenshot, validation result, or city comparison. Fixture outputs include `data_status: test_fixture_only` and `not_for_model_validation: true`.
@@ -116,7 +117,9 @@ Composition validates each source-family manifest, rejects undeclared raw files 
 
 Phase 09 adds a file-backed `city_open_data` adapter for local municipal GeoJSON, CSV, and JSON files governed by manifests. Supported dataset types include `traffic_sensors`, `public_camera_metadata`, `public_wifi_assets`, `parking_or_toll_assets`, `public_facilities`, `civic_infrastructure`, and `unknown_public_assets`. These records are public metadata coverage proxies only. Public camera metadata does not mean camera access, feed access, operational status, recognition capability, telemetry, retention, or surveillance coverage. Personal-data-like fields are rejected, and nonessential text fields are stripped from feature observations.
 
-Heavy geospatial dependencies such as `geopandas`, `shapely`, `pyarrow`, and `h3` are included because the project is geospatial by design, but Phase 09 does not implement point-radius scoring, H3, or dynamic map UI.
+Phase 10 adds H3 spatial indexing for file-backed public samples. Coordinate-bearing OSM/Overture, GTFS stop, and city open data observations are assigned to H3 cells at a configured resolution, while source-level aggregates and records without usable geometry are preserved as non-spatial observations. Polygon and line geometry are assigned by centroid approximation for now. Cell summaries list feature names, feature counts, source families present, provenance references, data gaps, and limitations. H3 indexing is spatial aggregation of public-source observations only; it is not surveillance coverage, does not produce map files, and does not compute cell-level UTS scores.
+
+Optional metadata can be included with `public-sample extract-features --include-spatial-index --h3-resolution 9` and `public-sample score --include-spatial-summary --h3-resolution 9`. These outputs do not replace city-level scoring.
 
 ## Codex-Only Workflow
 
@@ -139,3 +142,5 @@ GTFS improves source-family coverage when combined with OSM or Overture-style da
 Multi-source corroboration improves coverage accounting because independent governed source families can support different feature families. It does not imply complete observability, real surveillance coverage, or high confidence by itself.
 
 Real municipal open datasets require per-dataset license, redistribution, privacy, and field review before raw data can be committed. Test city-open-data fixtures remain under `tests/fixtures/` and are not model evidence.
+
+H3 cell summaries reflect only public-source feature observations that include coordinates in governed local files. Missing geometry is a data gap, not a zero. Centroid-based polygon handling is approximate, and point-radius scoring, map layers, dynamic UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.

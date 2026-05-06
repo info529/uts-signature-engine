@@ -242,11 +242,37 @@ phases:
     dependencies:
       - phase_08_multi_source_public_sample_composition
     public_repo_review_required: true
-  phase_10_point_radius_signature:
-    status: pending
-    objective: Add point-radius input handling and exposure scoring for local analysis areas after multi-source composition and city open data adapter support are explicit.
+  phase_10_h3_geospatial_indexing:
+    status: complete
+    objective: Add H3 grid assignment and cell-level feature summaries for governed file-backed public sample observations.
+    completion_note: Phase 10 is closed as a spatial indexing scaffold. It does not implement point-radius scoring, map UI, or cell-level UTS scoring.
     entry_criteria:
       - Phase 09 complete.
+    exit_criteria:
+      - Coordinate-bearing OSM/Overture, GTFS, and city_open_data observations can be assigned to H3 cells.
+      - Polygon or line geometry uses documented centroid approximation.
+      - Features without usable geometry are preserved as non-spatial observations and data gaps.
+      - Cell summaries preserve feature names, feature counts, source families, provenance, data gaps, and limitations.
+      - CLI reports H3 indexing output without map files or cell-level UTS scores.
+      - No live fetching, personal data, protected scraping, point-radius scoring, map UI, or surveillance coverage claims are added.
+    key_outputs:
+      - H3 grid module
+      - Spatial indexing module
+      - Spatial indexing schemas
+      - Public-sample spatial-index CLI command
+      - Tests
+    tests_required:
+      - pytest
+      - ruff check .
+    owner_agent: geo_data_engineer
+    dependencies:
+      - phase_09_city_open_data_adapter
+    public_repo_review_required: true
+  phase_11_point_radius_signature:
+    status: pending
+    objective: Add point-radius input handling and exposure scoring for local analysis areas after H3 spatial aggregation is available.
+    entry_criteria:
+      - Phase 10 complete.
     exit_criteria:
       - Point-radius scoring implemented with governed public-source or test-fixture inputs.
       - No live geocoding or protected scraping required.
@@ -259,25 +285,7 @@ phases:
       - ruff check .
     owner_agent: geo_data_engineer
     dependencies:
-      - phase_09_city_open_data_adapter
-    public_repo_review_required: true
-  phase_11_h3_map_layer:
-    status: pending
-    objective: Add H3-ready spatial aggregation layer for public-safe map outputs.
-    entry_criteria:
-      - Phase 10 complete.
-    exit_criteria:
-      - H3 grid aggregation tested with governed public-source samples or test fixtures.
-      - Map artifacts avoid sensitive examples.
-    key_outputs:
-      - H3 grid module
-      - Map layer artifacts
-    tests_required:
-      - pytest
-      - ruff check .
-    owner_agent: geo_data_engineer
-    dependencies:
-      - phase_10_point_radius_signature
+      - phase_10_h3_geospatial_indexing
     public_repo_review_required: true
   phase_12_knowledge_graph_explanations:
     status: pending
@@ -295,7 +303,7 @@ phases:
       - ruff check .
     owner_agent: graph_engineer
     dependencies:
-      - phase_11_h3_map_layer
+      - phase_11_point_radius_signature
     public_repo_review_required: true
   phase_13_probabilistic_modeling:
     status: pending

@@ -36,13 +36,13 @@ Compose multiple governed file-backed source families, starting with OSM/Overtur
 
 Add a file-backed municipal open data adapter for local GeoJSON, CSV, and JSON files. Support reviewed public metadata dataset types such as traffic sensors, public camera metadata, public Wi-Fi assets, parking or toll assets, public facilities, and civic infrastructure. Reject personal-data-like fields, strip nonessential text fields, preserve provenance, and avoid claims of active surveillance, access, telemetry, retention, or capability.
 
-## Phase 10: Point-Radius Model
+## Phase 10: H3 Geospatial Indexing
+
+Add H3 grid assignment and cell-level feature summaries for governed file-backed public sample observations. Preserve non-spatial observations when geometry is missing. Use centroid approximation for polygon handling. Do not add map UI or cell-level UTS scoring.
+
+## Phase 11: Point-Radius Model
 
 Add coordinate and radius inputs to estimate local exposure around an analysis area. Keep live geocoding and live API calls out until data source policies are approved.
-
-## Phase 11: H3 Map Layer
-
-Add H3-ready spatial aggregation for public-safe map outputs and test-only fixtures or governed public-source samples.
 
 ## Phase 12: Knowledge Graph Explanations
 

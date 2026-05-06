@@ -8,6 +8,7 @@ from typing import Annotated
 
 import typer
 
+from uts_signature.h3_grid import H3GridError
 from uts_signature.public_city_signature import (
     extract_public_sample_features,
     inspect_public_sample_layout,
@@ -21,6 +22,7 @@ from uts_signature.sources.gtfs_adapter import GTFSValidationError, is_gtfs_path
 from uts_signature.sources.import_workflow import build_import_report, prepare_sample_directory
 from uts_signature.sources.manifest import ManifestValidationError, load_manifest, manifest_metadata
 from uts_signature.sources.public_sample_loader import load_public_sample
+from uts_signature.spatial_indexing import spatially_index_public_sample
 
 app = typer.Typer(help="UTS Signature Engine CLI.")
 sources_app = typer.Typer(help="Public source manifest tools.")
@@ -208,12 +210,35 @@ def validate_city_open_data(
 @public_sample_app.command("extract-features")
 def public_sample_extract_features(
     sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    include_spatial_index: Annotated[
+        bool,
+        typer.Option(
+            "--include-spatial-index",
+            help="Include H3 spatial indexing metadata for coordinate-bearing observations.",
+        ),
+    ] = False,
+    h3_resolution: Annotated[
+        int,
+        typer.Option(help="H3 resolution used when --include-spatial-index is set."),
+    ] = 9,
     pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
 ) -> None:
     """Extract features from a local public sample without network access."""
     try:
         payload = extract_public_sample_features(sample_path)
-    except (ManifestValidationError, ValueError) as exc:
+        if include_spatial_index:
+            spatial = spatially_index_public_sample(
+                sample_path,
+                h3_resolution=h3_resolution,
+            )
+            payload["spatial_indexing"] = {
+                "run_metadata": spatial.run_metadata.model_dump(),
+                "cell_summaries": [
+                    summary.model_dump() for summary in spatial.cell_summaries
+                ],
+                "limitations": spatial.limitations,
+            }
+    except (ManifestValidationError, H3GridError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     typer.echo(json.dumps(payload, indent=2 if pretty else None))
 
@@ -234,14 +259,60 @@ def public_sample_inspect(
 @public_sample_app.command("score")
 def public_sample_score(
     sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    include_spatial_summary: Annotated[
+        bool,
+        typer.Option(
+            "--include-spatial-summary",
+            help="Include H3 spatial coverage summary without cell-level UTS scores.",
+        ),
+    ] = False,
+    h3_resolution: Annotated[
+        int,
+        typer.Option(help="H3 resolution used when --include-spatial-summary is set."),
+    ] = 9,
     pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
 ) -> None:
     """Score a local public sample without live fetching."""
     try:
         payload = score_public_sample(sample_path)
-    except (ManifestValidationError, ValueError) as exc:
+        if include_spatial_summary:
+            spatial = spatially_index_public_sample(
+                sample_path,
+                h3_resolution=h3_resolution,
+            )
+            payload["spatial_coverage_summary"] = {
+                "h3_resolution": spatial.h3_resolution,
+                "indexed_observation_count": (
+                    spatial.run_metadata.indexed_observation_count
+                ),
+                "non_spatial_observation_count": (
+                    spatial.run_metadata.non_spatial_observation_count
+                ),
+                "h3_cell_count": spatial.run_metadata.h3_cell_count,
+                "source_families_present": spatial.source_families_present,
+                "limitations": spatial.limitations,
+                "cell_level_uts_scoring": "deferred",
+            }
+    except (ManifestValidationError, H3GridError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     typer.echo(json.dumps(payload, indent=2 if pretty else None))
+
+
+@public_sample_app.command("spatial-index")
+def public_sample_spatial_index(
+    sample_path: Annotated[Path, typer.Option(help="Path to local public sample directory.")],
+    h3_resolution: Annotated[int, typer.Option(help="H3 resolution for cell assignment.")] = 9,
+    pretty: Annotated[bool, typer.Option(help="Pretty-print JSON output.")] = False,
+) -> None:
+    """Assign coordinate-bearing public-sample observations to H3 cells."""
+    try:
+        result = spatially_index_public_sample(
+            sample_path,
+            h3_resolution=h3_resolution,
+        )
+    except (ManifestValidationError, H3GridError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(result.model_dump(), indent=2 if pretty else None))
 
 
 if __name__ == "__main__":

@@ -68,3 +68,11 @@ Phase 09 adds municipal open data as a third file-backed source family. City ope
 These inputs are bounded coverage signals only. Published public camera metadata does not mean camera/feed access, recognition capability, operational status, telemetry, retention, or surveillance coverage. Personal-data-like fields are rejected and nonessential text fields are stripped before feature observations are scored.
 
 Adding `city_open_data` can improve source-family coverage when combined with OSM/Overture and GTFS, but final scores and RADR/fusion remain coverage-adjusted and uncertainty-aware.
+
+## Phase 10 H3 Geospatial Indexing
+
+Phase 10 adds H3 cell assignment and cell-level feature summaries for governed file-backed public samples. This is a spatial indexing scaffold, not a scoring replacement.
+
+The spatial indexing path assigns coordinate-bearing public-source observations to H3 cells at a configured resolution. Point observations use provided latitude/longitude directly. Polygon and line observations use centroid approximation for now. Observations without usable geometry are retained as non-spatial observations and data gaps rather than inferred or scored as zero.
+
+Cell summaries report feature names, feature counts, source families present, provenance references, data gaps, and limitations. They do not claim surveillance coverage, operational status, capability, feed access, or complete observability. City-level public-sample scoring remains the active scoring path. Point-radius scoring, cell-level UTS scoring, dynamic map UI, Bayesian modeling, factor graphs, and knowledge graph logic remain deferred.

@@ -81,6 +81,18 @@ Likely factors: `visibility`, `networks_infrastructure`, `geospatial_context`, `
 
 Phase 09 municipal features describe published public asset metadata only. They do not imply operational status, access, telemetry, retention, recognition capability, or real surveillance coverage.
 
+## Phase 10 H3 Spatial Indexing
+
+Phase 10 adds spatial aggregation for feature observations that include usable coordinates in governed local files.
+
+- OSM/Overture-style point features are assigned directly to H3 cells.
+- OSM/Overture-style polygon or line features are assigned by centroid approximation.
+- GTFS stop records with `stop_lat` and `stop_lon` are assigned to H3 cells as public transit stop observations.
+- City open data GeoJSON records and CSV/JSON records with latitude/longitude fields are assigned to H3 cells according to their manifest `dataset_type`.
+- Source-level aggregates and records without usable geometry are preserved as non-spatial observations.
+
+H3 cell summaries contain feature names, feature counts, source families present, provenance references, data gaps, and limitations. These summaries are public-source spatial aggregation only. They are not surveillance coverage claims and are not cell-level UTS scores.
+
 ## Contextual Features
 
 - `public_news_event_volume`: Aggregated public news-event volume by area.

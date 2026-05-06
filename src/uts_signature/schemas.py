@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 from uts_signature.vanguard import VANGUARD_FACTORS
@@ -117,6 +119,56 @@ class CoverageAdjustedScore(BaseModel):
     dampening_reason: str
     factor_breakdown: dict[str, VanguardFactorScore]
     data_gaps: list[DataGap] = Field(default_factory=list)
+
+
+class H3IndexedFeatureObservation(BaseModel):
+    feature_name: str
+    source_family: str
+    source_provenance: str
+    provenance_ref: str
+    h3_resolution: int = Field(ge=0, le=15)
+    h3_cell: str | None = None
+    latitude: float | None = Field(default=None, ge=-90, le=90)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
+    geometry_type: str | None = None
+    geometry_handling: str
+    limitations: list[str] = Field(default_factory=list)
+
+
+class H3CellFeatureSummary(BaseModel):
+    h3_resolution: int = Field(ge=0, le=15)
+    h3_cell: str
+    feature_names: list[str]
+    feature_counts: dict[str, int]
+    source_families_present: list[str]
+    provenance_refs: list[str]
+    data_gaps: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+
+
+class H3GridRunMetadata(BaseModel):
+    h3_resolution: int = Field(ge=0, le=15)
+    sample_layout_type: str
+    source_families_present: list[str]
+    indexed_observation_count: int = Field(ge=0)
+    non_spatial_observation_count: int = Field(ge=0)
+    h3_cell_count: int = Field(ge=0)
+    not_live_fetched: bool = True
+
+
+class SpatialIndexingResult(BaseModel):
+    sample_path: str
+    sample_layout_type: str
+    source_families_present: list[str]
+    h3_resolution: int = Field(ge=0, le=15)
+    indexed_observations: list[H3IndexedFeatureObservation]
+    non_spatial_observations: list[H3IndexedFeatureObservation]
+    cell_summaries: list[H3CellFeatureSummary]
+    run_metadata: H3GridRunMetadata
+    data_gaps: list[DataGap]
+    limitations: list[str]
+    provenance: dict[str, Any]
+    not_live_fetched: bool = True
 
 
 class VectorSignatureScore(BaseModel):

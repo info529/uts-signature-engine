@@ -58,3 +58,11 @@
 - CityOpenDataSummary: Public-safe local municipal open data summary with dataset type, record count, warnings, and feature observations.
 - CityOpenDataObservation: Municipal open data feature observation with provenance, dataset type, retained field names, dropped field names, and warnings.
 - city_open_data_validation: Public-sample output block describing local municipal dataset validation status and warnings.
+- H3IndexedFeatureObservation: Coordinate-bearing or non-spatial public-source feature observation prepared for H3 aggregation, including feature name, source family, provenance reference, geometry handling, H3 resolution, optional H3 cell, data limitations, and coordinate fields when present.
+- H3CellFeatureSummary: Cell-level public-source aggregation with H3 resolution, H3 cell id, feature names, feature counts, source families present, provenance references, data gaps, and limitations.
+- H3GridRunMetadata: Metadata for an H3 indexing run, including resolution, sample layout type, source families present, indexed observation count, non-spatial observation count, H3 cell count, and `not_live_fetched`.
+- SpatialIndexingResult: Full H3 indexing output for a file-backed public sample, including indexed observations, non-spatial observations, cell summaries, run metadata, data gaps, limitations, provenance, and `not_live_fetched`.
+- h3_resolution: Configurable H3 grid resolution. Phase 10 validates values from 0 through 15.
+- h3_cell: H3 cell id assigned from an observed coordinate or centroid approximation.
+- non_spatial_observations: Feature observations retained outside H3 cells because geometry or precise coordinates are unavailable or because the feature is a source-level aggregate.
+- centroid_approximation: Phase 10 handling for polygon or line geometry; useful for coarse aggregation but not precise feature geometry.
