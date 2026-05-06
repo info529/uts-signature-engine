@@ -46,6 +46,34 @@ data/public_samples/my_public_city_sample/
 
 You can also copy `data/public_samples/_TEMPLATE_public_geospatial_sample/`.
 
+## Multi-Source Layout
+
+Use the multi-source layout when one public sample combines multiple governed source families:
+
+```text
+data/public_samples/my_public_multi_source_sample/
+  README.md
+  sample_manifest.yaml
+  sources/
+    osm_overture/
+      source_manifest.yaml
+      raw/
+      processed/
+    gtfs/
+      source_manifest.yaml
+      raw/
+      processed/
+    city_open_data/
+      source_manifest.yaml
+      raw/
+      processed/
+  processed/
+```
+
+The top-level `sample_manifest.yaml` describes the combined sample, geographic scope, included source families, and limitations. Each source family still requires its own complete `source_manifest.yaml`. Raw files must be declared by the source-family manifest that owns them.
+
+For `city_open_data`, add `dataset_type` to the source-family manifest. Supported values are `traffic_sensors`, `public_camera_metadata`, `public_wifi_assets`, `parking_or_toll_assets`, `public_facilities`, `civic_infrastructure`, and `unknown_public_assets`.
+
 ## Complete the Manifest
 
 Edit `source_manifest.yaml` before scoring. Required governance fields include source identity, public URL, license or terms, license status, attribution requirements, retrieval metadata, public-repo safety status, personal-data risk, transformation notes, limitations, raw file declarations, and redistribution notes.
@@ -72,6 +100,8 @@ Run:
 ```bash
 uts-signature sources import-report --sample-path data/public_samples/my_public_city_sample --pretty
 uts-signature sources checksum --sample-path data/public_samples/my_public_city_sample --pretty
+uts-signature public-sample inspect --sample-path data/public_samples/my_public_city_sample --pretty
+uts-signature sources validate-city-open-data --sample-path data/public_samples/my_public_city_sample --pretty
 ```
 
 Copy the SHA-256 values into `raw_file_checksums`, then re-run the import report. Checksum mismatches are rejected.
@@ -87,6 +117,12 @@ uts-signature public-sample score --sample-path data/public_samples/my_public_ci
 
 Missing feature families become data gaps, not zero exposure. A valid manifest and checksum do not make a sample complete, representative, or high-confidence.
 
+For multi-source samples, `public-sample inspect` reports `single_source` or `multi_source`, detected source families, source manifests, per-source import reports, undeclared and missing raw files, public-repo/license safety status, and score readiness.
+
+## Aggregation Rules
+
+Composition preserves source-specific observations before scoring. Count-like observations are summed only when units are compatible, indicator observations use max, densities stay source-specific unless a compatible area denominator is available, and conflicts emit warnings. Missing source families are data gaps, not low exposure evidence. RADR/fusion remains dampened unless multiple source families provide corroborating evidence.
+
 ## Why This Avoids Synthetic Contamination
 
 The import workflow keeps test fixtures separate from public samples. Synthetic fixture scoring remains marked test-only, while public samples require provenance, license, attribution, raw-file declarations, and checksums before scoring.
@@ -94,3 +130,11 @@ The import workflow keeps test fixtures separate from public samples. Synthetic 
 ## Why Live Fetching Is Disabled
 
 Live fetching is not enabled because source terms, rate limits, retention assumptions, transformations, and public-repo safety review must be handled before automated retrieval. Phase 04 proves the governed file-backed path first.
+
+## GTFS Review
+
+Do not add a real GTFS feed until feed-specific license or terms, attribution, redistribution, checksums, and public-repo safety status are reviewed. GTFS fixtures under `tests/fixtures/` are test-only and must not be used as model evidence.
+
+## City Open Data Review
+
+Do not add real municipal datasets until dataset-specific license, redistribution, privacy, field, and public-repo safety review is complete. Public camera metadata means published asset metadata only, not camera/feed access or capability. Traffic sensors, public Wi-Fi, parking/toll assets, facilities, and civic infrastructure datasets are coverage proxies with source-specific limitations. Records with personal-data-like fields must be rejected or stripped before feature observation.

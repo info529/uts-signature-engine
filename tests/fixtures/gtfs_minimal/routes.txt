@@ -1,0 +1,3 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+R1,TEST,1,Test Fixture Loop,3
+R2,TEST,2,Test Fixture Crosstown,3

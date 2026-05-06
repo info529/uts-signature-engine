@@ -31,3 +31,38 @@
 - raw_file_checksums: Manifest mapping from sample-relative raw file path to SHA-256 checksum.
 - attribution_required: Manifest boolean that requires `attribution_text` when true.
 - include_in_public_repo: Manifest boolean that requires known license or terms status before raw files are public-repo eligible.
+- CoverageAssessment: Public-sample coverage summary with observed feature count, expected and observed feature families, missing feature families, source-family coverage, geographic scope note, coverage ratio, confidence cap, dampening factor, and dampening reason.
+- SourceFamilyCoverage: Coverage record describing expected source families, present source families, missing source families, and source-family coverage ratio.
+- FeatureFamilyCoverage: Coverage record describing expected feature families, observed feature families, missing feature families, and feature-family coverage ratio.
+- ScoreDampeningMetadata: Per-score metadata preserving raw observed score, coverage-adjusted score, final score, dampening factor, and dampening reason.
+- CoverageAdjustedScore: Per-vector public-sample score that reports raw observed score, coverage-adjusted final score, dampening metadata, factor breakdown, and vector data gaps.
+- raw_observed_score: Transparent weighted score from observed local features before coverage dampening.
+- coverage_adjusted_score: Score after public-sample coverage dampening.
+- final_score: Reported vector score for public samples; equal to `coverage_adjusted_score`.
+- dampening_factor: Multiplier applied to raw observed score based on source-family coverage, feature-family completeness, geographic scope, and data gaps.
+- dampening_reason: Public-safe explanation of why coverage adjustment was applied.
+- GTFSFeedSummary: Public-safe local GTFS static feed summary with required file status, optional file status, stop count, route count, trip count, service-day presence, transfer proxy count, and feature observations.
+- GTFSFeatureObservation: Aggregate GTFS-derived feature observation with value, units, source provenance, and coverage notes.
+- public_transit: Source family for reviewed file-backed GTFS static feeds.
+- public_static_feed: Source type for local GTFS static feeds loaded from a directory or `.zip` without network calls.
+- gtfs_validation: Public-sample output block describing local GTFS validation status and aggregate counts.
+- SampleManifest: Top-level multi-source public-sample manifest that describes the combined sample, source families included, geographic scope, and limitations.
+- ComposedPublicSample: Validated single-source or multi-source public sample with per-source manifests, import reports, raw files, feature observations, aggregated scoring features, source-family coverage, and data gaps.
+- source_feature_observations: Source-specific extracted observations preserved before aggregation.
+- aggregation_warnings: Explicit notes for duplicate or conflicting feature names and the aggregation rule used.
+- sample_layout_type: Public-sample layout marker, either `single_source` or `multi_source`.
+- multi_source: Public-sample layout where each source family has its own manifest and raw directory under `sources/`.
+- city_open_data: Source family for reviewed, file-backed municipal open datasets.
+- public_municipal_dataset: Source type for local GeoJSON, CSV, or JSON municipal datasets loaded without network calls.
+- dataset_type: City open data manifest field controlling feature mapping, such as `traffic_sensors`, `public_camera_metadata`, `public_wifi_assets`, `parking_or_toll_assets`, `public_facilities`, `civic_infrastructure`, or `unknown_public_assets`.
+- CityOpenDataSummary: Public-safe local municipal open data summary with dataset type, record count, warnings, and feature observations.
+- CityOpenDataObservation: Municipal open data feature observation with provenance, dataset type, retained field names, dropped field names, and warnings.
+- city_open_data_validation: Public-sample output block describing local municipal dataset validation status and warnings.
+- H3IndexedFeatureObservation: Coordinate-bearing or non-spatial public-source feature observation prepared for H3 aggregation, including feature name, source family, provenance reference, geometry handling, H3 resolution, optional H3 cell, data limitations, and coordinate fields when present.
+- H3CellFeatureSummary: Cell-level public-source aggregation with H3 resolution, H3 cell id, feature names, feature counts, source families present, provenance references, data gaps, and limitations.
+- H3GridRunMetadata: Metadata for an H3 indexing run, including resolution, sample layout type, source families present, indexed observation count, non-spatial observation count, H3 cell count, and `not_live_fetched`.
+- SpatialIndexingResult: Full H3 indexing output for a file-backed public sample, including indexed observations, non-spatial observations, cell summaries, run metadata, data gaps, limitations, provenance, and `not_live_fetched`.
+- h3_resolution: Configurable H3 grid resolution. Phase 10 validates values from 0 through 15.
+- h3_cell: H3 cell id assigned from an observed coordinate or centroid approximation.
+- non_spatial_observations: Feature observations retained outside H3 cells because geometry or precise coordinates are unavailable or because the feature is a source-level aggregate.
+- centroid_approximation: Phase 10 handling for polygon or line geometry; useful for coarse aggregation but not precise feature geometry.
